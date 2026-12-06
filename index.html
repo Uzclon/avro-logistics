@@ -3,192 +3,289 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVRO LOGISTICS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVRO LOGISTICS — Yuk va transport bozori</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{
+ --navy:#10213d;--blue:#1769e8;--sky:#eaf2ff;
+ --green:#10a875;--text:#192943;--muted:#718096;
+ --bg:#f4f7fc;--white:#fff;--border:#e5eaf2;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f5fa;color:#17243b}
-header{background:#101c35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:24px;font-weight:bold}.logo span{color:#55a2ff}
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-.hero{background:linear-gradient(120deg,#101c35,#1762ad);color:white;padding:45px 6%}
-.hero h1{font-size:32px}
-.wrap{max-width:1100px;margin:auto;padding:20px 15px}
-.panel,.ad,.stat{background:white;border-radius:12px;padding:17px;margin:14px 0;box-shadow:0 3px 15px #10204010}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:8px;margin:5px 0 12px}
-label{font-size:13px;font-weight:bold}
-button{padding:12px 17px;border:0;border-radius:8px;background:#2478f2;color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
-.green{background:#12a875}.red{background:#d94343}.gray{background:#e8eef8;color:#17243b}
-.hidden{display:none}
-.tag{background:#e8f1ff;color:#1762c5;padding:5px 9px;border-radius:20px;font-size:12px}
-.muted{color:#65738a;font-size:13px}
-footer{background:#101c35;color:white;text-align:center;padding:25px;margin-top:30px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:12px 17px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#eaf0fa;color:var(--navy)}
+.success{background:var(--green)}
+.danger{background:#d83c4b}
+.dark{background:var(--navy)}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px #07152b22}
+.header-inner{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:900;letter-spacing:.5px}
+.logo span{color:#65a9ff}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#e5edfa;text-decoration:none;font-size:14px}
+nav a:hover{color:#70b1ff}
+.header-actions{display:flex;gap:8px;align-items:center}
+.hero{background:linear-gradient(115deg,#0d1d36 0%,#123f7d 65%,#1975d6 100%);color:white;padding:70px 20px 65px;overflow:hidden}
+.hero-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:0 0 18px}
+.hero p{color:#d5e5fa;font-size:17px;line-height:1.7;max-width:650px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.hero-actions button{padding:15px 21px}
+.hero-visual{background:#ffffff12;border:1px solid #ffffff2c;border-radius:25px;padding:25px;backdrop-filter:blur(10px)}
+.route{padding:15px;background:#ffffff12;border-radius:14px;margin:10px 0}
+.route strong{display:block;font-size:18px;margin:7px 0}
+.route small{color:#c6ddfa}
+.wrap{max-width:1160px;margin:auto;padding:28px 18px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:10px 0 20px}
+.section-title h2{font-size:27px;margin:0 0 7px}
+.section-title p{color:var(--muted);margin:0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-30px;position:relative}
+.stat,.panel,.ad-card,.plan-card{background:white;border:1px solid var(--border);border-radius:16px;box-shadow:0 6px 24px #132a4b08}
+.stat{padding:20px}
+.stat strong{font-size:28px;color:var(--blue);display:block;margin-bottom:6px}
+.stat span{font-size:13px;color:var(--muted)}
+.panel{padding:23px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-size:13px;font-weight:bold;margin:8px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d8e0eb;border-radius:9px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e81a}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none!important}
+.message{padding:12px;border-radius:9px;background:#edf4ff;color:#174b91;margin:12px 0;font-size:14px}
+.ad-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ad-card{padding:18px}
+.ad-card h3{margin:10px 0}
+.pill{display:inline-block;background:#eaf2ff;color:#1769d9;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:bold}
+.price{font-size:24px;font-weight:900;color:var(--navy);margin:13px 0}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan-card{padding:23px;position:relative;display:flex;flex-direction:column}
+.plan-card.featured{border:2px solid var(--blue);box-shadow:0 12px 30px #1769e81b}
+.plan-card h3{font-size:21px;margin:12px 0 3px}
+.plan-card .price{font-size:29px}
+.plan-card ul{padding-left:19px;color:#5c6b82;line-height:2;font-size:14px;flex:1}
+.plan-card button{width:100%;margin-top:12px}
+.popular{position:absolute;right:15px;top:15px;background:#1769e8;color:white;border-radius:20px;padding:6px 9px;font-size:11px}
+.account-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.account-box{background:#f5f8fd;padding:17px;border-radius:12px}
+.account-box strong{display:block;font-size:23px;margin-top:8px;color:var(--blue)}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.admin-nav button{font-size:13px;padding:10px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:600px}
+th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#f2f6fc}
+td button{padding:7px 9px;font-size:12px;margin:2px}
+footer{background:var(--navy);color:white;padding:35px 20px;margin-top:40px}
+.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#bdcce1;font-size:13px}
+@media(max-width:850px){
+ .hero-inner{grid-template-columns:1fr}.hero-visual{display:none}
+ .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .header-inner{align-items:flex-start;flex-wrap:wrap}
+ nav{order:3;width:100%;gap:13px}
+ nav a{font-size:12px}
+ .header-actions{margin-left:auto}
+ .hero{padding:45px 18px}
+ .grid,.ad-list,.plans{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:16px}
+ .account-grid{grid-template-columns:1fr}
+ .section-title h2{font-size:23px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">AVRO <span>LOGISTICS</span></div>
-<nav>
-<a href="#home">Bosh sahifa</a>
-<a href="#ads">E'lonlar</a>
-<a href="#add">E'lon berish</a>
-<a href="#account">Kabinet</a>
-<a href="#plans">Tariflar</a>
-</nav>
+ <div class="header-inner">
+  <div class="logo">AVRO <span>LOGISTICS</span></div>
+  <nav>
+   <a href="#home">Bosh sahifa</a>
+   <a href="#ads">E'lonlar</a>
+   <a href="#add">E'lon berish</a>
+   <a href="#plans">Tariflar</a>
+   <a href="#account">Kabinet</a>
+  </nav>
+  <div class="header-actions">
+   <button id="loginTop" onclick="document.getElementById('auth').scrollIntoView()">Kirish</button>
+   <button id="logoutTop" class="secondary hidden" onclick="signOut()">Chiqish</button>
+  </div>
+ </div>
 </header>
 
 <section class="hero" id="home">
-<h1>Yuk va yo‘lovchi tashish — bir platformada!</h1>
-<p>O‘zbekiston bo‘ylab yuk egalari, haydovchilar va yo‘lovchilar uchun yagona e’lonlar platformasi.</p>
-<button class="green" onclick="document.getElementById('add').scrollIntoView()">E'lon joylashtirish</button>
+ <div class="hero-inner">
+  <div>
+   <span class="pill">O‘ZBEKISTON BO‘YLAB LOGISTIKA</span>
+   <h1>Yukingizga transport, transportingizga yuk toping!</h1>
+   <p>Yuk egalari, haydovchilar va yo‘lovchilar uchun yagona platforma. E'lon joylashtiring, kerakli yo‘nalishni toping va biznesingizni rivojlantiring.</p>
+   <div class="hero-actions">
+    <button class="success" onclick="document.getElementById('add').scrollIntoView()">+ E'lon joylashtirish</button>
+    <button class="secondary" onclick="document.getElementById('ads').scrollIntoView()">E'lonlarni ko‘rish</button>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <h2>🚚 AVRO LOGISTICS</h2>
+   <div class="route"><small>YUK YO‘NALISHI</small><strong>Andijon → Toshkent</strong><small>Transport va yuk e'lonlari</small></div>
+   <div class="route"><small>YO‘LOVCHI TASHISH</small><strong>Viloyatlararo safarlar</strong><small>Haydovchi va yo‘lovchilar bir joyda</small></div>
+   <p>Tez. Qulay. Oson.</p>
+  </div>
+ </div>
 </section>
 
 <main class="wrap">
 
+<section class="stats">
+ <div class="stat"><strong id="totalAds">0</strong><span>Jami e'lonlar</span></div>
+ <div class="stat"><strong>14</strong><span>Viloyat qamrovi</span></div>
+ <div class="stat"><strong>2</strong><span>Xizmat yo‘nalishi</span></div>
+ <div class="stat"><strong>24/7</strong><span>Onlayn platforma</span></div>
+</section>
+
 <section class="panel" id="auth">
-<h2>🔐 Kirish / Ro‘yxatdan o‘tish</h2>
-<label>Ismingiz</label>
-<input id="regName" placeholder="Ism familiya">
-<label>Telefon raqamingiz</label>
-<input id="regPhone" placeholder="+998901234567">
-<label>Email</label>
-<input id="email" type="email" placeholder="Email manzilingiz">
-<label>Parol</label>
-<input id="password" type="password" placeholder="Kamida 6 ta belgi">
-<button onclick="signUp()">Ro‘yxatdan o‘tish</button>
-<button class="gray" onclick="signIn()">Kirish</button>
-<p id="authMsg" class="muted"></p>
+ <div class="section-title"><div><h2>🔐 Kirish / Ro‘yxatdan o‘tish</h2><p>Shaxsiy kabinetingizni oching</p></div></div>
+ <div class="grid">
+  <div><label>Ism familiya</label><input id="regName" placeholder="Ism familiya"></div>
+  <div><label>Telefon raqam</label><input id="regPhone" placeholder="+998901234567"></div>
+  <div><label>Email</label><input id="email" type="email" placeholder="Email manzilingiz"></div>
+  <div><label>Parol</label><input id="password" type="password" placeholder="Kamida 6 belgi"></div>
+ </div>
+ <button onclick="signUp()">Ro‘yxatdan o‘tish</button>
+ <button class="secondary" onclick="signIn()">Kirish</button>
+ <p id="authMsg" class="muted"></p>
 </section>
 
 <section class="panel hidden" id="account">
-<h2>👤 Shaxsiy kabinet</h2>
-<p id="userInfo"></p>
-<p id="profileInfo" class="muted"></p>
-<button class="red" onclick="signOut()">Chiqish</button>
-</section>
-
-<section class="grid">
-<div class="stat"><h2 id="totalAds">0</h2>Jami e'lonlar</div>
-<div class="stat"><h2>14</h2>Viloyat qamrovi</div>
-<div class="stat"><h2>2</h2>Xizmat yo‘nalishi</div>
+ <div class="section-title"><div><h2>👤 Shaxsiy kabinet</h2><p id="userInfo"></p></div><span class="pill" id="userRole">Foydalanuvchi</span></div>
+ <div class="account-grid">
+  <div class="account-box">💰 Hisob balansi<strong id="myBalance">—</strong></div>
+  <div class="account-box">🪙 Kreditlar<strong id="myCredits">—</strong></div>
+  <div class="account-box">⭐ Obuna holati<strong id="mySubscription">Tekshirilmoqda</strong></div>
+ </div>
+ <p id="profileInfo" class="muted"></p>
+ <button onclick="document.getElementById('plans').scrollIntoView()">Tarif tanlash</button>
+ <button class="secondary" onclick="document.getElementById('payment').scrollIntoView()">To‘lov qilish</button>
+ <button class="danger" onclick="signOut()">Chiqish</button>
 </section>
 
 <section class="panel" id="add">
-<h2>📢 E'lon joylashtirish</h2>
-<p class="muted">E'lon berish uchun avval tizimga kiring.</p>
-<label>E'lon turi</label>
-<select id="type">
-<option>Yuk kerak</option>
-<option>Transport bor</option>
-<option>Yo‘lovchi bor</option>
-<option>Taksi bor</option>
-</select>
-<div class="grid">
-<div><label>Qayerdan?</label><input id="from" placeholder="Andijon"></div>
-<div><label>Qayerga?</label><input id="to" placeholder="Toshkent"></div>
-<div><label>Ism</label><input id="name" placeholder="Ismingiz"></div>
-<div><label>Telefon</label><input id="phone" placeholder="+998..."></div>
-<div><label>Narx (so‘m)</label><input id="price" type="number" min="0"></div>
-<div><label>Transport yoki yuk turi</label><input id="vehicle" placeholder="Fura, Gazel, 20 tonna..."></div>
-</div>
-<label>Qo‘shimcha ma'lumot</label>
-<textarea id="description" rows="3" placeholder="Batafsil ma'lumot..."></textarea>
-<button class="green" onclick="addAd()">E'lonni joylashtirish</button>
-<p id="adMsg" class="muted"></p>
+ <div class="section-title"><div><h2>📢 E'lon joylashtirish</h2><p>Yuk yoki transport uchun e'lon bering</p></div></div>
+ <div class="grid">
+  <div><label>E'lon turi</label><select id="type"><option>Yuk kerak</option><option>Transport bor</option><option>Yo‘lovchi bor</option><option>Taksi bor</option></select></div>
+  <div><label>Transport yoki yuk turi</label><input id="vehicle" placeholder="Fura, Gazel, 20 tonna..."></div>
+  <div><label>Qayerdan?</label><input id="from" placeholder="Andijon"></div>
+  <div><label>Qayerga?</label><input id="to" placeholder="Toshkent"></div>
+  <div><label>Ism</label><input id="name" placeholder="Ismingiz"></div>
+  <div><label>Telefon</label><input id="phone" placeholder="+998..."></div>
+  <div><label>Narx (so‘m)</label><input id="price" type="number" min="0" placeholder="Kelishiladi"></div>
+ </div>
+ <label>Qo‘shimcha ma'lumot</label>
+ <textarea id="description" rows="3" placeholder="Yuk og‘irligi, transport turi, sana va boshqa ma'lumotlar..."></textarea>
+ <button class="success" onclick="addAd()">E'lonni joylashtirish</button>
+ <p id="adMsg" class="muted"></p>
 </section>
 
 <section id="ads">
-<h2>🔎 E'lonlar</h2>
-<div class="grid">
-<input id="search" placeholder="Yo‘nalish bo‘yicha qidirish..." oninput="renderAds()">
-<select id="filter" onchange="renderAds()">
-<option value="">Barcha e'lonlar</option>
-<option>Yuk kerak</option>
-<option>Transport bor</option>
-<option>Yo‘lovchi bor</option>
-<option>Taksi bor</option>
-</select>
-</div>
-<div id="adsList"></div>
+ <div class="section-title"><div><h2>🔎 E'lonlar bozori</h2><p>Kerakli yo‘nalish bo‘yicha e'lonlarni toping</p></div></div>
+ <div class="grid">
+  <input id="search" placeholder="Shahar yoki yo‘nalishni qidiring..." oninput="renderAds()">
+  <select id="filter" onchange="renderAds()">
+   <option value="">Barcha e'lonlar</option><option>Yuk kerak</option><option>Transport bor</option><option>Yo‘lovchi bor</option><option>Taksi bor</option>
+  </select>
+ </div>
+ <div id="adsList" class="ad-list"></div>
 </section>
 
-<section class="panel" id="plans">
-<h2>💳 Tariflar</h2>
-<div id="plansList" class="grid">Tariflar yuklanmoqda...</div>
+<section id="plans">
+ <div class="section-title"><div><h2>⭐ Tariflar va pullik obunalar</h2><p>Faoliyatingizga mos tarifni tanlang</p></div></div>
+ <div id="plansList" class="plans">Tariflar yuklanmoqda...</div>
+ <p class="muted">Obuna to‘lovi chek yuborilib, administrator tomonidan tasdiqlangandan keyin faollashtiriladi.</p>
 </section>
 
 <section class="panel" id="payment">
-<h2>🧾 To‘lov chekini yuborish</h2>
-<p>Karta: <b>5614 6818 8656 4230</b></p>
-<p>Karta egasi: <b>Bozorova Yulduzxon</b></p>
-<label>To‘lov summasi (so‘m)</label>
-<input id="payAmount" type="number" min="1" placeholder="Masalan: 39000">
-<label>To‘lov turi</label>
-<select id="payMethod"><option>Uzcard</option><option>Humo</option></select>
-<label>To‘lov chekini tanlang</label>
-<input id="receipt" type="file" accept="image/*,.pdf">
-<button onclick="sendPayment()">Chekni yuborish</button>
-<p id="payMsg" class="muted"></p>
-</section>
-
-<section class="panel">
-<h2>🛟 Yordam xizmati</h2>
-<p>Sayt bo‘yicha savol yoki muammo bo‘lsa, administratorga murojaat qiling.</p>
-<a href="https://t.me/uzreo_1" target="_blank"><button class="green">Telegram orqali bog‘lanish</button></a>
+ <div class="section-title"><div><h2>💳 To‘lov va chek yuborish</h2><p>Tarif xaridi uchun to‘lov ma'lumotlari</p></div></div>
+ <div class="message">
+  <b>Karta:</b> 5614 6818 8656 4230<br>
+  <b>Karta egasi:</b> Bozorova Yulduzxon
+ </div>
+ <label>Tanlangan tarif</label>
+ <input id="selectedPlan" readonly placeholder="Avval tarifni tanlang">
+ <label>To‘lov summasi (so‘m)</label>
+ <input id="payAmount" type="number" min="1" placeholder="To‘lov summasi">
+ <label>To‘lov turi</label>
+ <select id="payMethod"><option>Uzcard</option><option>Humo</option></select>
+ <label>To‘lov chekini tanlang</label>
+ <input id="receipt" type="file" accept="image/*,.pdf">
+ <button class="success" onclick="sendPayment()">Chekni yuborish</button>
+ <p id="payMsg" class="muted"></p>
 </section>
 
 <section class="panel hidden" id="admin">
-<h2>🛡 Admin paneli</h2>
-<p>Faqat faol administratorlar uchun.</p>
-<div id="adminAds"></div>
-<h3>To‘lov so‘rovlari</h3>
-<div id="adminPayments"></div>
+ <div class="section-title"><div><h2>🛡 AVRO ADMIN BOSHQARUVI</h2><p>Faqat tasdiqlangan administratorlar uchun</p></div><span class="pill">Admin rejimi</span></div>
+ <div class="admin-nav">
+  <button onclick="adminTab('overview')">📊 Umumiy</button>
+  <button onclick="adminTab('profiles')">👥 Foydalanuvchilar</button>
+  <button onclick="adminTab('payments')">💳 To‘lovlar</button>
+  <button onclick="adminTab('ads')">📦 E'lonlar</button>
+  <button onclick="adminTab('admins')">🛡 Adminlar</button>
+  <button onclick="adminTab('plans')">⭐ Tariflar</button>
+  <button onclick="adminTab('ledger')">📒 Moliya</button>
+  <button onclick="adminTab('withdrawals')">💸 Pul yechish</button>
+  <button onclick="adminTab('referrals')">🤝 Takliflar</button>
+  <button onclick="adminTab('support_tickets')">💬 Murojaatlar</button>
+  <button onclick="adminTab('platform_settings')">⚙ Sozlamalar</button>
+ </div>
+ <div id="adminContent"><p>Admin bo‘limini tanlang.</p></div>
+</section>
+
+<section class="panel">
+ <h2>🛟 Yordam xizmati</h2>
+ <p>Sayt bo‘yicha savol yoki muammo bo‘lsa administratorga murojaat qiling.</p>
+ <a href="https://t.me/uzreo_1" target="_blank"><button class="success">Telegram orqali bog‘lanish</button></a>
 </section>
 
 </main>
 
-<footer>AVRO LOGISTICS<br>O‘zbekiston bo‘ylab yuk va yo‘lovchi tashish</footer>
+<footer><div class="footer-inner"><div><div class="logo">AVRO <span>LOGISTICS</span></div><p>O‘zbekiston bo‘ylab yuk va yo‘lovchi tashish platformasi.</p></div><div><b>Aloqa</b><p>Telegram: @uzreo_1</p><p>Yuk va transport — bir platformada.</p></div></div></footer>
 
 <script>
 const SUPABASE_URL="https://jjfdogqqvvgfqcdvygqz.supabase.co";
 const SUPABASE_KEY="sb_publishable_vzTisjZTrO1lUcWv-exBKQ_HijP-gYO";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null;
-let isAdmin=false;
-let ads=[];
-
 const el=id=>document.getElementById(id);
-const msg=(id,text)=>el(id).textContent=text;
+const say=(id,t)=>el(id).textContent=t;
+let currentUser=null,isAdmin=false,ads=[],plans=[],chosenPlan=null,adminRows=[];
+
+function money(n){return Number(n||0).toLocaleString("uz-UZ")+" so‘m"}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 async function signUp(){
- const email=el("email").value.trim();
- const password=el("password").value;
- const full_name=el("regName").value.trim();
- const phone=el("regPhone").value.trim();
- if(!email||password.length<6){msg("authMsg","Email va kamida 6 belgili parol kiriting.");return}
+ const email=el("email").value.trim(),password=el("password").value;
+ const full_name=el("regName").value.trim(),phone=el("regPhone").value.trim();
+ if(!email||password.length<6){say("authMsg","Email va kamida 6 belgili parol kiriting.");return}
  const {data,error}=await db.auth.signUp({email,password});
- if(error){msg("authMsg",error.message);return}
+ if(error){say("authMsg",error.message);return}
  if(data.user){
-  const {error:pe}=await db.from("profiles").upsert({
-   id:data.user.id,full_name,phone
-  });
-  if(pe){msg("authMsg","Hisob yaratildi, profil saqlanmadi: "+pe.message);return}
+  const {error:pe}=await db.from("profiles").upsert({id:data.user.id,full_name,phone});
+  if(pe){say("authMsg","Hisob yaratildi, profil xatosi: "+pe.message);return}
  }
- msg("authMsg","Ro‘yxatdan o‘tish so‘rovi yuborildi. Email tasdiqlash talab qilinishi mumkin.");
+ say("authMsg","Ro‘yxatdan o‘tish so‘rovi yuborildi. Email tasdiqlash talab qilinishi mumkin.");
  await loadUser();
 }
 
 async function signIn(){
- const {error}=await db.auth.signInWithPassword({
-  email:el("email").value.trim(),
-  password:el("password").value
- });
- if(error){msg("authMsg",error.message);return}
- msg("authMsg","Tizimga kirdingiz.");
+ const {error}=await db.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});
+ if(error){say("authMsg",error.message);return}
+ say("authMsg","Tizimga kirdingiz.");
  await loadUser();
 }
 
@@ -204,179 +301,225 @@ async function loadUser(){
  el("auth").classList.toggle("hidden",!!currentUser);
  el("account").classList.toggle("hidden",!currentUser);
  el("admin").classList.add("hidden");
+ el("loginTop").classList.toggle("hidden",!!currentUser);
+ el("logoutTop").classList.toggle("hidden",!currentUser);
  if(currentUser){
-  el("userInfo").textContent="Email: "+currentUser.email;
+  el("userInfo").textContent=currentUser.email;
   const {data:p}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
-  el("profileInfo").textContent=p?
-   "Ism: "+(p.full_name||"Ko‘rsatilmagan")+" | Telefon: "+(p.phone||"Ko‘rsatilmagan"):
-   "Profil ma'lumotlari hali mavjud emas.";
+  el("profileInfo").textContent=p?"Ism: "+(p.full_name||"—")+" | Telefon: "+(p.phone||"—"):"Profil ma'lumotlari mavjud emas.";
+  el("myBalance").textContent=money(p?.balance??p?.wallet_balance??0);
+  el("myCredits").textContent=String(p?.credits??p?.credit_balance??0);
   const {data:a}=await db.rpc("is_admin");
-  isAdmin=!!a;
-  if(isAdmin){el("admin").classList.remove("hidden");await loadAdmin()}
+  isAdmin=a===true;
+  if(isAdmin){
+   el("userRole").textContent="Administrator";
+   el("admin").classList.remove("hidden");
+   await adminTab("overview");
+  }else{
+   el("userRole").textContent="Foydalanuvchi";
+  }
+  await loadSubscription();
+ }else{
+  el("myBalance").textContent="—";el("myCredits").textContent="—";
+  el("mySubscription").textContent="Faol obuna yo‘q";
  }
  await loadAds();
 }
 
+async function loadSubscription(){
+ const {data,error}=await db.from("user_subscriptions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(1);
+ if(error||!data?.length){el("mySubscription").textContent="Faol obuna yo‘q";return}
+ const s=data[0];
+ el("mySubscription").textContent=s.status||"Tekshirilmoqda";
+}
+
+async function loadPlans(){
+ const {data,error}=await db.from("plans").select("*").order("price");
+ if(error){el("plansList").textContent="Tariflarni yuklashda xatolik: "+error.message;return}
+ plans=data||[];
+ el("plansList").innerHTML="";
+ plans.forEach((p,i)=>{
+  const box=document.createElement("div");
+  box.className="plan-card"+(String(p.name).toLowerCase()==="pro"?" featured":"");
+  if(String(p.name).toLowerCase()==="pro"){
+   const badge=document.createElement("span");badge.className="popular";badge.textContent="OMMABOP";box.appendChild(badge);
+  }
+  const h=document.createElement("h3");h.textContent=p.name;
+  const price=document.createElement("div");price.className="price";price.textContent=money(p.price);
+  const duration=document.createElement("p");duration.className="muted";duration.textContent=(p.duration_days||0)+" kunlik obuna";
+  const list=document.createElement("ul");
+  ["E'lonlar: "+(p.ad_limit??0),"VIP imkoniyatlar: "+(p.vip_limit??0),"Kabinet orqali boshqaruv"].forEach(t=>{
+   const li=document.createElement("li");li.textContent=t;list.appendChild(li);
+  });
+  const btn=document.createElement("button");btn.textContent="Tarifni sotib olish";
+  btn.onclick=()=>choosePlan(p);
+  box.append(h,price,duration,list,btn);
+  el("plansList").appendChild(box);
+ });
+}
+
+function choosePlan(p){
+ if(!currentUser){alert("Tarif sotib olish uchun avval tizimga kiring.");el("auth").scrollIntoView();return}
+ chosenPlan=p;
+ el("selectedPlan").value=p.name;
+ el("payAmount").value=p.price;
+ el("payment").scrollIntoView({behavior:"smooth"});
+}
+
 async function addAd(){
- if(!currentUser){msg("adMsg","Avval tizimga kiring.");return}
+ if(!currentUser){say("adMsg","Avval tizimga kiring.");return}
  const ad={
-  user_id:currentUser.id,
-  ad_type:el("type").value,
-  from_location:el("from").value.trim(),
-  to_location:el("to").value.trim(),
-  full_name:el("name").value.trim(),
-  phone:el("phone").value.trim(),
+  user_id:currentUser.id,ad_type:el("type").value,
+  from_location:el("from").value.trim(),to_location:el("to").value.trim(),
+  full_name:el("name").value.trim(),phone:el("phone").value.trim(),
   price:el("price").value?Number(el("price").value):null,
-  vehicle_type:el("vehicle").value.trim(),
-  description:el("description").value.trim(),
+  vehicle_type:el("vehicle").value.trim(),description:el("description").value.trim(),
   status:"pending"
  };
- if(!ad.from_location||!ad.to_location||!ad.phone){msg("adMsg","Qayerdan, qayerga va telefonni kiriting.");return}
+ if(!ad.from_location||!ad.to_location||!ad.phone){say("adMsg","Qayerdan, qayerga va telefonni kiriting.");return}
  const {error}=await db.from("ads").insert(ad);
- if(error){msg("adMsg","Xatolik: "+error.message);return}
- msg("adMsg","E'lon yuborildi. Administrator tasdiqlagach ko‘rinadi.");
+ if(error){say("adMsg","E'lon yuborilmadi: "+error.message);return}
+ say("adMsg","E'lon tekshiruvga yuborildi.");
  ["from","to","name","phone","price","vehicle","description"].forEach(id=>el(id).value="");
  await loadAds();
 }
 
 async function loadAds(){
- const {data,error}=await db.from("ads").select("*")
-  .order("created_at",{ascending:false});
+ const {data,error}=await db.from("ads").select("*").eq("status","approved").order("created_at",{ascending:false});
  if(error){el("adsList").textContent="E'lonlarni yuklashda xatolik: "+error.message;return}
- ads=data||[];
- renderAds();
+ ads=data||[];renderAds();
 }
 
 function renderAds(){
- const q=el("search").value.toLowerCase();
- const f=el("filter").value;
- const list=ads.filter(a=>
-  (!f||a.ad_type===f)&&
-  [a.ad_type,a.from_location,a.to_location,a.vehicle_type,a.description]
-   .join(" ").toLowerCase().includes(q)
- );
+ const q=el("search").value.toLowerCase(),f=el("filter").value;
+ const list=ads.filter(a=>(!f||a.ad_type===f)&&[a.ad_type,a.from_location,a.to_location,a.vehicle_type,a.description].join(" ").toLowerCase().includes(q));
  el("totalAds").textContent=ads.length;
  el("adsList").innerHTML="";
- if(!list.length){el("adsList").textContent="Hozircha e'lon yo‘q.";return}
+ if(!list.length){el("adsList").textContent="Hozircha tasdiqlangan e'lon yo‘q.";return}
  list.forEach(a=>{
-  const card=document.createElement("article");
-  card.className="ad";
-  const title=document.createElement("h3");
-  title.textContent=a.from_location+" → "+a.to_location;
-  const tag=document.createElement("span");
-  tag.className="tag";tag.textContent=a.ad_type;
-  const details=document.createElement("p");
-  details.className="muted";
-  details.textContent="Ism: "+(a.full_name||"Ko‘rsatilmagan")+
-   " | Transport: "+(a.vehicle_type||"Ko‘rsatilmagan")+
-   " | Narx: "+(a.price?Number(a.price).toLocaleString("uz-UZ")+" so‘m":"Kelishiladi")+
-   " | Telefon: "+a.phone+
-   " | "+(a.description||"Izoh yo‘q");
-  const call=document.createElement("a");
-  call.href="tel:"+String(a.phone).replace(/[^\d+]/g,"");
-  call.textContent="Qo‘ng‘iroq qilish";
-  call.className="tag";
-  card.append(tag,title,details,call);
-  el("adsList").appendChild(card);
- });
-}
-
-async function loadPlans(){
- const {data,error}=await db.from("plans").select("*").order("price");
- if(error){el("plansList").textContent="Tariflarni yuklab bo‘lmadi.";return}
- el("plansList").innerHTML="";
- (data||[]).forEach(p=>{
-  const box=document.createElement("div");box.className="ad";
-  const h=document.createElement("h3");h.textContent=p.name;
-  const price=document.createElement("p");
-  price.textContent=Number(p.price).toLocaleString("uz-UZ")+" so‘m";
-  const info=document.createElement("p");
-  info.textContent=p.duration_days+" kun | "+p.ad_limit+" ta e'lon";
-  box.append(h,price,info);
-  el("plansList").appendChild(box);
+  const box=document.createElement("article");box.className="ad-card";
+  const tag=document.createElement("span");tag.className="pill";tag.textContent=a.ad_type;
+  const h=document.createElement("h3");h.textContent=(a.from_location||"—")+" → "+(a.to_location||"—");
+  const p=document.createElement("p");p.className="muted";p.textContent=(a.vehicle_type||"Transport turi ko‘rsatilmagan")+" | "+(a.description||"Izoh yo‘q");
+  const price=document.createElement("b");price.textContent=a.price?money(a.price):"Kelishiladi";
+  const phone=document.createElement("p");phone.textContent="Telefon: "+(a.phone||"—");
+  const link=document.createElement("a");link.href="tel:"+String(a.phone||"").replace(/[^\d+]/g,"");link.textContent="📞 Qo‘ng‘iroq qilish";
+  link.className="pill";
+  box.append(tag,h,p,price,phone,link);el("adsList").appendChild(box);
  });
 }
 
 async function sendPayment(){
- if(!currentUser){msg("payMsg","Avval tizimga kiring.");return}
- const amount=Number(el("payAmount").value);
- const file=el("receipt").files[0];
- if(!amount||amount<=0||!file){msg("payMsg","Summa va chek faylini kiriting.");return}
- if(file.size>5*1024*1024){msg("payMsg","Fayl hajmi 5 MB dan oshmasin.");return}
- const path=currentUser.id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ if(!currentUser){say("payMsg","Avval tizimga kiring.");return}
+ const amount=Number(el("payAmount").value),file=el("receipt").files[0];
+ if(!amount||amount<=0||!file){say("payMsg","To‘lov summasi va chek faylini kiriting.");return}
+ if(file.size>5*1024*1024){say("payMsg","Fayl hajmi 5 MB dan oshmasin.");return}
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=currentUser.id+"/"+Date.now()+"_"+safeName;
  const {error:upErr}=await db.storage.from("payment-proofs").upload(path,file);
- if(upErr){msg("payMsg","Chek yuklanmadi: "+upErr.message);return}
+ if(upErr){say("payMsg","Chek yuklanmadi: "+upErr.message);return}
+ const method=el("payMethod").value+(chosenPlan?" — "+chosenPlan.name:"");
  const {error}=await db.from("payment_requests").insert({
-  user_id:currentUser.id,
-  amount,
-  payment_method:el("payMethod").value,
-  receipt_path:path,
-  status:"pending"
+  user_id:currentUser.id,amount,payment_method:method,receipt_path:path,status:"pending"
  });
- if(error){msg("payMsg","So‘rov saqlanmadi: "+error.message);return}
- msg("payMsg","To‘lov cheki yuborildi. Admin tekshiruvini kuting.");
- el("payAmount").value="";el("receipt").value="";
+ if(error){say("payMsg","So‘rov saqlanmadi: "+error.message);return}
+ say("payMsg","Chek yuborildi. Admin tekshiruvini kuting. Obuna tasdiqlangandan keyin faollashadi.");
+ el("receipt").value="";
+ chosenPlan=null;
 }
 
-async function loadAdmin(){
- const {data:adData,error:adError}=await db.from("ads")
-  .select("*").order("created_at",{ascending:false});
- el("adminAds").innerHTML="";
- if(adError){el("adminAds").textContent=adError.message;return}
- (adData||[]).forEach(a=>{
-  const box=document.createElement("div");box.className="ad";
-  const p=document.createElement("p");
-  p.textContent=a.ad_type+": "+a.from_location+" → "+a.to_location+" | "+a.status;
-  box.appendChild(p);
-  if(a.status==="pending"){
-   const yes=document.createElement("button");yes.textContent="Tasdiqlash";
-   yes.onclick=()=>moderateAd(a.id,"approved");
-   const no=document.createElement("button");no.textContent="Rad etish";no.className="red";
-   no.onclick=()=>moderateAd(a.id,"rejected");
-   box.append(yes,no);
-  }
-  el("adminAds").appendChild(box);
+async function adminTab(tab){
+ if(!isAdmin)return;
+ const area=el("adminContent");area.innerHTML="<p>Yuklanmoqda...</p>";
+ if(tab==="overview"){
+  try{
+   const [u,a,p,admins]=await Promise.all([
+    db.from("profiles").select("*",{count:"exact",head:true}),
+    db.from("ads").select("*",{count:"exact",head:true}),
+    db.from("payment_requests").select("*",{count:"exact",head:true}),
+    db.from("admin_users").select("*",{count:"exact",head:true})
+   ]);
+   area.innerHTML="<div class='account-grid'>"+
+    statBox("Foydalanuvchilar",u.count)+statBox("E'lonlar",a.count)+
+    statBox("To‘lov so‘rovlari",p.count)+statBox("Adminlar",admins.count)+
+    "</div><p class='message'>Balans va moliyaviy operatsiyalar serverdagi xavfsiz funksiyalar orqali bajariladi.</p>"+
+    "<button onclick='adminTab(\"profiles\")'>Balanslarni boshqarish</button> "+
+    "<button onclick='adminTab(\"payments\")'>To‘lovlarni ko‘rish</button>";
+  }catch(e){area.textContent=e.message}
+  return;
+ }
+ const tables={
+  profiles:"profiles",payments:"payment_requests",ads:"ads",admins:"admin_users",
+  plans:"plans",ledger:"platform_ledger",withdrawals:"withdrawal_requests",
+  referrals:"referrals",support_tickets:"support_tickets",platform_settings:"platform_settings"
+ };
+ const table=tables[tab];if(!table)return;
+ const {data,error}=await db.from(table).select("*").limit(200);
+ if(error){area.textContent="Jadvalni yuklab bo‘lmadi: "+error.message;return}
+ adminRows=data||[];
+ if(!adminRows.length){area.textContent="Hozircha ma'lumot yo‘q.";return}
+ const keys=[...new Set(adminRows.flatMap(r=>Object.keys(r)))];
+ let html="<div class='table-wrap'><table><thead><tr>";
+ keys.forEach(k=>html+="<th>"+safe(k)+"</th>");
+ html+="<th>Amallar</th></tr></thead><tbody>";
+ adminRows.forEach((r,i)=>{
+  html+="<tr>";keys.forEach(k=>html+="<td>"+safe(typeof r[k]==="object"?JSON.stringify(r[k]):r[k])+"</td>");
+  html+="<td>";
+  if(tab==="profiles")html+="<button onclick='adjustBalance("+i+")'>Balans</button>";
+  if(tab==="payments")html+="<button onclick='openReceipt("+i+")'>Chek</button><button class='success' onclick='reviewPayment("+i+",true)'>Tasdiqlash</button><button class='danger' onclick='reviewPayment("+i+",false)'>Rad etish</button>";
+  if(tab==="ads"&&r.status==="pending")html+="<button class='success' onclick='moderateAd("+i+",\"approved\")'>Tasdiqlash</button><button class='danger' onclick='moderateAd("+i+",\"rejected\")'>Rad etish</button>";
+  html+="</td></tr>";
  });
- const {data:payments,error}=await db.from("payment_requests")
-  .select("*").order("created_at",{ascending:false});
- el("adminPayments").innerHTML="";
- if(error){el("adminPayments").textContent=error.message;return}
- (payments||[]).forEach(p=>{
-  const box=document.createElement("div");box.className="ad";
-  const t=document.createElement("p");
-  t.textContent="To‘lov: "+p.amount+" so‘m | "+p.payment_method+" | "+p.status;
-  box.appendChild(t);
-  const link=document.createElement("button");link.textContent="Chekni ko‘rish";
-  link.onclick=()=>openReceipt(p.receipt_path);
-  box.appendChild(link);
-  if(p.status==="pending"){
-   const yes=document.createElement("button");yes.textContent="Tasdiqlash";
-   yes.onclick=()=>reviewPayment(p.id,"approved");
-   const no=document.createElement("button");no.textContent="Rad etish";no.className="red";
-   no.onclick=()=>reviewPayment(p.id,"rejected");
-   box.append(yes,no);
-  }
-  el("adminPayments").appendChild(box);
- });
+ html+="</tbody></table></div>";
+ area.innerHTML=html;
 }
 
-async function moderateAd(id,status){
- const {error}=await db.from("ads").update({status}).eq("id",id);
- if(error){alert(error.message);return}
- await loadAds();await loadAdmin();
+function statBox(title,value){
+ return "<div class='account-box'>"+safe(title)+"<strong>"+(value??0)+"</strong></div>";
 }
 
-async function reviewPayment(id,status){
- const {error}=await db.from("payment_requests").update({
-  status,reviewed_at:new Date().toISOString()
- }).eq("id",id);
- if(error){alert(error.message);return}
- await loadAdmin();
+async function callAdmin(name,args){
+ const {data,error}=await db.rpc(name,args);
+ if(error)throw error;
+ return data;
 }
 
-async function openReceipt(path){
- const {data,error}=await db.storage.from("payment-proofs")
-  .createSignedUrl(path,60);
+async function adjustBalance(i){
+ const r=adminRows[i],uid=r.id||r.user_id;
+ if(!uid){alert("Foydalanuvchi ID topilmadi.");return}
+ const amount=prompt("Balansga qo‘shish uchun musbat, ayirish uchun manfiy summa:");
+ if(amount===null)return;
+ const n=Number(amount);if(!Number.isFinite(n)||n===0){alert("Summani to‘g‘ri kiriting.");return}
+ const reason=prompt("Operatsiya sababi:");
+ if(reason===null)return;
+ try{
+  await callAdmin("admin_adjust_balance",{p_user_id:uid,p_amount:n,p_reason:reason});
+  alert("Balans amali bajarildi.");await adminTab("profiles");
+ }catch(e){alert("Balans o‘zgarmadi: "+e.message+"\nSupabase'da admin_adjust_balance xavfsiz funksiyasini yaratish kerak.")}
+}
+
+async function reviewPayment(i,approved){
+ const r=adminRows[i];
+ if(!confirm(approved?"To‘lovni tasdiqlaysizmi?":"To‘lovni rad etasizmi?"))return;
+ try{
+  await callAdmin("admin_review_payment",{p_payment_id:r.id,p_approved:approved});
+  alert("So‘rov bajarildi.");await adminTab("payments");await loadUser();
+ }catch(e){alert("To‘lov amali bajarilmadi: "+e.message+"\nSupabase'da admin_review_payment funksiyasi kerak.")}
+}
+
+async function moderateAd(i,status){
+ const r=adminRows[i];
+ try{
+  await callAdmin("admin_moderate_ad",{p_ad_id:r.id,p_status:status});
+  await adminTab("ads");await loadAds();
+ }catch(e){alert("E'lon holati o‘zgarmadi: "+e.message+"\nSupabase'da admin_moderate_ad funksiyasi kerak.")}
+}
+
+async function openReceipt(i){
+ const r=adminRows[i];
+ const path=r.receipt_path||r.proof_path||r.file_path;
+ if(!path){alert("Chek manzili topilmadi.");return}
+ const {data,error}=await db.storage.from("payment-proofs").createSignedUrl(path,300);
  if(error){alert(error.message);return}
  window.open(data.signedUrl,"_blank");
 }
