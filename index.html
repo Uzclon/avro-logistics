@@ -3,530 +3,303 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AVRO LOGISTICS — Yuk va transport bozori</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVRO LOGISTICS — Hamkorlik platformasi</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
- --navy:#10213d;--blue:#1769e8;--sky:#eaf2ff;
- --green:#10a875;--text:#192943;--muted:#718096;
- --bg:#f4f7fc;--white:#fff;--border:#e5eaf2;
-}
+:root{--navy:#081a32;--blue:#123c69;--orange:#ff8a24;--bg:#f3f6fb;--white:#fff;--muted:#718096;--green:#159765}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{border:0;border-radius:10px;padding:12px 17px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
-button:hover{filter:brightness(.94)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#eaf0fa;color:var(--navy)}
-.success{background:var(--green)}
-.danger{background:#d83c4b}
-.dark{background:var(--navy)}
-header{background:var(--navy);color:white;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px #07152b22}
-.header-inner{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:23px;font-weight:900;letter-spacing:.5px}
-.logo span{color:#65a9ff}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:#e5edfa;text-decoration:none;font-size:14px}
-nav a:hover{color:#70b1ff}
-.header-actions{display:flex;gap:8px;align-items:center}
-.hero{background:linear-gradient(115deg,#0d1d36 0%,#123f7d 65%,#1975d6 100%);color:white;padding:70px 20px 65px;overflow:hidden}
-.hero-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}
-.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:0 0 18px}
-.hero p{color:#d5e5fa;font-size:17px;line-height:1.7;max-width:650px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
-.hero-actions button{padding:15px 21px}
-.hero-visual{background:#ffffff12;border:1px solid #ffffff2c;border-radius:25px;padding:25px;backdrop-filter:blur(10px)}
-.route{padding:15px;background:#ffffff12;border-radius:14px;margin:10px 0}
-.route strong{display:block;font-size:18px;margin:7px 0}
-.route small{color:#c6ddfa}
-.wrap{max-width:1160px;margin:auto;padding:28px 18px}
-.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:10px 0 20px}
-.section-title h2{font-size:27px;margin:0 0 7px}
-.section-title p{color:var(--muted);margin:0;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-30px;position:relative}
-.stat,.panel,.ad-card,.plan-card{background:white;border:1px solid var(--border);border-radius:16px;box-shadow:0 6px 24px #132a4b08}
-.stat{padding:20px}
-.stat strong{font-size:28px;color:var(--blue);display:block;margin-bottom:6px}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:#14243a}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{color:#dce8f6;text-decoration:none;font-size:14px}
+.btn{padding:12px 19px;border-radius:10px;font-weight:700;background:var(--orange);color:#17263a}
+.btn.dark{background:var(--navy);color:white}
+.btn.light{background:#eaf1fa;color:var(--navy)}
+.hero{background:linear-gradient(110deg,rgba(5,19,38,.97),rgba(12,49,85,.85)),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:85px 6% 75px}
+.hero-inner{max-width:1150px;margin:auto}
+.eyebrow{color:#ffb66d;font-weight:800;letter-spacing:2px;font-size:12px}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;max-width:720px;margin:18px 0}
+.hero p{color:#d4e0ed;max-width:620px;line-height:1.8;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn.secondary{background:transparent;border:1px solid #a9bfd8;color:white}
+.stats{max-width:1100px;margin:-28px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.stat{background:white;padding:22px;border-radius:15px;box-shadow:0 8px 28px #0b234014}
+.stat strong{font-size:25px;color:var(--blue);display:block}
 .stat span{font-size:13px;color:var(--muted)}
-.panel{padding:23px;margin:20px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-label{display:block;font-size:13px;font-weight:bold;margin:8px 0 5px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d8e0eb;border-radius:9px;background:#fff;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e81a}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
+section{padding:65px 6%}
+.container{max-width:1100px;margin:auto}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:32px;margin:0 0 10px;color:var(--navy)}
+.section-title p{color:var(--muted);line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid #e5ebf3;border-radius:17px;padding:25px;box-shadow:0 8px 25px #0b234008}
+.card h3{margin:10px 0;color:var(--navy)}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.card .emoji{font-size:30px}
+.price{font-size:28px;font-weight:900;color:var(--blue);margin:16px 0}
+.price small{font-size:13px;color:var(--muted);font-weight:500}
+.highlight{border:2px solid var(--orange);position:relative}
+.tag{background:#fff1e4;color:#b85d0a;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800}
+.notice{background:#fff7eb;border:1px solid #ffd8ae;padding:16px;border-radius:12px;color:#75430f;font-size:13px;line-height:1.7}
+.green-notice{background:#eaf8f1;border:1px solid #c5ead7;color:#176343;padding:14px;border-radius:12px;font-size:13px;line-height:1.6}
+.panel{background:white;border:1px solid #e3eaf3;border-radius:18px;padding:25px;box-shadow:0 10px 30px #0b23400a}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #d9e1ec;border-radius:9px;background:#fff;outline:none}
+input:focus,select:focus{border-color:#397dbd}
+.full{width:100%;margin-top:17px}
 .hidden{display:none!important}
-.message{padding:12px;border-radius:9px;background:#edf4ff;color:#174b91;margin:12px 0;font-size:14px}
-.ad-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ad-card{padding:18px}
-.ad-card h3{margin:10px 0}
-.pill{display:inline-block;background:#eaf2ff;color:#1769d9;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:bold}
-.price{font-size:24px;font-weight:900;color:var(--navy);margin:13px 0}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.plan-card{padding:23px;position:relative;display:flex;flex-direction:column}
-.plan-card.featured{border:2px solid var(--blue);box-shadow:0 12px 30px #1769e81b}
-.plan-card h3{font-size:21px;margin:12px 0 3px}
-.plan-card .price{font-size:29px}
-.plan-card ul{padding-left:19px;color:#5c6b82;line-height:2;font-size:14px;flex:1}
-.plan-card button{width:100%;margin-top:12px}
-.popular{position:absolute;right:15px;top:15px;background:#1769e8;color:white;border-radius:20px;padding:6px 9px;font-size:11px}
-.account-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.account-box{background:#f5f8fd;padding:17px;border-radius:12px}
-.account-box strong{display:block;font-size:23px;margin-top:8px;color:var(--blue)}
-.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.admin-nav button{font-size:13px;padding:10px}
-.table-wrap{overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:600px}
-th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-th{background:#f2f6fc}
-td button{padding:7px 9px;font-size:12px;margin:2px}
-footer{background:var(--navy);color:white;padding:35px 20px;margin-top:40px}
-.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer p{color:#bdcce1;font-size:13px}
-@media(max-width:850px){
- .hero-inner{grid-template-columns:1fr}.hero-visual{display:none}
- .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
- .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
- .header-inner{align-items:flex-start;flex-wrap:wrap}
- nav{order:3;width:100%;gap:13px}
- nav a{font-size:12px}
- .header-actions{margin-left:auto}
- .hero{padding:45px 18px}
- .grid,.ad-list,.plans{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
- .panel{padding:16px}
- .account-grid{grid-template-columns:1fr}
- .section-title h2{font-size:23px}
-}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.balance{background:linear-gradient(135deg,#0a2444,#174d80);color:white;padding:22px;border-radius:15px}
+.balance small{color:#c6d7e9}
+.balance strong{display:block;font-size:27px;margin-top:9px}
+.status{display:inline-block;padding:6px 10px;border-radius:30px;background:#fff1df;color:#9b5a10;font-size:12px;font-weight:800}
+footer{background:#07172b;color:#d5e0ec;padding:35px 6%;text-align:center}
+footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
+#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102943;color:white;padding:13px 20px;border-radius:10px;display:none;z-index:20;max-width:90%;box-shadow:0 8px 25px #0003}
+@media(max-width:750px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:60px 6%}.stats,.cards,.auth-grid,.dashboard{grid-template-columns:1fr}.stat{padding:17px}section{padding:48px 5%}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="header-inner">
-  <div class="logo">AVRO <span>LOGISTICS</span></div>
-  <nav>
-   <a href="#home">Bosh sahifa</a>
-   <a href="#ads">E'lonlar</a>
-   <a href="#add">E'lon berish</a>
-   <a href="#plans">Tariflar</a>
-   <a href="#account">Kabinet</a>
-  </nav>
-  <div class="header-actions">
-   <button id="loginTop" onclick="document.getElementById('auth').scrollIntoView()">Kirish</button>
-   <button id="logoutTop" class="secondary hidden" onclick="signOut()">Chiqish</button>
-  </div>
- </div>
+ <div class="logo">AVRO <span>LOGISTICS</span></div>
+ <nav>
+  <a href="#about">Biz haqimizda</a>
+  <a href="#directions">Yo‘nalishlar</a>
+  <a href="#plans">Hamkorlik</a>
+  <a href="#account">Kabinet</a>
+  <button class="btn" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Hamkor bo‘lish</button>
+ </nav>
 </header>
 
-<section class="hero" id="home">
+<div class="hero">
  <div class="hero-inner">
-  <div>
-   <span class="pill">O‘ZBEKISTON BO‘YLAB LOGISTIKA</span>
-   <h1>Yukingizga transport, transportingizga yuk toping!</h1>
-   <p>Yuk egalari, haydovchilar va yo‘lovchilar uchun yagona platforma. E'lon joylashtiring, kerakli yo‘nalishni toping va biznesingizni rivojlantiring.</p>
-   <div class="hero-actions">
-    <button class="success" onclick="document.getElementById('add').scrollIntoView()">+ E'lon joylashtirish</button>
-    <button class="secondary" onclick="document.getElementById('ads').scrollIntoView()">E'lonlarni ko‘rish</button>
-   </div>
-  </div>
-  <div class="hero-visual">
-   <h2>🚚 AVRO LOGISTICS</h2>
-   <div class="route"><small>YUK YO‘NALISHI</small><strong>Andijon → Toshkent</strong><small>Transport va yuk e'lonlari</small></div>
-   <div class="route"><small>YO‘LOVCHI TASHISH</small><strong>Viloyatlararo safarlar</strong><small>Haydovchi va yo‘lovchilar bir joyda</small></div>
-   <p>Tez. Qulay. Oson.</p>
+  <div class="eyebrow">TRANSPORT • LOGISTIKA • HAMKORLIK</div>
+  <h1>Logistika kelajagini biz bilan yarating</h1>
+  <p>Haydovchilar, yuk egalari va dispetcherlar uchun yagona hamkorlik platformasi. Ro‘yxatdan o‘ting, shaxsiy kabinetingizni yarating va logistika jamoamizga qo‘shiling.</p>
+  <div class="hero-actions">
+   <button class="btn" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Jamoaga qo‘shilish →</button>
+   <button class="btn secondary" onclick="document.getElementById('directions').scrollIntoView({behavior:'smooth'})">Batafsil ma’lumot</button>
   </div>
  </div>
-</section>
+</div>
 
-<main class="wrap">
+<div class="stats">
+ <div class="stat"><strong>24/7</strong><span>Platformadan foydalanish</span></div>
+ <div class="stat"><strong>3 yo‘nalish</strong><span>Hamkorlik imkoniyatlari</span></div>
+ <div class="stat"><strong>Online</strong><span>Shaxsiy kabinet va murojaatlar</span></div>
+</div>
 
-<section class="stats">
- <div class="stat"><strong id="totalAds">0</strong><span>Jami e'lonlar</span></div>
- <div class="stat"><strong>14</strong><span>Viloyat qamrovi</span></div>
- <div class="stat"><strong>2</strong><span>Xizmat yo‘nalishi</span></div>
- <div class="stat"><strong>24/7</strong><span>Onlayn platforma</span></div>
-</section>
-
-<section class="panel" id="auth">
- <div class="section-title"><div><h2>🔐 Kirish / Ro‘yxatdan o‘tish</h2><p>Shaxsiy kabinetingizni oching</p></div></div>
- <div class="grid">
-  <div><label>Ism familiya</label><input id="regName" placeholder="Ism familiya"></div>
-  <div><label>Telefon raqam</label><input id="regPhone" placeholder="+998901234567"></div>
-  <div><label>Email</label><input id="email" type="email" placeholder="Email manzilingiz"></div>
-  <div><label>Parol</label><input id="password" type="password" placeholder="Kamida 6 belgi"></div>
+<section id="about">
+ <div class="container">
+  <div class="section-title"><h2>AVRO LOGISTICS jamoasi</h2><p>Transport va yuk tashish xizmatlarini birlashtiruvchi hamkorlik maydoni.</p></div>
+  <div class="cards">
+   <div class="card"><div class="emoji">🚛</div><h3>Haydovchilar</h3><p>Transportingiz uchun yuk va yo‘lovchi buyurtmalarini topish imkoniyati.</p></div>
+   <div class="card"><div class="emoji">📦</div><h3>Yuk egalari</h3><p>Yuklaringiz uchun mos transport va haydovchilarni izlash.</p></div>
+   <div class="card"><div class="emoji">🤝</div><h3>Dispetcherlar</h3><p>Buyurtmalarni muvofiqlashtirish va hamkorlar bilan ishlash.</p></div>
+  </div>
  </div>
- <button onclick="signUp()">Ro‘yxatdan o‘tish</button>
- <button class="secondary" onclick="signIn()">Kirish</button>
- <p id="authMsg" class="muted"></p>
 </section>
 
-<section class="panel hidden" id="account">
- <div class="section-title"><div><h2>👤 Shaxsiy kabinet</h2><p id="userInfo"></p></div><span class="pill" id="userRole">Foydalanuvchi</span></div>
- <div class="account-grid">
-  <div class="account-box">💰 Hisob balansi<strong id="myBalance">—</strong></div>
-  <div class="account-box">🪙 Kreditlar<strong id="myCredits">—</strong></div>
-  <div class="account-box">⭐ Obuna holati<strong id="mySubscription">Tekshirilmoqda</strong></div>
+<section id="directions" style="background:#eaf0f7">
+ <div class="container">
+  <div class="section-title"><h2>Hamkorlik qanday ishlaydi?</h2><p>Ro‘yxatdan o‘tishdan hamkorlikni boshlashgacha bo‘lgan jarayon.</p></div>
+  <div class="cards">
+   <div class="card"><div class="emoji">01</div><h3>Ro‘yxatdan o‘ting</h3><p>Shaxsiy ma’lumotlaringizni kiriting va akkaunt yarating.</p></div>
+   <div class="card"><div class="emoji">02</div><h3>To‘lovni yuboring</h3><p>300 000 so‘mlik hamkorlik to‘lovini amalga oshirib, chekni yuklang.</p></div>
+   <div class="card"><div class="emoji">03</div><h3>Tasdiqni kuting</h3><p>Admin to‘lovni tekshiradi. Tasdiqlangach, hamkorlik holatingiz faollashadi.</p></div>
+  </div>
  </div>
- <p id="profileInfo" class="muted"></p>
- <button onclick="document.getElementById('plans').scrollIntoView()">Tarif tanlash</button>
- <button class="secondary" onclick="document.getElementById('payment').scrollIntoView()">To‘lov qilish</button>
- <button class="danger" onclick="signOut()">Chiqish</button>
-</section>
-
-<section class="panel" id="add">
- <div class="section-title"><div><h2>📢 E'lon joylashtirish</h2><p>Yuk yoki transport uchun e'lon bering</p></div></div>
- <div class="grid">
-  <div><label>E'lon turi</label><select id="type"><option>Yuk kerak</option><option>Transport bor</option><option>Yo‘lovchi bor</option><option>Taksi bor</option></select></div>
-  <div><label>Transport yoki yuk turi</label><input id="vehicle" placeholder="Fura, Gazel, 20 tonna..."></div>
-  <div><label>Qayerdan?</label><input id="from" placeholder="Andijon"></div>
-  <div><label>Qayerga?</label><input id="to" placeholder="Toshkent"></div>
-  <div><label>Ism</label><input id="name" placeholder="Ismingiz"></div>
-  <div><label>Telefon</label><input id="phone" placeholder="+998..."></div>
-  <div><label>Narx (so‘m)</label><input id="price" type="number" min="0" placeholder="Kelishiladi"></div>
- </div>
- <label>Qo‘shimcha ma'lumot</label>
- <textarea id="description" rows="3" placeholder="Yuk og‘irligi, transport turi, sana va boshqa ma'lumotlar..."></textarea>
- <button class="success" onclick="addAd()">E'lonni joylashtirish</button>
- <p id="adMsg" class="muted"></p>
-</section>
-
-<section id="ads">
- <div class="section-title"><div><h2>🔎 E'lonlar bozori</h2><p>Kerakli yo‘nalish bo‘yicha e'lonlarni toping</p></div></div>
- <div class="grid">
-  <input id="search" placeholder="Shahar yoki yo‘nalishni qidiring..." oninput="renderAds()">
-  <select id="filter" onchange="renderAds()">
-   <option value="">Barcha e'lonlar</option><option>Yuk kerak</option><option>Transport bor</option><option>Yo‘lovchi bor</option><option>Taksi bor</option>
-  </select>
- </div>
- <div id="adsList" class="ad-list"></div>
 </section>
 
 <section id="plans">
- <div class="section-title"><div><h2>⭐ Tariflar va pullik obunalar</h2><p>Faoliyatingizga mos tarifni tanlang</p></div></div>
- <div id="plansList" class="plans">Tariflar yuklanmoqda...</div>
- <p class="muted">Obuna to‘lovi chek yuborilib, administrator tomonidan tasdiqlangandan keyin faollashtiriladi.</p>
-</section>
-
-<section class="panel" id="payment">
- <div class="section-title"><div><h2>💳 To‘lov va chek yuborish</h2><p>Tarif xaridi uchun to‘lov ma'lumotlari</p></div></div>
- <div class="message">
-  <b>Karta:</b> 5614 6818 8656 4230<br>
-  <b>Karta egasi:</b> Bozorova Yulduzxon
+ <div class="container">
+  <div class="section-title"><h2>Hamkorlik shartlari</h2><p>Jamoaga qo‘shilish uchun bir martalik to‘lov.</p></div>
+  <div class="cards" style="max-width:650px;margin:auto">
+   <div class="card highlight">
+    <span class="tag">HAMKORLIK TARIFI</span>
+    <h3>AVRO Partner</h3>
+    <div class="price">300 000 <small>so‘m / bir martalik</small></div>
+    <p>✓ Shaxsiy kabinet</p><p>✓ Hamkorlik arizasi</p><p>✓ To‘lov holatini kuzatish</p><p>✓ Platforma yangiliklari</p>
+    <button class="btn full" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Hamkorlikka ariza berish</button>
+   </div>
+  </div>
+  <div class="notice" style="max-width:650px;margin:18px auto 0">
+   <b>Bonus haqida muhim ma’lumot:</b> 3 000 000 so‘mgacha hamkorlik bonusi faqat e’lon qilingan shartlar bajarilganda va kompaniya tomonidan tasdiqlanganda beriladi. Bonus tasdiqlanmaguncha yechib olinadigan pul hisoblanmaydi. Mukofot miqdori va to‘lash shartlari shartnomada aniq ko‘rsatilishi lozim.
+  </div>
  </div>
- <label>Tanlangan tarif</label>
- <input id="selectedPlan" readonly placeholder="Avval tarifni tanlang">
- <label>To‘lov summasi (so‘m)</label>
- <input id="payAmount" type="number" min="1" placeholder="To‘lov summasi">
- <label>To‘lov turi</label>
- <select id="payMethod"><option>Uzcard</option><option>Humo</option></select>
- <label>To‘lov chekini tanlang</label>
- <input id="receipt" type="file" accept="image/*,.pdf">
- <button class="success" onclick="sendPayment()">Chekni yuborish</button>
- <p id="payMsg" class="muted"></p>
 </section>
 
-<section class="panel hidden" id="admin">
- <div class="section-title"><div><h2>🛡 AVRO ADMIN BOSHQARUVI</h2><p>Faqat tasdiqlangan administratorlar uchun</p></div><span class="pill">Admin rejimi</span></div>
- <div class="admin-nav">
-  <button onclick="adminTab('overview')">📊 Umumiy</button>
-  <button onclick="adminTab('profiles')">👥 Foydalanuvchilar</button>
-  <button onclick="adminTab('payments')">💳 To‘lovlar</button>
-  <button onclick="adminTab('ads')">📦 E'lonlar</button>
-  <button onclick="adminTab('admins')">🛡 Adminlar</button>
-  <button onclick="adminTab('plans')">⭐ Tariflar</button>
-  <button onclick="adminTab('ledger')">📒 Moliya</button>
-  <button onclick="adminTab('withdrawals')">💸 Pul yechish</button>
-  <button onclick="adminTab('referrals')">🤝 Takliflar</button>
-  <button onclick="adminTab('support_tickets')">💬 Murojaatlar</button>
-  <button onclick="adminTab('platform_settings')">⚙ Sozlamalar</button>
+<section id="account" style="background:#eaf0f7">
+ <div class="container">
+  <div class="section-title"><h2>Hamkorlik kabineti</h2><p>Ro‘yxatdan o‘ting yoki akkauntingizga kiring.</p></div>
+  <div id="authArea" class="auth-grid">
+   <div class="panel">
+    <h3>Yangi akkaunt yaratish</h3>
+    <label>To‘liq ism</label><input id="regName" placeholder="Ism va familiyangiz">
+    <label>Telefon raqam</label><input id="regPhone" placeholder="+998 90 123 45 67">
+    <label>Elektron pochta</label><input id="regEmail" type="email" placeholder="email@example.com">
+    <label>Parol</label><input id="regPassword" type="password" placeholder="Kamida 6 ta belgi">
+    <label>Hamkorlik yo‘nalishi</label>
+    <select id="regRole"><option value="driver">Haydovchi</option><option value="cargo_owner">Yuk egasi</option><option value="dispatcher">Dispetcher</option></select>
+    <button class="btn full" onclick="register()">Ro‘yxatdan o‘tish</button>
+   </div>
+   <div class="panel">
+    <h3>Akkauntga kirish</h3>
+    <label>Elektron pochta</label><input id="loginEmail" type="email" placeholder="email@example.com">
+    <label>Parol</label><input id="loginPassword" type="password" placeholder="Parolingiz">
+    <button class="btn dark full" onclick="login()">Kirish</button>
+    <p style="color:#718096;font-size:13px;line-height:1.6">Akkauntingiz bo‘lmasa, chap tomondagi shakl orqali ro‘yxatdan o‘ting.</p>
+   </div>
+  </div>
+
+  <div id="userArea" class="hidden">
+   <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+     <div><h2 id="welcome">Shaxsiy kabinet</h2><span class="status" id="memberStatus">To‘lov kutilmoqda</span></div>
+     <button class="btn light" onclick="logout()">Chiqish</button>
+    </div>
+    <div class="dashboard">
+     <div class="balance"><small>Hamkorlik bonusi</small><strong>3 000 000 so‘m</strong><small>Kutilayotgan bonus — shartlar tasdiqlanishi kerak</small></div>
+     <div class="card"><small style="color:#718096">Hamkorlik to‘lovi</small><div class="price">300 000</div><span class="status" id="paymentStatus">To‘lov kutilmoqda</span></div>
+     <div class="card"><small style="color:#718096">Akkaunt holati</small><h3 id="accountStatus">Ariza berilmagan</h3><p>To‘lov tasdiqlangach yangilanadi.</p></div>
+    </div>
+   </div>
+
+   <div class="auth-grid" style="margin-top:20px">
+    <div class="panel">
+     <h3>Hamkorlik to‘lovini yuborish</h3>
+     <div class="notice">300 000 so‘m to‘lovni ko‘rsatilgan karta orqali amalga oshiring. Karta egasining ismini va to‘lov summasini tekshiring.</div>
+     <label>To‘lov usuli</label>
+     <select id="payMethod"><option>Uzcard</option><option>Humo</option></select>
+     <div class="green-notice" style="margin-top:12px">
+      <b>Karta rekvizitlari</b><br>
+      Karta raqami: <b>5614 6818 8656 4230</b><br>
+      Karta egasi: <b>Bozorova Yulduzxon</b>
+     </div>
+     <label>To‘lov cheki (rasm yoki PDF)</label>
+     <input id="receipt" type="file" accept="image/*,.pdf">
+     <div class="notice" style="margin-top:12px"><b>Diqqat!</b> Soxta chek yubormang. Soxta to‘lov hujjati aniqlansa, akkauntingiz bloklanishi mumkin.</div>
+     <button class="btn full" onclick="sendPayment()">Chekni yuborish</button>
+    </div>
+    <div class="panel">
+     <h3>Bonus va pul yechish</h3>
+     <div class="notice">3 000 000 so‘mlik bonus shartlar bajarilib, admin tomonidan tasdiqlangandan keyin to‘lanishi mumkin. Hozircha bu summa kutilayotgan bonus hisoblanadi.</div>
+     <label>Yechish usuli</label><select id="withdrawMethod"><option>Uzcard</option><option>Humo</option></select>
+     <label>Karta raqami</label><input id="withdrawCard" placeholder="8600 0000 0000 0000">
+     <label>Yechish summasi</label><input id="withdrawAmount" type="number" placeholder="Summa">
+     <button class="btn dark full" onclick="requestWithdrawal()">Pul yechish so‘rovini yuborish</button>
+     <p style="font-size:12px;color:#718096;line-height:1.6">So‘rov faqat tasdiqlangan va to‘lashga ruxsat berilgan mablag‘ mavjud bo‘lganda qabul qilinadi.</p>
+    </div>
+   </div>
+  </div>
  </div>
- <div id="adminContent"><p>Admin bo‘limini tanlang.</p></div>
 </section>
 
-<section class="panel">
- <h2>🛟 Yordam xizmati</h2>
- <p>Sayt bo‘yicha savol yoki muammo bo‘lsa administratorga murojaat qiling.</p>
- <a href="https://t.me/uzreo_1" target="_blank"><button class="success">Telegram orqali bog‘lanish</button></a>
-</section>
-
-</main>
-
-<footer><div class="footer-inner"><div><div class="logo">AVRO <span>LOGISTICS</span></div><p>O‘zbekiston bo‘ylab yuk va yo‘lovchi tashish platformasi.</p></div><div><b>Aloqa</b><p>Telegram: @uzreo_1</p><p>Yuk va transport — bir platformada.</p></div></div></footer>
+<footer>
+ <div class="logo">AVRO <span>LOGISTICS</span></div>
+ <p>Transport va logistika hamkorlik platformasi.</p>
+ <p>To‘lov, bonus va hamkorlik shartlari kompaniya tomonidan tasdiqlangan rasmiy qoidalarga muvofiq amalga oshiriladi.</p>
+ <p>© 2026 AVRO LOGISTICS. Barcha huquqlar himoyalangan.</p>
+</footer>
+<div id="message"></div>
 
 <script>
-const SUPABASE_URL="https://jjfdogqqvvgfqcdvygqz.supabase.co";
-const SUPABASE_KEY="sb_publishable_vzTisjZTrO1lUcWv-exBKQ_HijP-gYO";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const el=id=>document.getElementById(id);
-const say=(id,t)=>el(id).textContent=t;
-let currentUser=null,isAdmin=false,ads=[],plans=[],chosenPlan=null,adminRows=[];
+const SUPABASE_URL = "https://jjfdogqqvvgfqcdvygqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vzTisjZTrO1lUcWv-exBKQ_HijP-gYO";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null;
 
-function money(n){return Number(n||0).toLocaleString("uz-UZ")+" so‘m"}
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-async function signUp(){
- const email=el("email").value.trim(),password=el("password").value;
- const full_name=el("regName").value.trim(),phone=el("regPhone").value.trim();
- if(!email||password.length<6){say("authMsg","Email va kamida 6 belgili parol kiriting.");return}
- const {data,error}=await db.auth.signUp({email,password});
- if(error){say("authMsg",error.message);return}
+function msg(t){
+ const el=document.getElementById('message');
+ el.textContent=t;el.style.display='block';
+ setTimeout(()=>el.style.display='none',4500);
+}
+function setBusy(button, busy, text){
+ if(button){button.disabled=busy;button.textContent=busy?'Kuting...':text;}
+}
+async function register(){
+ const name=document.getElementById('regName').value.trim();
+ const phone=document.getElementById('regPhone').value.trim();
+ const email=document.getElementById('regEmail').value.trim();
+ const password=document.getElementById('regPassword').value;
+ const role=document.getElementById('regRole').value;
+ if(!name||!phone||!email||password.length<6){msg('Barcha maydonlarni to‘ldiring. Parol kamida 6 belgi bo‘lsin.');return;}
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone:phone,role:role}}});
+ if(error){msg(error.message);return;}
  if(data.user){
-  const {error:pe}=await db.from("profiles").upsert({id:data.user.id,full_name,phone});
-  if(pe){say("authMsg","Hisob yaratildi, profil xatosi: "+pe.message);return}
+  const {error:profileError}=await db.from('profiles').upsert({id:data.user.id,full_name:name,phone:phone});
+  if(profileError){msg('Akkaunt yaratildi, profilni saqlashda xatolik: '+profileError.message);return;}
  }
- say("authMsg","Ro‘yxatdan o‘tish so‘rovi yuborildi. Email tasdiqlash talab qilinishi mumkin.");
- await loadUser();
+ msg('Ro‘yxatdan o‘tish yuborildi. Email tasdiqlash talab qilinsa, pochtangizni tekshiring.');
 }
-
-async function signIn(){
- const {error}=await db.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});
- if(error){say("authMsg",error.message);return}
- say("authMsg","Tizimga kirdingiz.");
- await loadUser();
+async function login(){
+ const email=document.getElementById('loginEmail').value.trim();
+ const password=document.getElementById('loginPassword').value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg('Kirish amalga oshmadi: '+error.message);return;}
+ currentUser=data.user;await showUser();
 }
-
-async function signOut(){
- await db.auth.signOut();
- currentUser=null;isAdmin=false;
- await loadUser();
+async function logout(){
+ await db.auth.signOut();currentUser=null;
+ document.getElementById('authArea').classList.remove('hidden');
+ document.getElementById('userArea').classList.add('hidden');
+ msg('Akkauntdan chiqildi.');
 }
-
-async function loadUser(){
- const {data}=await db.auth.getUser();
- currentUser=data.user||null;
- el("auth").classList.toggle("hidden",!!currentUser);
- el("account").classList.toggle("hidden",!currentUser);
- el("admin").classList.add("hidden");
- el("loginTop").classList.toggle("hidden",!!currentUser);
- el("logoutTop").classList.toggle("hidden",!currentUser);
- if(currentUser){
-  el("userInfo").textContent=currentUser.email;
-  const {data:p}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
-  el("profileInfo").textContent=p?"Ism: "+(p.full_name||"—")+" | Telefon: "+(p.phone||"—"):"Profil ma'lumotlari mavjud emas.";
-  el("myBalance").textContent=money(p?.balance??p?.wallet_balance??0);
-  el("myCredits").textContent=String(p?.credits??p?.credit_balance??0);
-  const {data:a}=await db.rpc("is_admin");
-  isAdmin=a===true;
-  if(isAdmin){
-   el("userRole").textContent="Administrator";
-   el("admin").classList.remove("hidden");
-   await adminTab("overview");
-  }else{
-   el("userRole").textContent="Foydalanuvchi";
-  }
-  await loadSubscription();
- }else{
-  el("myBalance").textContent="—";el("myCredits").textContent="—";
-  el("mySubscription").textContent="Faol obuna yo‘q";
+async function showUser(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user)return;
+ currentUser=user;
+ document.getElementById('authArea').classList.add('hidden');
+ document.getElementById('userArea').classList.remove('hidden');
+ const {data:profile}=await db.from('profiles').select('full_name').eq('id',user.id).maybeSingle();
+ document.getElementById('welcome').textContent='Xush kelibsiz, '+(profile?.full_name||user.email);
+ const {data:payments}=await db.from('payment_requests').select('status').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);
+ if(payments&&payments.length){
+  const s=payments[0].status;
+  document.getElementById('paymentStatus').textContent=s==='approved'?'To‘lov tasdiqlandi':s==='rejected'?'To‘lov rad etildi':'Tekshiruvda';
+  document.getElementById('memberStatus').textContent=s==='approved'?'To‘lov tasdiqlandi':'To‘lov holati: '+s;
+  document.getElementById('accountStatus').textContent=s==='approved'?'To‘lov tasdiqlandi':'Faollashish kutilmoqda';
  }
- await loadAds();
 }
-
-async function loadSubscription(){
- const {data,error}=await db.from("user_subscriptions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(1);
- if(error||!data?.length){el("mySubscription").textContent="Faol obuna yo‘q";return}
- const s=data[0];
- el("mySubscription").textContent=s.status||"Tekshirilmoqda";
-}
-
-async function loadPlans(){
- const {data,error}=await db.from("plans").select("*").order("price");
- if(error){el("plansList").textContent="Tariflarni yuklashda xatolik: "+error.message;return}
- plans=data||[];
- el("plansList").innerHTML="";
- plans.forEach((p,i)=>{
-  const box=document.createElement("div");
-  box.className="plan-card"+(String(p.name).toLowerCase()==="pro"?" featured":"");
-  if(String(p.name).toLowerCase()==="pro"){
-   const badge=document.createElement("span");badge.className="popular";badge.textContent="OMMABOP";box.appendChild(badge);
-  }
-  const h=document.createElement("h3");h.textContent=p.name;
-  const price=document.createElement("div");price.className="price";price.textContent=money(p.price);
-  const duration=document.createElement("p");duration.className="muted";duration.textContent=(p.duration_days||0)+" kunlik obuna";
-  const list=document.createElement("ul");
-  ["E'lonlar: "+(p.ad_limit??0),"VIP imkoniyatlar: "+(p.vip_limit??0),"Kabinet orqali boshqaruv"].forEach(t=>{
-   const li=document.createElement("li");li.textContent=t;list.appendChild(li);
-  });
-  const btn=document.createElement("button");btn.textContent="Tarifni sotib olish";
-  btn.onclick=()=>choosePlan(p);
-  box.append(h,price,duration,list,btn);
-  el("plansList").appendChild(box);
- });
-}
-
-function choosePlan(p){
- if(!currentUser){alert("Tarif sotib olish uchun avval tizimga kiring.");el("auth").scrollIntoView();return}
- chosenPlan=p;
- el("selectedPlan").value=p.name;
- el("payAmount").value=p.price;
- el("payment").scrollIntoView({behavior:"smooth"});
-}
-
-async function addAd(){
- if(!currentUser){say("adMsg","Avval tizimga kiring.");return}
- const ad={
-  user_id:currentUser.id,ad_type:el("type").value,
-  from_location:el("from").value.trim(),to_location:el("to").value.trim(),
-  full_name:el("name").value.trim(),phone:el("phone").value.trim(),
-  price:el("price").value?Number(el("price").value):null,
-  vehicle_type:el("vehicle").value.trim(),description:el("description").value.trim(),
-  status:"pending"
- };
- if(!ad.from_location||!ad.to_location||!ad.phone){say("adMsg","Qayerdan, qayerga va telefonni kiriting.");return}
- const {error}=await db.from("ads").insert(ad);
- if(error){say("adMsg","E'lon yuborilmadi: "+error.message);return}
- say("adMsg","E'lon tekshiruvga yuborildi.");
- ["from","to","name","phone","price","vehicle","description"].forEach(id=>el(id).value="");
- await loadAds();
-}
-
-async function loadAds(){
- const {data,error}=await db.from("ads").select("*").eq("status","approved").order("created_at",{ascending:false});
- if(error){el("adsList").textContent="E'lonlarni yuklashda xatolik: "+error.message;return}
- ads=data||[];renderAds();
-}
-
-function renderAds(){
- const q=el("search").value.toLowerCase(),f=el("filter").value;
- const list=ads.filter(a=>(!f||a.ad_type===f)&&[a.ad_type,a.from_location,a.to_location,a.vehicle_type,a.description].join(" ").toLowerCase().includes(q));
- el("totalAds").textContent=ads.length;
- el("adsList").innerHTML="";
- if(!list.length){el("adsList").textContent="Hozircha tasdiqlangan e'lon yo‘q.";return}
- list.forEach(a=>{
-  const box=document.createElement("article");box.className="ad-card";
-  const tag=document.createElement("span");tag.className="pill";tag.textContent=a.ad_type;
-  const h=document.createElement("h3");h.textContent=(a.from_location||"—")+" → "+(a.to_location||"—");
-  const p=document.createElement("p");p.className="muted";p.textContent=(a.vehicle_type||"Transport turi ko‘rsatilmagan")+" | "+(a.description||"Izoh yo‘q");
-  const price=document.createElement("b");price.textContent=a.price?money(a.price):"Kelishiladi";
-  const phone=document.createElement("p");phone.textContent="Telefon: "+(a.phone||"—");
-  const link=document.createElement("a");link.href="tel:"+String(a.phone||"").replace(/[^\d+]/g,"");link.textContent="📞 Qo‘ng‘iroq qilish";
-  link.className="pill";
-  box.append(tag,h,p,price,phone,link);el("adsList").appendChild(box);
- });
-}
-
 async function sendPayment(){
- if(!currentUser){say("payMsg","Avval tizimga kiring.");return}
- const amount=Number(el("payAmount").value),file=el("receipt").files[0];
- if(!amount||amount<=0||!file){say("payMsg","To‘lov summasi va chek faylini kiriting.");return}
- if(file.size>5*1024*1024){say("payMsg","Fayl hajmi 5 MB dan oshmasin.");return}
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
- const path=currentUser.id+"/"+Date.now()+"_"+safeName;
- const {error:upErr}=await db.storage.from("payment-proofs").upload(path,file);
- if(upErr){say("payMsg","Chek yuklanmadi: "+upErr.message);return}
- const method=el("payMethod").value+(chosenPlan?" — "+chosenPlan.name:"");
- const {error}=await db.from("payment_requests").insert({
-  user_id:currentUser.id,amount,payment_method:method,receipt_path:path,status:"pending"
+ if(!currentUser){msg('Avval akkauntga kiring.');return;}
+ const file=document.getElementById('receipt').files[0];
+ if(!file){msg('Avval to‘lov chekini tanlang.');return;}
+ if(file.size>5*1024*1024){msg('Fayl hajmi 5 MB dan oshmasin.');return;}
+ const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-zA-Z0-9]/g,'');
+ const path=currentUser.id+'/'+Date.now()+'_receipt.'+ext;
+ const {error:uploadError}=await db.storage.from('payment-proofs').upload(path,file,{upsert:false});
+ if(uploadError){msg('Chek yuklanmadi: '+uploadError.message);return;}
+ const method=document.getElementById('payMethod').value;
+ const {error}=await db.from('payment_requests').insert({
+  user_id:currentUser.id,
+  amount:300000,
+  payment_method:method+' — AVRO Partner',
+  receipt_path:path,
+  status:'pending'
  });
- if(error){say("payMsg","So‘rov saqlanmadi: "+error.message);return}
- say("payMsg","Chek yuborildi. Admin tekshiruvini kuting. Obuna tasdiqlangandan keyin faollashadi.");
- el("receipt").value="";
- chosenPlan=null;
+ if(error){msg('Chek yuklandi, lekin ariza saqlanmadi: '+error.message);return;}
+ msg('Chekingiz yuborildi. Admin tekshiruvini kuting.');
+ await showUser();
 }
-
-async function adminTab(tab){
- if(!isAdmin)return;
- const area=el("adminContent");area.innerHTML="<p>Yuklanmoqda...</p>";
- if(tab==="overview"){
-  try{
-   const [u,a,p,admins]=await Promise.all([
-    db.from("profiles").select("*",{count:"exact",head:true}),
-    db.from("ads").select("*",{count:"exact",head:true}),
-    db.from("payment_requests").select("*",{count:"exact",head:true}),
-    db.from("admin_users").select("*",{count:"exact",head:true})
-   ]);
-   area.innerHTML="<div class='account-grid'>"+
-    statBox("Foydalanuvchilar",u.count)+statBox("E'lonlar",a.count)+
-    statBox("To‘lov so‘rovlari",p.count)+statBox("Adminlar",admins.count)+
-    "</div><p class='message'>Balans va moliyaviy operatsiyalar serverdagi xavfsiz funksiyalar orqali bajariladi.</p>"+
-    "<button onclick='adminTab(\"profiles\")'>Balanslarni boshqarish</button> "+
-    "<button onclick='adminTab(\"payments\")'>To‘lovlarni ko‘rish</button>";
-  }catch(e){area.textContent=e.message}
-  return;
- }
- const tables={
-  profiles:"profiles",payments:"payment_requests",ads:"ads",admins:"admin_users",
-  plans:"plans",ledger:"platform_ledger",withdrawals:"withdrawal_requests",
-  referrals:"referrals",support_tickets:"support_tickets",platform_settings:"platform_settings"
- };
- const table=tables[tab];if(!table)return;
- const {data,error}=await db.from(table).select("*").limit(200);
- if(error){area.textContent="Jadvalni yuklab bo‘lmadi: "+error.message;return}
- adminRows=data||[];
- if(!adminRows.length){area.textContent="Hozircha ma'lumot yo‘q.";return}
- const keys=[...new Set(adminRows.flatMap(r=>Object.keys(r)))];
- let html="<div class='table-wrap'><table><thead><tr>";
- keys.forEach(k=>html+="<th>"+safe(k)+"</th>");
- html+="<th>Amallar</th></tr></thead><tbody>";
- adminRows.forEach((r,i)=>{
-  html+="<tr>";keys.forEach(k=>html+="<td>"+safe(typeof r[k]==="object"?JSON.stringify(r[k]):r[k])+"</td>");
-  html+="<td>";
-  if(tab==="profiles")html+="<button onclick='adjustBalance("+i+")'>Balans</button>";
-  if(tab==="payments")html+="<button onclick='openReceipt("+i+")'>Chek</button><button class='success' onclick='reviewPayment("+i+",true)'>Tasdiqlash</button><button class='danger' onclick='reviewPayment("+i+",false)'>Rad etish</button>";
-  if(tab==="ads"&&r.status==="pending")html+="<button class='success' onclick='moderateAd("+i+",\"approved\")'>Tasdiqlash</button><button class='danger' onclick='moderateAd("+i+",\"rejected\")'>Rad etish</button>";
-  html+="</td></tr>";
+async function requestWithdrawal(){
+ if(!currentUser){msg('Avval akkauntga kiring.');return;}
+ msg('Pul yechish so‘rovi hozircha yopiq. Bonusning haqiqiy to‘lov shartlari va tasdiqlash tizimi sozlangach ochiladi.');
+}
+async function init(){
+ const {data:{session}}=await db.auth.getSession();
+ if(session){currentUser=session.user;await showUser();}
+ db.auth.onAuthStateChange((_event,session)=>{
+  if(session){currentUser=session.user;showUser();}
  });
- html+="</tbody></table></div>";
- area.innerHTML=html;
 }
-
-function statBox(title,value){
- return "<div class='account-box'>"+safe(title)+"<strong>"+(value??0)+"</strong></div>";
-}
-
-async function callAdmin(name,args){
- const {data,error}=await db.rpc(name,args);
- if(error)throw error;
- return data;
-}
-
-async function adjustBalance(i){
- const r=adminRows[i],uid=r.id||r.user_id;
- if(!uid){alert("Foydalanuvchi ID topilmadi.");return}
- const amount=prompt("Balansga qo‘shish uchun musbat, ayirish uchun manfiy summa:");
- if(amount===null)return;
- const n=Number(amount);if(!Number.isFinite(n)||n===0){alert("Summani to‘g‘ri kiriting.");return}
- const reason=prompt("Operatsiya sababi:");
- if(reason===null)return;
- try{
-  await callAdmin("admin_adjust_balance",{p_user_id:uid,p_amount:n,p_reason:reason});
-  alert("Balans amali bajarildi.");await adminTab("profiles");
- }catch(e){alert("Balans o‘zgarmadi: "+e.message+"\nSupabase'da admin_adjust_balance xavfsiz funksiyasini yaratish kerak.")}
-}
-
-async function reviewPayment(i,approved){
- const r=adminRows[i];
- if(!confirm(approved?"To‘lovni tasdiqlaysizmi?":"To‘lovni rad etasizmi?"))return;
- try{
-  await callAdmin("admin_review_payment",{p_payment_id:r.id,p_approved:approved});
-  alert("So‘rov bajarildi.");await adminTab("payments");await loadUser();
- }catch(e){alert("To‘lov amali bajarilmadi: "+e.message+"\nSupabase'da admin_review_payment funksiyasi kerak.")}
-}
-
-async function moderateAd(i,status){
- const r=adminRows[i];
- try{
-  await callAdmin("admin_moderate_ad",{p_ad_id:r.id,p_status:status});
-  await adminTab("ads");await loadAds();
- }catch(e){alert("E'lon holati o‘zgarmadi: "+e.message+"\nSupabase'da admin_moderate_ad funksiyasi kerak.")}
-}
-
-async function openReceipt(i){
- const r=adminRows[i];
- const path=r.receipt_path||r.proof_path||r.file_path;
- if(!path){alert("Chek manzili topilmadi.");return}
- const {data,error}=await db.storage.from("payment-proofs").createSignedUrl(path,300);
- if(error){alert(error.message);return}
- window.open(data.signedUrl,"_blank");
-}
-
-db.auth.onAuthStateChange(()=>{setTimeout(loadUser,0)});
-loadPlans();
-loadUser();
+init();
 </script>
 </body>
 </html>
