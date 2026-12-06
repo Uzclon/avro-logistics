@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVRO LOGISTICS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#17243b}
+header{background:#101c35;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#55a2ff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+.hero{padding:55px 6%;background:linear-gradient(120deg,#101c35,#1762ad);color:white}
+.hero h1{font-size:35px;margin:0 0 15px}
+.hero p{line-height:1.7;max-width:650px}
+.wrap{max-width:1100px;margin:auto;padding:25px 16px}
+.panel,.stat,.ad{background:white;border-radius:13px;padding:18px;box-shadow:0 3px 15px #10204010}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat strong{display:block;color:#2478f2;font-size:25px}
+h2{font-size:23px}
+button,.btn{border:0;border-radius:8px;padding:12px 17px;background:#2478f2;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.green{background:#12a875}
+.secondary{background:#e8eef8;color:#17243b}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:8px;font-size:15px}
+label{font-size:13px;font-weight:bold;display:block;margin:12px 0 6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.full{grid-column:1/-1}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.ads{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f1ff;color:#1762c5;font-size:12px;font-weight:bold}
+.details{color:#58677d;font-size:14px;line-height:1.8}
+.adfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{background:#fff5d9;color:#745300;padding:12px;border-radius:8px;font-size:13px;margin:15px 0}
+footer{background:#101c35;color:white;text-align:center;padding:25px;margin-top:35px}
+@media(max-width:650px){.hero h1{font-size:27px}.stats,.ads,.formgrid,.filters{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AVRO <span>LOGISTICS</span></div>
+<nav>
+<a href="#home">Bosh sahifa</a>
+<a href="#ads">E'lonlar</a>
+<a href="#add">E'lon berish</a>
+<a href="#about">Biz haqimizda</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Yuk va yo‘lovchi tashish — bir platformada!</h1>
+<p>O‘zbekiston bo‘ylab yuk egalari, haydovchilar va yo‘lovchilarni birlashtiramiz. Transport toping, yuk toping yoki xizmat taklif qiling.</p>
+<a href="#add" class="btn green">+ E'lon joylashtirish</a>
+<a href="#ads" class="btn secondary">E'lonlarni ko‘rish</a>
+</section>
+
+<main class="wrap">
+<div class="stats">
+<div class="stat"><strong id="total">0</strong>Jami e'lonlar</div>
+<div class="stat"><strong>2</strong>Xizmat yo‘nalishi</div>
+<div class="stat"><strong>14</strong>Viloyat qamrovi</div>
+</div>
+
+<section id="add" class="panel" style="margin-top:28px">
+<h2>📢 E'lon joylashtirish</h2>
+<form id="adForm">
+<div class="formgrid">
+<div class="full">
+<label>E'lon turi *</label>
+<select id="type" required>
+<option>Yuk kerak</option>
+<option>Transport bor</option>
+<option>Yo‘lovchi bor</option>
+<option>Taksi bor</option>
+</select>
+</div>
+<div><label>Qayerdan? *</label><input id="from" placeholder="Masalan: Andijon" required></div>
+<div><label>Qayerga? *</label><input id="to" placeholder="Masalan: Toshkent" required></div>
+<div><label>Ism</label><input id="name" placeholder="Ismingiz"></div>
+<div><label>Telefon *</label><input id="phone" type="tel" placeholder="+998901234567" required></div>
+<div><label>Narx (so‘m)</label><input id="price" type="number" min="0" placeholder="Kelishiladi"></div>
+<div><label>Transport yoki yuk turi</label><input id="vehicle" placeholder="Fura, Gazel, 20 tonna..."></div>
+<div class="full"><label>Qo‘shimcha ma'lumot</label><textarea id="description" rows="3" placeholder="Yuk og‘irligi, sana, joylar soni..."></textarea></div>
+</div>
+<div class="notice">Telefon raqamingiz e'lon bilan birga ko‘rinadi.</div>
+<button class="green" type="submit">E'lonni joylashtirish</button>
+</form>
+</section>
+
+<section id="ads" style="margin-top:35px">
+<h2>🔎 E'lonlar</h2>
+<div class="filters">
+<input id="search" placeholder="Yo‘nalish bo‘yicha qidirish...">
+<select id="filter">
+<option value="">Barcha e'lonlar</option>
+<option>Yuk kerak</option>
+<option>Transport bor</option>
+<option>Yo‘lovchi bor</option>
+<option>Taksi bor</option>
+</select>
+</div>
+<div id="adsList" class="ads"></div>
+</section>
+
+<section id="about" class="panel" style="margin-top:35px">
+<h2>AVRO LOGISTICS haqida</h2>
+<p>AVRO LOGISTICS — O‘zbekiston bo‘ylab yuk va yo‘lovchi tashish xizmatlari uchun e'lonlar platformasi.</p>
+<p>E'lon joylashtirish hozircha bepul.</p>
+</section>
+</main>
+
+<footer>AVRO LOGISTICS<br>O‘zbekiston bo‘ylab yuk va yo‘lovchi tashish</footer>
+
+<script>
+const KEY="avro_logistics_ads";
+let ads=[];
+try{ads=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(ads))ads=[]}catch(e){ads=[]}
+const $=id=>document.getElementById(id);
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ads));return true}catch(e){alert("Saqlashda xatolik.");return false}}
+function render(){
+let q=$("search").value.toLowerCase();
+let f=$("filter").value;
+let found=ads.filter(a=>(!f||a.type===f)&&[a.type,a.from,a.to,a.vehicle,a.description].join(" ").toLowerCase().includes(q));
+$("total").textContent=ads.length;
+$("adsList").innerHTML="";
+if(!found.length){$("adsList").innerHTML='<div class="panel">Hozircha e’lon yo‘q. Birinchi e’lonni joylashtiring!</div>';return}
+found.slice().reverse().forEach(a=>{
+let el=document.createElement("article");el.className="ad";
+let phone=String(a.phone).replace(/[^\d+]/g,"");
+el.innerHTML=`<span class="tag">${safe(a.type)}</span>
+<h3>${safe(a.from)} → ${safe(a.to)}</h3>
+<div class="details">👤 ${safe(a.name||"Ism ko‘rsatilmagan")}<br>
+🚛 ${safe(a.vehicle||"Ko‘rsatilmagan")}<br>
+💰 ${safe(a.price?Number(a.price).toLocaleString("uz-UZ")+" so‘m":"Kelishiladi")}<br>
+📞 ${safe(a.phone)}<br>📝 ${safe(a.description||"Izoh yo‘q")}<br>🕒 ${safe(a.date)}</div>
+<div class="adfoot"><a class="btn green" href="tel:${encodeURIComponent(phone)}">Qo‘ng‘iroq qilish</a>
+<button class="secondary delete" data-id="${safe(a.id)}">O‘chirish</button></div>`;
+$("adsList").appendChild(el);
+});
+}
+$("adForm").addEventListener("submit",e=>{
+e.preventDefault();
+let a={id:Date.now().toString(),type:$("type").value,from:$("from").value.trim(),to:$("to").value.trim(),name:$("name").value.trim(),phone:$("phone").value.trim(),price:$("price").value,vehicle:$("vehicle").value.trim(),description:$("description").value.trim(),date:new Date().toLocaleString("uz-UZ")};
+if(!/^[+0-9()\-\s]{7,20}$/.test(a.phone)){alert("Telefon raqamini tekshiring.");return}
+ads.push(a);if(!save()){ads.pop();return}
+e.target.reset();render();alert("E’lon saqlandi!");location.hash="ads";
+});
+$("adsList").addEventListener("click",e=>{
+let b=e.target.closest(".delete");if(!b)return;
+if(!confirm("E’lonni o‘chirasizmi?"))return;
+ads=ads.filter(a=>a.id!==b.dataset.id);save();render();
+});
+$("search").addEventListener("input",render);
+$("filter").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
