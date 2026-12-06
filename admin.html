@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVRO LOGISTICS — Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f4f9;color:#182238}
+header{background:#101d35;color:white;padding:20px}
+header h2{margin:0}
+.container{max-width:1150px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 12px #0000000d}
+button{border:0;padding:11px 16px;border-radius:7px;cursor:pointer;font-weight:bold;margin:4px}
+.primary{background:#155eef;color:white}
+.green{background:#16834b;color:white}
+.red{background:#d92d20;color:white}
+.gray{background:#e8edf5;color:#182238}
+input{padding:12px;width:100%;border:1px solid #ccd3df;border-radius:7px;margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#eef4ff;padding:18px;border-radius:10px}
+.stat strong{font-size:25px;display:block;margin-top:8px}
+.item{border:1px solid #e1e6ee;padding:15px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.hidden{display:none}
+small{color:#68758a}
+</style>
+</head>
+<body>
+<header>
+<h2>AVRO LOGISTICS — ADMIN PANEL</h2>
+<p>Administrator boshqaruv markazi</p>
+</header>
+
+<div class="container">
+<section id="login" class="card">
+<h2>Administrator kirishi</h2>
+<p>Faqat ruxsat berilgan administratorlar kira oladi.</p>
+<input id="email" type="email" placeholder="Administrator email">
+<input id="password" type="password" placeholder="Parol">
+<button class="primary" onclick="loginAdmin()">Kirish</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="panel" class="hidden">
+<div class="card">
+<h2>Boshqaruv paneli</h2>
+<p id="adminEmail"></p>
+<button class="gray" onclick="loadAll()">Yangilash</button>
+<button class="red" onclick="logout()">Chiqish</button>
+</div>
+
+<div class="grid">
+<div class="stat">Jami e'lonlar<strong id="adsCount">—</strong></div>
+<div class="stat">To‘lov so‘rovlari<strong id="payCount">—</strong></div>
+<div class="stat">Kutilayotgan to‘lovlar<strong id="pendingCount">—</strong></div>
+<div class="stat">Tasdiqlangan to‘lovlar<strong id="approvedCount">—</strong></div>
+</div>
+
+<div class="card">
+<h2>💳 To‘lovlar va cheklar</h2>
+<p><small>Chekni tekshiring. Tasdiqlash faqat to‘lov holatini o‘zgartiradi; balans va tarifni avtomatik faollashtirmaydi.</small></p>
+<div id="payments">Yuklanmoqda...</div>
+</div>
+
+<div class="card">
+<h2>📢 E'lonlarni nazorat qilish</h2>
+<div id="ads">Yuklanmoqda...</div>
+</div>
+
+<div class="card">
+<h2>⚙️ Sayt boshqaruvi</h2>
+<p>Keyingi bosqichlarda foydalanuvchilar, tariflar, moliya, adminlar va pul yechish so‘rovlari uchun boshqaruv qo‘shiladi.</p>
+</div>
+</section>
+</div>
+
+<script>
+const SUPABASE_URL = "https://jjfdogqqvvgfqcdvygqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vzTisjZTrO1lUcWv-exBKQ_HijP-gYO";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+async function checkAdmin(){
+ const {data:{session}} = await db.auth.getSession();
+ if(!session){showLogin();return}
+ const {data,error} = await db.rpc("is_admin");
+ if(error || data !== true){
+  document.getElementById("loginMsg").textContent =
+   "Bu hisob administrator emas yoki ruxsatni tekshirib bo‘lmadi.";
+  await db.auth.signOut();
+  showLogin();
+  return;
+ }
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("panel").classList.remove("hidden");
+ document.getElementById("adminEmail").textContent="Hisob: "+session.user.email;
+ await loadAll();
+}
+
+function showLogin(){
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("panel").classList.add("hidden");
+}
+
+async function loginAdmin(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("loginMsg");
+ msg.textContent="Tekshirilmoqda...";
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg.textContent="Kirish xatosi: "+error.message;return}
+ await checkAdmin();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ showLogin();
+}
+
+async function loadAll(){
+ await loadPayments();
+ await loadAds();
+}
+
+async function loadPayments(){
+ const box=document.getElementById("payments");
+ box.textContent="Yuklanmoqda...";
+ const {data,error}=await db.from("payment_requests")
+  .select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="To‘lovlarni olishda xato: "+error.message;return}
+ document.getElementById("payCount").textContent=data.length;
+ document.getElementById("pendingCount").textContent=data.filter(x=>x.status==="pending").length;
+ document.getElementById("approvedCount").textContent=data.filter(x=>x.status==="approved").length;
+ if(!data.length){box.textContent="Hozircha to‘lov so‘rovi yo‘q.";return}
+ box.innerHTML="";
+ for(const p of data){
+  const item=document.createElement("div");
+  item.className="item";
+  item.innerHTML="<b>To‘lov: "+Number(p.amount).toLocaleString("uz-UZ")+" so‘m</b><br>"+
+   "Holati: "+safe(p.status)+"<br>"+
+   "Usul: "+safe(p.payment_method)+"<br>"+
+   "Sana: "+safe(p.created_at)+"<br>"+
+   "Foydalanuvchi ID: "+safe(p.user_id)+"<br>";
+  const view=document.createElement("button");
+  view.className="primary";view.textContent="Chekni ko‘rish";
+  view.onclick=()=>viewReceipt(p.receipt_path);
+  item.appendChild(view);
+  if(p.status==="pending"){
+   const yes=document.createElement("button");
+   yes.className="green";yes.textContent="To‘lovni tasdiqlash";
+   yes.onclick=()=>reviewPayment(p.id,"approved");
+   item.appendChild(yes);
+   const no=document.createElement("button");
+   no.className="red";no.textContent="Rad etish";
+   no.onclick=()=>reviewPayment(p.id,"rejected");
+   item.appendChild(no);
+  }
+  box.appendChild(item);
+ }
+}
+
+async function viewReceipt(path){
+ if(!path){alert("Chek fayli manzili mavjud emas.");return}
+ const {data,error}=await db.storage.from("payment-proofs")
+  .createSignedUrl(path,300);
+ if(error){alert("Chekni ochib bo‘lmadi: "+error.message);return}
+ window.open(data.signedUrl,"_blank");
+}
+
+async function reviewPayment(id,status){
+ if(!confirm(status==="approved"?"To‘lovni tasdiqlaysizmi?":"To‘lovni rad etasizmi?"))return;
+ const {error}=await db.from("payment_requests")
+  .update({status:status,reviewed_at:new Date().toISOString()})
+  .eq("id",id);
+ if(error){alert("Xato: "+error.message);return}
+ alert("To‘lov holati yangilandi.");
+ await loadPayments();
+}
+
+async function loadAds(){
+ const box=document.getElementById("ads");
+ box.textContent="Yuklanmoqda...";
+ const {data,error}=await db.from("ads")
+  .select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="E'lonlarni olishda xato: "+error.message;return}
+ document.getElementById("adsCount").textContent=data.length;
+ if(!data.length){box.textContent="E'lonlar yo‘q.";return}
+ box.innerHTML="";
+ data.forEach(a=>{
+  const item=document.createElement("div");
+  item.className="item";
+  item.innerHTML="<b>"+safe(a.ad_type)+"</b><br>"+
+   safe(a.from_location)+" → "+safe(a.to_location)+"<br>"+
+   "Ism: "+safe(a.full_name)+"<br>"+
+   "Telefon: "+safe(a.phone)+"<br>"+
+   "Narx: "+Number(a.price||0).toLocaleString("uz-UZ")+" so‘m<br>"+
+   "Holati: "+safe(a.status)+"<br>"+
+   "Tavsif: "+safe(a.description);
+  box.appendChild(item);
+ });
+}
+
+function safe(value){
+ const el=document.createElement("span");
+ el.textContent=value==null?"—":String(value);
+ return el.innerHTML;
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT")showLogin();
+});
+checkAdmin();
+</script>
+</body>
+</html>
