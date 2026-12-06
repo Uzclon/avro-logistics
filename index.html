@@ -9,7 +9,7 @@
 <style>
 :root{--navy:#081a32;--blue:#123c69;--orange:#ff8a24;--bg:#f3f6fb;--white:#fff;--muted:#718096;--green:#159765}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:#14243a}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#14243a}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
 header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5}
@@ -20,6 +20,7 @@ nav a{color:#dce8f6;text-decoration:none;font-size:14px}
 .btn{padding:12px 19px;border-radius:10px;font-weight:700;background:var(--orange);color:#17263a}
 .btn.dark{background:var(--navy);color:white}
 .btn.light{background:#eaf1fa;color:var(--navy)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .hero{background:linear-gradient(110deg,rgba(5,19,38,.97),rgba(12,49,85,.85)),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:85px 6% 75px}
 .hero-inner{max-width:1150px;margin:auto}
 .eyebrow{color:#ffb66d;font-weight:800;letter-spacing:2px;font-size:12px}
@@ -43,7 +44,7 @@ section{padding:65px 6%}
 .card .emoji{font-size:30px}
 .price{font-size:28px;font-weight:900;color:var(--blue);margin:16px 0}
 .price small{font-size:13px;color:var(--muted);font-weight:500}
-.highlight{border:2px solid var(--orange);position:relative}
+.highlight{border:2px solid var(--orange)}
 .tag{background:#fff1e4;color:#b85d0a;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800}
 .notice{background:#fff7eb;border:1px solid #ffd8ae;padding:16px;border-radius:12px;color:#75430f;font-size:13px;line-height:1.7}
 .green-notice{background:#eaf8f1;border:1px solid #c5ead7;color:#176343;padding:14px;border-radius:12px;font-size:13px;line-height:1.6}
@@ -62,10 +63,18 @@ input:focus,select:focus{border-color:#397dbd}
 footer{background:#07172b;color:#d5e0ec;padding:35px 6%;text-align:center}
 footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
 #message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102943;color:white;padding:13px 20px;border-radius:10px;display:none;z-index:20;max-width:90%;box-shadow:0 8px 25px #0003}
-@media(max-width:750px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:60px 6%}.stats,.cards,.auth-grid,.dashboard{grid-template-columns:1fr}.stat{padding:17px}section{padding:48px 5%}}
+@media(max-width:750px){
+header{align-items:flex-start;flex-direction:column}
+nav{gap:12px}
+.hero{padding:60px 6%}
+.stats,.cards,.auth-grid,.dashboard{grid-template-columns:1fr}
+.stat{padding:17px}
+section{padding:48px 5%}
+}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">AVRO <span>LOGISTICS</span></div>
  <nav>
@@ -73,7 +82,7 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
   <a href="#directions">Yo‘nalishlar</a>
   <a href="#plans">Hamkorlik</a>
   <a href="#account">Kabinet</a>
-  <button class="btn" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Hamkor bo‘lish</button>
+  <button class="btn" onclick="goAccount()">Hamkor bo‘lish</button>
  </nav>
 </header>
 
@@ -81,9 +90,9 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
  <div class="hero-inner">
   <div class="eyebrow">TRANSPORT • LOGISTIKA • HAMKORLIK</div>
   <h1>Logistika kelajagini biz bilan yarating</h1>
-  <p>Haydovchilar, yuk egalari va dispetcherlar uchun yagona hamkorlik platformasi. Ro‘yxatdan o‘ting, shaxsiy kabinetingizni yarating va logistika jamoamizga qo‘shiling.</p>
+  <p>Haydovchilar, yuk egalari va dispetcherlar uchun yagona hamkorlik platformasi. Ro‘yxatdan o‘ting va logistika jamoamizga qo‘shiling.</p>
   <div class="hero-actions">
-   <button class="btn" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Jamoaga qo‘shilish →</button>
+   <button class="btn" onclick="goAccount()">Jamoaga qo‘shilish →</button>
    <button class="btn secondary" onclick="document.getElementById('directions').scrollIntoView({behavior:'smooth'})">Batafsil ma’lumot</button>
   </div>
  </div>
@@ -92,14 +101,14 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
 <div class="stats">
  <div class="stat"><strong>24/7</strong><span>Platformadan foydalanish</span></div>
  <div class="stat"><strong>3 yo‘nalish</strong><span>Hamkorlik imkoniyatlari</span></div>
- <div class="stat"><strong>Online</strong><span>Shaxsiy kabinet va murojaatlar</span></div>
+ <div class="stat"><strong>Online</strong><span>Shaxsiy kabinet</span></div>
 </div>
 
 <section id="about">
  <div class="container">
   <div class="section-title"><h2>AVRO LOGISTICS jamoasi</h2><p>Transport va yuk tashish xizmatlarini birlashtiruvchi hamkorlik maydoni.</p></div>
   <div class="cards">
-   <div class="card"><div class="emoji">🚛</div><h3>Haydovchilar</h3><p>Transportingiz uchun yuk va yo‘lovchi buyurtmalarini topish imkoniyati.</p></div>
+   <div class="card"><div class="emoji">🚛</div><h3>Haydovchilar</h3><p>Transportingiz uchun yuk va buyurtmalarni topish imkoniyati.</p></div>
    <div class="card"><div class="emoji">📦</div><h3>Yuk egalari</h3><p>Yuklaringiz uchun mos transport va haydovchilarni izlash.</p></div>
    <div class="card"><div class="emoji">🤝</div><h3>Dispetcherlar</h3><p>Buyurtmalarni muvofiqlashtirish va hamkorlar bilan ishlash.</p></div>
   </div>
@@ -108,11 +117,11 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
 
 <section id="directions" style="background:#eaf0f7">
  <div class="container">
-  <div class="section-title"><h2>Hamkorlik qanday ishlaydi?</h2><p>Ro‘yxatdan o‘tishdan hamkorlikni boshlashgacha bo‘lgan jarayon.</p></div>
+  <div class="section-title"><h2>Hamkorlik qanday ishlaydi?</h2><p>Ro‘yxatdan o‘tishdan hamkorlikni boshlashgacha.</p></div>
   <div class="cards">
    <div class="card"><div class="emoji">01</div><h3>Ro‘yxatdan o‘ting</h3><p>Shaxsiy ma’lumotlaringizni kiriting va akkaunt yarating.</p></div>
    <div class="card"><div class="emoji">02</div><h3>To‘lovni yuboring</h3><p>300 000 so‘mlik hamkorlik to‘lovini amalga oshirib, chekni yuklang.</p></div>
-   <div class="card"><div class="emoji">03</div><h3>Tasdiqni kuting</h3><p>Admin to‘lovni tekshiradi. Tasdiqlangach, hamkorlik holatingiz faollashadi.</p></div>
+   <div class="card"><div class="emoji">03</div><h3>Tasdiqni kuting</h3><p>Admin to‘lovni tekshiradi. Tasdiqlangach, hamkorlik holati yangilanadi.</p></div>
   </div>
  </div>
 </section>
@@ -126,11 +135,11 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
     <h3>AVRO Partner</h3>
     <div class="price">300 000 <small>so‘m / bir martalik</small></div>
     <p>✓ Shaxsiy kabinet</p><p>✓ Hamkorlik arizasi</p><p>✓ To‘lov holatini kuzatish</p><p>✓ Platforma yangiliklari</p>
-    <button class="btn full" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Hamkorlikka ariza berish</button>
+    <button class="btn full" onclick="goAccount()">Hamkorlikka ariza berish</button>
    </div>
   </div>
   <div class="notice" style="max-width:650px;margin:18px auto 0">
-   <b>Bonus haqida muhim ma’lumot:</b> 3 000 000 so‘mgacha hamkorlik bonusi faqat e’lon qilingan shartlar bajarilganda va kompaniya tomonidan tasdiqlanganda beriladi. Bonus tasdiqlanmaguncha yechib olinadigan pul hisoblanmaydi. Mukofot miqdori va to‘lash shartlari shartnomada aniq ko‘rsatilishi lozim.
+   <b>Bonus haqida:</b> 3 000 000 so‘mgacha hamkorlik bonusi faqat e’lon qilingan shartlar bajarilganda va kompaniya tomonidan tasdiqlanganda beriladi. Tasdiqlanmaguncha bonus yechib olinadigan pul hisoblanmaydi.
   </div>
  </div>
 </section>
@@ -138,6 +147,7 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
 <section id="account" style="background:#eaf0f7">
  <div class="container">
   <div class="section-title"><h2>Hamkorlik kabineti</h2><p>Ro‘yxatdan o‘ting yoki akkauntingizga kiring.</p></div>
+
   <div id="authArea" class="auth-grid">
    <div class="panel">
     <h3>Yangi akkaunt yaratish</h3>
@@ -146,9 +156,14 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
     <label>Elektron pochta</label><input id="regEmail" type="email" placeholder="email@example.com">
     <label>Parol</label><input id="regPassword" type="password" placeholder="Kamida 6 ta belgi">
     <label>Hamkorlik yo‘nalishi</label>
-    <select id="regRole"><option value="driver">Haydovchi</option><option value="cargo_owner">Yuk egasi</option><option value="dispatcher">Dispetcher</option></select>
+    <select id="regRole">
+     <option value="driver">Haydovchi</option>
+     <option value="cargo_owner">Yuk egasi</option>
+     <option value="dispatcher">Dispetcher</option>
+    </select>
     <button class="btn full" onclick="register()">Ro‘yxatdan o‘tish</button>
    </div>
+
    <div class="panel">
     <h3>Akkauntga kirish</h3>
     <label>Elektron pochta</label><input id="loginEmail" type="email" placeholder="email@example.com">
@@ -164,17 +179,30 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
      <div><h2 id="welcome">Shaxsiy kabinet</h2><span class="status" id="memberStatus">To‘lov kutilmoqda</span></div>
      <button class="btn light" onclick="logout()">Chiqish</button>
     </div>
+
     <div class="dashboard">
-     <div class="balance"><small>Hamkorlik bonusi</small><strong>3 000 000 so‘m</strong><small>Kutilayotgan bonus — shartlar tasdiqlanishi kerak</small></div>
-     <div class="card"><small style="color:#718096">Hamkorlik to‘lovi</small><div class="price">300 000</div><span class="status" id="paymentStatus">To‘lov kutilmoqda</span></div>
-     <div class="card"><small style="color:#718096">Akkaunt holati</small><h3 id="accountStatus">Ariza berilmagan</h3><p>To‘lov tasdiqlangach yangilanadi.</p></div>
+     <div class="balance">
+      <small>Hamkorlik bonusi</small>
+      <strong>3 000 000 so‘m</strong>
+      <small>Kutilayotgan bonus — shartlar tasdiqlanishi kerak</small>
+     </div>
+     <div class="card">
+      <small style="color:#718096">Hamkorlik to‘lovi</small>
+      <div class="price">300 000</div>
+      <span class="status" id="paymentStatus">To‘lov kutilmoqda</span>
+     </div>
+     <div class="card">
+      <small style="color:#718096">Akkaunt holati</small>
+      <h3 id="accountStatus">Ariza berilmagan</h3>
+      <p>To‘lov tasdiqlangach yangilanadi.</p>
+     </div>
     </div>
    </div>
 
    <div class="auth-grid" style="margin-top:20px">
     <div class="panel">
      <h3>Hamkorlik to‘lovini yuborish</h3>
-     <div class="notice">300 000 so‘m to‘lovni ko‘rsatilgan karta orqali amalga oshiring. Karta egasining ismini va to‘lov summasini tekshiring.</div>
+     <div class="notice">300 000 so‘m to‘lovni ko‘rsatilgan karta orqali amalga oshiring. Karta egasining ismini va summani tekshiring.</div>
      <label>To‘lov usuli</label>
      <select id="payMethod"><option>Uzcard</option><option>Humo</option></select>
      <div class="green-notice" style="margin-top:12px">
@@ -184,17 +212,21 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
      </div>
      <label>To‘lov cheki (rasm yoki PDF)</label>
      <input id="receipt" type="file" accept="image/*,.pdf">
-     <div class="notice" style="margin-top:12px"><b>Diqqat!</b> Soxta chek yubormang. Soxta to‘lov hujjati aniqlansa, akkauntingiz bloklanishi mumkin.</div>
+     <div class="notice" style="margin-top:12px"><b>Diqqat!</b> Soxta chek yubormang. Soxta hujjat aniqlansa, akkauntingiz bloklanishi mumkin.</div>
      <button class="btn full" onclick="sendPayment()">Chekni yuborish</button>
     </div>
-    <div class="panel">
+
+    <div class="panel" id="withdrawPanel">
      <h3>Bonus va pul yechish</h3>
-     <div class="notice">3 000 000 so‘mlik bonus shartlar bajarilib, admin tomonidan tasdiqlangandan keyin to‘lanishi mumkin. Hozircha bu summa kutilayotgan bonus hisoblanadi.</div>
-     <label>Yechish usuli</label><select id="withdrawMethod"><option>Uzcard</option><option>Humo</option></select>
-     <label>Karta raqami</label><input id="withdrawCard" placeholder="8600 0000 0000 0000">
-     <label>Yechish summasi</label><input id="withdrawAmount" type="number" placeholder="Summa">
-     <button class="btn dark full" onclick="requestWithdrawal()">Pul yechish so‘rovini yuborish</button>
-     <p style="font-size:12px;color:#718096;line-height:1.6">So‘rov faqat tasdiqlangan va to‘lashga ruxsat berilgan mablag‘ mavjud bo‘lganda qabul qilinadi.</p>
+     <div class="notice">Bonus shartlar bajarilib, admin tomonidan tasdiqlangandan keyin to‘lanishi mumkin.</div>
+     <label>Yechish usuli</label>
+     <select id="withdrawMethod"><option>Uzcard</option><option>Humo</option></select>
+     <label>Karta raqami</label>
+     <input id="withdrawCard" inputmode="numeric" maxlength="19" placeholder="8600 0000 0000 0000">
+     <label>Yechish summasi</label>
+     <input id="withdrawAmount" type="number" min="1" placeholder="Summa">
+     <button class="btn dark full" id="withdrawButton" onclick="requestWithdrawal()">Pul yechish so‘rovini yuborish</button>
+     <p style="font-size:12px;color:#718096;line-height:1.6">So‘rov admin tekshiruviga yuboriladi. Tasdiqlangan va to‘lashga ruxsat berilgan mablag‘gina o‘tkaziladi.</p>
     </div>
    </div>
   </div>
@@ -204,78 +236,127 @@ footer p{font-size:13px;color:#9fb1c5;line-height:1.7}
 <footer>
  <div class="logo">AVRO <span>LOGISTICS</span></div>
  <p>Transport va logistika hamkorlik platformasi.</p>
- <p>To‘lov, bonus va hamkorlik shartlari kompaniya tomonidan tasdiqlangan rasmiy qoidalarga muvofiq amalga oshiriladi.</p>
+ <p>To‘lov, bonus va hamkorlik shartlari rasmiy qoidalarga muvofiq amalga oshiriladi.</p>
  <p>© 2026 AVRO LOGISTICS. Barcha huquqlar himoyalangan.</p>
 </footer>
 <div id="message"></div>
 
 <script>
-const SUPABASE_URL = "https://jjfdogqqvvgfqcdvygqz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vzTisjZTrO1lUcWv-exBKQ_HijP-gYO";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null;
+const SUPABASE_URL="https://jjfdogqqvvgfqcdvygqz.supabase.co";
+const SUPABASE_KEY="sb_publishable_vzTisjZTrO1lUcWv-exBKQ_HijP-gYO";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
 
 function msg(t){
  const el=document.getElementById('message');
- el.textContent=t;el.style.display='block';
+ el.textContent=t;
+ el.style.display='block';
  setTimeout(()=>el.style.display='none',4500);
 }
-function setBusy(button, busy, text){
- if(button){button.disabled=busy;button.textContent=busy?'Kuting...':text;}
+
+function goAccount(){
+ document.getElementById('account').scrollIntoView({behavior:'smooth'});
 }
+
 async function register(){
  const name=document.getElementById('regName').value.trim();
  const phone=document.getElementById('regPhone').value.trim();
  const email=document.getElementById('regEmail').value.trim();
  const password=document.getElementById('regPassword').value;
  const role=document.getElementById('regRole').value;
- if(!name||!phone||!email||password.length<6){msg('Barcha maydonlarni to‘ldiring. Parol kamida 6 belgi bo‘lsin.');return;}
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone:phone,role:role}}});
+
+ if(!name||!phone||!email||password.length<6){
+  msg('Barcha maydonlarni to‘ldiring. Parol kamida 6 belgi bo‘lsin.');
+  return;
+ }
+
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{full_name:name,phone:phone,role:role}}
+ });
+
  if(error){msg(error.message);return;}
+
  if(data.user){
-  const {error:profileError}=await db.from('profiles').upsert({id:data.user.id,full_name:name,phone:phone});
-  if(profileError){msg('Akkaunt yaratildi, profilni saqlashda xatolik: '+profileError.message);return;}
+  const {error:profileError}=await db.from('profiles').upsert({
+   id:data.user.id,full_name:name,phone:phone
+  });
+  if(profileError){
+   msg('Akkaunt yaratildi, profilni saqlashda xatolik: '+profileError.message);
+   return;
+  }
  }
  msg('Ro‘yxatdan o‘tish yuborildi. Email tasdiqlash talab qilinsa, pochtangizni tekshiring.');
 }
+
 async function login(){
  const email=document.getElementById('loginEmail').value.trim();
  const password=document.getElementById('loginPassword').value;
  const {data,error}=await db.auth.signInWithPassword({email,password});
  if(error){msg('Kirish amalga oshmadi: '+error.message);return;}
- currentUser=data.user;await showUser();
+ currentUser=data.user;
+ await showUser();
 }
+
 async function logout(){
- await db.auth.signOut();currentUser=null;
+ await db.auth.signOut();
+ currentUser=null;
  document.getElementById('authArea').classList.remove('hidden');
  document.getElementById('userArea').classList.add('hidden');
  msg('Akkauntdan chiqildi.');
 }
+
 async function showUser(){
  const {data:{user}}=await db.auth.getUser();
  if(!user)return;
+
  currentUser=user;
  document.getElementById('authArea').classList.add('hidden');
  document.getElementById('userArea').classList.remove('hidden');
- const {data:profile}=await db.from('profiles').select('full_name').eq('id',user.id).maybeSingle();
- document.getElementById('welcome').textContent='Xush kelibsiz, '+(profile?.full_name||user.email);
- const {data:payments}=await db.from('payment_requests').select('status').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);
+
+ const {data:profile}=await db.from('profiles')
+  .select('full_name').eq('id',user.id).maybeSingle();
+
+ document.getElementById('welcome').textContent=
+  'Xush kelibsiz, '+(profile?.full_name||user.email);
+
+ const {data:payments,error}=await db.from('payment_requests')
+  .select('status').eq('user_id',user.id)
+  .order('created_at',{ascending:false}).limit(1);
+
+ if(error){msg('To‘lov holatini olishda xatolik: '+error.message);return;}
+
  if(payments&&payments.length){
   const s=payments[0].status;
-  document.getElementById('paymentStatus').textContent=s==='approved'?'To‘lov tasdiqlandi':s==='rejected'?'To‘lov rad etildi':'Tekshiruvda';
-  document.getElementById('memberStatus').textContent=s==='approved'?'To‘lov tasdiqlandi':'To‘lov holati: '+s;
-  document.getElementById('accountStatus').textContent=s==='approved'?'To‘lov tasdiqlandi':'Faollashish kutilmoqda';
+  document.getElementById('paymentStatus').textContent=
+   s==='approved'?'To‘lov tasdiqlandi':
+   s==='rejected'?'To‘lov rad etildi':'Tekshiruvda';
+
+  document.getElementById('memberStatus').textContent=
+   s==='approved'?'To‘lov tasdiqlandi':'To‘lov holati: '+s;
+
+  document.getElementById('accountStatus').textContent=
+   s==='approved'?'Hamkorlik tasdiqlandi':'Faollashish kutilmoqda';
  }
+
+ await loadWithdrawalStatus();
 }
+
 async function sendPayment(){
  if(!currentUser){msg('Avval akkauntga kiring.');return;}
+
  const file=document.getElementById('receipt').files[0];
  if(!file){msg('Avval to‘lov chekini tanlang.');return;}
  if(file.size>5*1024*1024){msg('Fayl hajmi 5 MB dan oshmasin.');return;}
+
  const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-zA-Z0-9]/g,'');
  const path=currentUser.id+'/'+Date.now()+'_receipt.'+ext;
- const {error:uploadError}=await db.storage.from('payment-proofs').upload(path,file,{upsert:false});
+
+ const {error:uploadError}=await db.storage.from('payment-proofs')
+  .upload(path,file,{upsert:false});
+
  if(uploadError){msg('Chek yuklanmadi: '+uploadError.message);return;}
+
  const method=document.getElementById('payMethod').value;
  const {error}=await db.from('payment_requests').insert({
   user_id:currentUser.id,
@@ -284,19 +365,112 @@ async function sendPayment(){
   receipt_path:path,
   status:'pending'
  });
+
  if(error){msg('Chek yuklandi, lekin ariza saqlanmadi: '+error.message);return;}
+
  msg('Chekingiz yuborildi. Admin tekshiruvini kuting.');
  await showUser();
 }
+
 async function requestWithdrawal(){
- if(!currentUser){msg('Avval akkauntga kiring.');return;}
- msg('Pul yechish so‘rovi hozircha yopiq. Bonusning haqiqiy to‘lov shartlari va tasdiqlash tizimi sozlangach ochiladi.');
+ if(!currentUser){
+  msg('Avval akkauntga kiring.');
+  return;
+ }
+
+ const method=document.getElementById('withdrawMethod').value;
+ const card=document.getElementById('withdrawCard').value.replace(/\s/g,'');
+ const amount=Number(document.getElementById('withdrawAmount').value);
+
+ if(!/^\d{16}$/.test(card)){
+  msg('Karta raqami 16 ta raqamdan iborat bo‘lishi kerak.');
+  return;
+ }
+
+ if(!Number.isFinite(amount)||amount<=0){
+  msg('Yechish summasini to‘g‘ri kiriting.');
+  return;
+ }
+
+ const button=document.getElementById('withdrawButton');
+ button.disabled=true;
+ button.textContent='So‘rov yuborilmoqda...';
+
+ try{
+  const {error}=await db.from('withdrawal_requests').insert({
+   user_id:currentUser.id,
+   amount:amount,
+   payment_method:method,
+   card_number:card,
+   status:'pending'
+  });
+
+  if(error){
+   msg('So‘rov yuborilmadi: '+error.message);
+   return;
+  }
+
+  document.getElementById('withdrawCard').value='';
+  document.getElementById('withdrawAmount').value='';
+
+  document.getElementById('withdrawPanel').innerHTML=`
+   <div style="text-align:center;padding:25px 10px">
+    <div style="font-size:48px">⏳</div>
+    <h2 style="color:#123c69">To‘lovingiz ko‘rib chiqilmoqda</h2>
+    <p style="line-height:1.8;color:#718096">
+     Pul yechish so‘rovingiz qabul qilindi.
+     Admin so‘rovni tekshiradi. Tasdiqlangandan keyin
+     to‘lov amalga oshiriladi.
+    </p>
+    <span class="status">Tekshiruvda</span>
+   </div>
+  `;
+
+  msg('Pul yechish so‘rovi yuborildi.');
+ }catch(e){
+  msg('Xatolik: '+e.message);
+ }finally{
+  button.disabled=false;
+  button.textContent='Pul yechish so‘rovini yuborish';
+ }
 }
+
+async function loadWithdrawalStatus(){
+ const {data,error}=await db.from('withdrawal_requests')
+  .select('status,amount,created_at')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false}).limit(1);
+
+ if(error){
+  console.error('Pul yechish holati:',error.message);
+  return;
+ }
+
+ if(data&&data.length&&data[0].status==='pending'){
+  document.getElementById('withdrawPanel').innerHTML=`
+   <div style="text-align:center;padding:25px 10px">
+    <div style="font-size:48px">⏳</div>
+    <h2 style="color:#123c69">To‘lovingiz ko‘rib chiqilmoqda</h2>
+    <p style="line-height:1.8;color:#718096">
+     ${Number(data[0].amount).toLocaleString('uz-UZ')} so‘mlik so‘rovingiz admin tekshiruvida.
+    </p>
+    <span class="status">Tekshiruvda</span>
+   </div>
+  `;
+ }
+}
+
 async function init(){
  const {data:{session}}=await db.auth.getSession();
- if(session){currentUser=session.user;await showUser();}
+ if(session){
+  currentUser=session.user;
+  await showUser();
+ }
  db.auth.onAuthStateChange((_event,session)=>{
-  if(session){currentUser=session.user;showUser();}
+  if(session){
+   currentUser=session.user;
+   showUser();
+  }
  });
 }
 init();
