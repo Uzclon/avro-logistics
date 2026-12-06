@@ -3,114 +3,162 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AVRO LOGISTICS — Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVRO LOGISTICS — Admin Panel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f4f9;color:#182238}
-header{background:#101d35;color:white;padding:20px}
-header h2{margin:0}
-.container{max-width:1150px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 12px #0000000d}
-button{border:0;padding:11px 16px;border-radius:7px;cursor:pointer;font-weight:bold;margin:4px}
-.primary{background:#155eef;color:white}
-.green{background:#16834b;color:white}
-.red{background:#d92d20;color:white}
-.gray{background:#e8edf5;color:#182238}
-input{padding:12px;width:100%;border:1px solid #ccd3df;border-radius:7px;margin:7px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.stat{background:#eef4ff;padding:18px;border-radius:10px}
-.stat strong{font-size:25px;display:block;margin-top:8px}
-.item{border:1px solid #e1e6ee;padding:15px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+body{margin:0;font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:#101d35;color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;font-size:20px}
+button{border:0;padding:11px 15px;border-radius:8px;background:#1769e0;color:white;cursor:pointer;font-weight:bold}
+button:hover{opacity:.85}
+button.gray{background:#64748b}
+button.red{background:#d93636}
+button.green{background:#16834a}
+input,select{padding:12px;border:1px solid #ccd4e0;border-radius:8px;width:100%;margin:7px 0 13px}
+.login{max-width:390px;margin:70px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 5px 25px #0001}
+.login h2{text-align:center}
+#app{display:none}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+nav{width:225px;background:#172943;padding:15px;flex-shrink:0}
+nav button{width:100%;text-align:left;margin:4px 0;background:transparent;color:white}
+nav button.active,nav button:hover{background:#29466d}
+main{padding:22px;min-width:0;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin-bottom:20px}
+.card{background:white;padding:17px;border-radius:12px;box-shadow:0 2px 8px #0000000b}
+.card small{color:#68758a}
+.card h2{margin:10px 0 0;color:#1769e0}
+.panel{background:white;border-radius:12px;padding:18px;overflow:auto}
+.panel h3{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid #e7ebf1;text-align:left;vertical-align:top}
+th{background:#f5f7fa}
+td{max-width:320px;overflow-wrap:anywhere}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{font-size:12px;padding:8px}
 .hidden{display:none}
-small{color:#68758a}
+.notice{padding:12px;background:#fff5d9;border-radius:8px;margin:12px 0;color:#795400}
+#message{margin:10px 0;color:#b42318}
+@media(max-width:700px){
+ .layout{display:block}nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}
+ main{padding:12px}.panel{padding:10px}header{padding:14px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h2>AVRO LOGISTICS — ADMIN PANEL</h2>
-<p>Administrator boshqaruv markazi</p>
+ <h2>AVRO LOGISTICS | ADMIN</h2>
+ <button class="gray" onclick="logout()">Chiqish</button>
 </header>
 
-<div class="container">
-<section id="login" class="card">
-<h2>Administrator kirishi</h2>
-<p>Faqat ruxsat berilgan administratorlar kira oladi.</p>
-<input id="email" type="email" placeholder="Administrator email">
-<input id="password" type="password" placeholder="Parol">
-<button class="primary" onclick="loginAdmin()">Kirish</button>
-<p id="loginMsg"></p>
-</section>
-
-<section id="panel" class="hidden">
-<div class="card">
-<h2>Boshqaruv paneli</h2>
-<p id="adminEmail"></p>
-<button class="gray" onclick="loadAll()">Yangilash</button>
-<button class="red" onclick="logout()">Chiqish</button>
+<div id="loginBox" class="login">
+ <h2>Admin kirish</h2>
+ <label>Email</label>
+ <input id="email" type="email" placeholder="Admin email">
+ <label>Parol</label>
+ <input id="password" type="password" placeholder="Parol">
+ <button style="width:100%" onclick="login()">Kirish</button>
+ <div id="message"></div>
 </div>
 
-<div class="grid">
-<div class="stat">Jami e'lonlar<strong id="adsCount">—</strong></div>
-<div class="stat">To‘lov so‘rovlari<strong id="payCount">—</strong></div>
-<div class="stat">Kutilayotgan to‘lovlar<strong id="pendingCount">—</strong></div>
-<div class="stat">Tasdiqlangan to‘lovlar<strong id="approvedCount">—</strong></div>
-</div>
+<div id="app">
+ <div class="layout">
+  <nav id="menu">
+   <button class="active" onclick="openTab('dashboard',this)">📊 Bosh sahifa</button>
+   <button onclick="openTab('profiles',this)">👥 Foydalanuvchilar</button>
+   <button onclick="openTab('payments',this)">💳 To‘lov cheklari</button>
+   <button onclick="openTab('ads',this)">📦 E’lonlar</button>
+   <button onclick="openTab('admins',this)">🛡 Adminlar</button>
+   <button onclick="openTab('plans',this)">⭐ Tariflar</button>
+   <button onclick="openTab('credits',this)">🪙 Kredit paketlari</button>
+   <button onclick="openTab('ledger',this)">📒 Kirim-chiqim</button>
+   <button onclick="openTab('withdrawals',this)">💸 Pul yechish</button>
+   <button onclick="openTab('referrals',this)">🤝 Takliflar</button>
+   <button onclick="openTab('support_tickets',this)">💬 Murojaatlar</button>
+   <button onclick="openTab('platform_settings',this)">⚙ Sozlamalar</button>
+  </nav>
 
-<div class="card">
-<h2>💳 To‘lovlar va cheklar</h2>
-<p><small>Chekni tekshiring. Tasdiqlash faqat to‘lov holatini o‘zgartiradi; balans va tarifni avtomatik faollashtirmaydi.</small></p>
-<div id="payments">Yuklanmoqda...</div>
-</div>
+  <main>
+   <section id="dashboard">
+    <h2>Boshqaruv paneli</h2>
+    <div class="cards">
+     <div class="card"><small>Foydalanuvchilar</small><h2 id="countUsers">—</h2></div>
+     <div class="card"><small>E’lonlar</small><h2 id="countAds">—</h2></div>
+     <div class="card"><small>To‘lov so‘rovlari</small><h2 id="countPayments">—</h2></div>
+     <div class="card"><small>Adminlar</small><h2 id="countAdmins">—</h2></div>
+    </div>
+    <div class="notice">
+     Moliyaviy ko‘rsatkichlar platform_ledger jadvalidagi yozuvlarga bog‘liq.
+     Balans va to‘lovlarni o‘zgartirish uchun xavfsiz server funksiyalari ham sozlanishi kerak.
+    </div>
+    <button onclick="refreshAll()">Ma’lumotlarni yangilash</button>
+   </section>
 
-<div class="card">
-<h2>📢 E'lonlarni nazorat qilish</h2>
-<div id="ads">Yuklanmoqda...</div>
-</div>
-
-<div class="card">
-<h2>⚙️ Sayt boshqaruvi</h2>
-<p>Keyingi bosqichlarda foydalanuvchilar, tariflar, moliya, adminlar va pul yechish so‘rovlari uchun boshqaruv qo‘shiladi.</p>
-</div>
-</section>
+   <section id="dataSection" class="hidden">
+    <div class="panel">
+     <h3 id="sectionTitle">Ma’lumotlar</h3>
+     <div id="sectionActions"></div>
+     <div id="tableArea">Yuklanmoqda...</div>
+    </div>
+   </section>
+  </main>
+ </div>
 </div>
 
 <script>
 const SUPABASE_URL = "https://jjfdogqqvvgfqcdvygqz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vzTisjZTrO1lUcWv-exBKQ_HijP-gYO";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentTab = "dashboard";
+let currentRows = [];
+
+const titles = {
+ profiles:"Foydalanuvchilar va balanslar",
+ payments:"To‘lov cheklari",
+ ads:"E’lonlar",
+ admins:"Adminlar",
+ plans:"Tariflar",
+ credits:"Kredit paketlari",
+ ledger:"Kirim-chiqim tarixi",
+ withdrawals:"Pul yechish so‘rovlari",
+ referrals:"Takliflar",
+ support_tickets:"Murojaatlar",
+ platform_settings:"Sayt sozlamalari"
+};
+
+function msg(t){document.getElementById("message").textContent=t}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){msg("Email va parolni kiriting");return}
+ msg("Tekshirilmoqda...");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg("Kirish xatosi: "+error.message);return}
+ await checkAdmin();
+}
 
 async function checkAdmin(){
- const {data:{session}} = await db.auth.getSession();
- if(!session){showLogin();return}
- const {data,error} = await db.rpc("is_admin");
- if(error || data !== true){
-  document.getElementById("loginMsg").textContent =
-   "Bu hisob administrator emas yoki ruxsatni tekshirib bo‘lmadi.";
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){showLogin();return}
+ const {data,error}=await db.rpc("is_admin");
+ if(error||data!==true){
   await db.auth.signOut();
   showLogin();
+  msg("Bu hisob admin emas yoki admin ruxsati yo‘q.");
   return;
  }
- document.getElementById("login").classList.add("hidden");
- document.getElementById("panel").classList.remove("hidden");
- document.getElementById("adminEmail").textContent="Hisob: "+session.user.email;
- await loadAll();
+ document.getElementById("loginBox").style.display="none";
+ document.getElementById("app").style.display="block";
+ await refreshAll();
 }
 
 function showLogin(){
- document.getElementById("login").classList.remove("hidden");
- document.getElementById("panel").classList.add("hidden");
-}
-
-async function loginAdmin(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const msg=document.getElementById("loginMsg");
- msg.textContent="Tekshirilmoqda...";
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){msg.textContent="Kirish xatosi: "+error.message;return}
- await checkAdmin();
+ document.getElementById("app").style.display="none";
+ document.getElementById("loginBox").style.display="block";
 }
 
 async function logout(){
@@ -118,99 +166,171 @@ async function logout(){
  showLogin();
 }
 
-async function loadAll(){
- await loadPayments();
- await loadAds();
+function openTab(tab,btn){
+ currentTab=tab;
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ document.getElementById("dashboard").classList.toggle("hidden",tab!=="dashboard");
+ document.getElementById("dataSection").classList.toggle("hidden",tab==="dashboard");
+ if(tab!=="dashboard")loadTable(tab);
 }
 
-async function loadPayments(){
- const box=document.getElementById("payments");
- box.textContent="Yuklanmoqda...";
- const {data,error}=await db.from("payment_requests")
-  .select("*").order("created_at",{ascending:false});
- if(error){box.textContent="To‘lovlarni olishda xato: "+error.message;return}
- document.getElementById("payCount").textContent=data.length;
- document.getElementById("pendingCount").textContent=data.filter(x=>x.status==="pending").length;
- document.getElementById("approvedCount").textContent=data.filter(x=>x.status==="approved").length;
- if(!data.length){box.textContent="Hozircha to‘lov so‘rovi yo‘q.";return}
- box.innerHTML="";
- for(const p of data){
-  const item=document.createElement("div");
-  item.className="item";
-  item.innerHTML="<b>To‘lov: "+Number(p.amount).toLocaleString("uz-UZ")+" so‘m</b><br>"+
-   "Holati: "+safe(p.status)+"<br>"+
-   "Usul: "+safe(p.payment_method)+"<br>"+
-   "Sana: "+safe(p.created_at)+"<br>"+
-   "Foydalanuvchi ID: "+safe(p.user_id)+"<br>";
-  const view=document.createElement("button");
-  view.className="primary";view.textContent="Chekni ko‘rish";
-  view.onclick=()=>viewReceipt(p.receipt_path);
-  item.appendChild(view);
-  if(p.status==="pending"){
-   const yes=document.createElement("button");
-   yes.className="green";yes.textContent="To‘lovni tasdiqlash";
-   yes.onclick=()=>reviewPayment(p.id,"approved");
-   item.appendChild(yes);
-   const no=document.createElement("button");
-   no.className="red";no.textContent="Rad etish";
-   no.onclick=()=>reviewPayment(p.id,"rejected");
-   item.appendChild(no);
-  }
-  box.appendChild(item);
+async function getRows(table){
+ const {data,error}=await db.from(table).select("*").limit(200);
+ if(error)throw error;
+ return data||[];
+}
+
+async function refreshAll(){
+ try{
+  const [users,ads,payments,admins]=await Promise.all([
+   getRows("profiles"),getRows("ads"),getRows("payment_requests"),getRows("admin_users")
+  ]);
+  document.getElementById("countUsers").textContent=users.length;
+  document.getElementById("countAds").textContent=ads.length;
+  document.getElementById("countPayments").textContent=payments.length;
+  document.getElementById("countAdmins").textContent=admins.length;
+ }catch(e){
+  alert("Ma’lumotlarni olishda xato: "+e.message);
  }
 }
 
-async function viewReceipt(path){
- if(!path){alert("Chek fayli manzili mavjud emas.");return}
- const {data,error}=await db.storage.from("payment-proofs")
-  .createSignedUrl(path,300);
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function displayValue(v){
+ if(v===null||v===undefined)return "";
+ if(typeof v==="object")return esc(JSON.stringify(v));
+ return esc(v);
+}
+
+async function loadTable(tab){
+ document.getElementById("sectionTitle").textContent=titles[tab]||tab;
+ document.getElementById("sectionActions").innerHTML="";
+ document.getElementById("tableArea").textContent="Yuklanmoqda...";
+ try{
+  const table = tab==="credits" ? "credit_packages" : tab;
+  currentRows=await getRows(table);
+  renderTable(tab,currentRows);
+ }catch(e){
+  document.getElementById("tableArea").innerHTML=
+   '<div class="notice">Jadvalni yuklab bo‘lmadi: '+esc(e.message)+
+   '. Supabase jadval ruxsatlari va ustunlarini tekshirish kerak.</div>';
+ }
+}
+
+function renderTable(tab,rows){
+ if(!rows.length){
+  document.getElementById("tableArea").innerHTML="Hozircha ma’lumot yo‘q.";
+  return;
+ }
+ const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+ let html="<table><thead><tr>";
+ keys.forEach(k=>html+="<th>"+esc(k)+"</th>");
+ html+="<th>Amallar</th></tr></thead><tbody>";
+ rows.forEach((r,i)=>{
+  html+="<tr>";
+  keys.forEach(k=>html+="<td>"+displayValue(r[k])+"</td>");
+  html+="<td><div class='actions'>";
+  if(tab==="profiles"){
+   html+='<button onclick="adjustBalance('+i+')">Balans</button>';
+  }
+  if(tab==="payments"){
+   html+='<button class="green" onclick="reviewPayment('+i+',true)">Tasdiqlash</button>';
+   html+='<button class="red" onclick="reviewPayment('+i+',false)">Rad etish</button>';
+   html+='<button class="gray" onclick="viewReceipt('+i+')">Chek</button>';
+  }
+  html+="</div></td></tr>";
+ });
+ html+="</tbody></table>";
+ document.getElementById("tableArea").innerHTML=html;
+
+ if(tab==="admins"){
+  document.getElementById("sectionActions").innerHTML=
+   '<button onclick="addAdmin()">+ Admin qo‘shish</button>';
+ }
+}
+
+async function callAdminRpc(name,args){
+ const {data,error}=await db.rpc(name,args);
+ if(error)throw error;
+ return data;
+}
+
+async function adjustBalance(i){
+ const row=currentRows[i];
+ const userId=row.id||row.user_id;
+ if(!userId){alert("Foydalanuvchi ID topilmadi.");return}
+ const amount=prompt("Qo‘shish uchun musbat, ayirish uchun manfiy summa kiriting:");
+ if(amount===null)return;
+ const number=Number(amount);
+ if(!Number.isFinite(number)||number===0){alert("Summani to‘g‘ri kiriting.");return}
+ const reason=prompt("Izoh / sabab:");
+ if(reason===null)return;
+ try{
+  await callAdminRpc("admin_adjust_balance",{
+   p_user_id:userId,p_amount:number,p_reason:reason
+  });
+  alert("Balans amali bajarildi.");
+  await loadTable("profiles");
+ }catch(e){
+  alert("Balans amali bajarilmadi: "+e.message+
+  "\nBu funksiya Supabase bazasida hali yaratilmagan bo‘lishi mumkin.");
+ }
+}
+
+async function reviewPayment(i,approved){
+ const row=currentRows[i];
+ const id=row.id;
+ if(!id){alert("To‘lov ID topilmadi.");return}
+ const action=approved?"tasdiqlash":"rad etish";
+ if(!confirm("To‘lovni "+action+"ni xohlaysizmi?"))return;
+ try{
+  await callAdminRpc("admin_review_payment",{
+   p_payment_id:id,p_approved:approved
+  });
+  alert("So‘rov bajarildi.");
+  await loadTable("payments");
+ }catch(e){
+  alert("Amal bajarilmadi: "+e.message+
+  "\nXavfsiz admin_review_payment funksiyasini Supabase'da yaratish kerak.");
+ }
+}
+
+async function viewReceipt(i){
+ const row=currentRows[i];
+ const path=row.receipt_path||row.proof_path||row.file_path||row.receipt_url;
+ if(!path){alert("Chek fayli yo‘li topilmadi. Jadvaldagi chek ustunini tekshirish kerak.");return}
+ if(String(path).startsWith("http")){
+  window.open(path,"_blank");return;
+ }
+ const {data,error}=await db.storage.from("payment-proofs").createSignedUrl(path,300);
  if(error){alert("Chekni ochib bo‘lmadi: "+error.message);return}
  window.open(data.signedUrl,"_blank");
 }
 
-async function reviewPayment(id,status){
- if(!confirm(status==="approved"?"To‘lovni tasdiqlaysizmi?":"To‘lovni rad etasizmi?"))return;
- const {error}=await db.from("payment_requests")
-  .update({status:status,reviewed_at:new Date().toISOString()})
-  .eq("id",id);
- if(error){alert("Xato: "+error.message);return}
- alert("To‘lov holati yangilandi.");
- await loadPayments();
+async function addAdmin(){
+ const email=prompt("Yangi admin email manzilini kiriting:");
+ if(!email)return;
+ const role=prompt("Admin roli: admin yoki super_admin","admin");
+ if(!role)return;
+ try{
+  await callAdminRpc("admin_add_admin",{p_email:email,p_role:role});
+  alert("Admin qo‘shish so‘rovi bajarildi.");
+  await loadTable("admins");
+  await refreshAll();
+ }catch(e){
+  alert("Admin qo‘shilmadi: "+e.message+
+  "\nXavfsiz admin_add_admin funksiyasini Supabase'da yaratish kerak.");
+ }
 }
 
-async function loadAds(){
- const box=document.getElementById("ads");
- box.textContent="Yuklanmoqda...";
- const {data,error}=await db.from("ads")
-  .select("*").order("created_at",{ascending:false});
- if(error){box.textContent="E'lonlarni olishda xato: "+error.message;return}
- document.getElementById("adsCount").textContent=data.length;
- if(!data.length){box.textContent="E'lonlar yo‘q.";return}
- box.innerHTML="";
- data.forEach(a=>{
-  const item=document.createElement("div");
-  item.className="item";
-  item.innerHTML="<b>"+safe(a.ad_type)+"</b><br>"+
-   safe(a.from_location)+" → "+safe(a.to_location)+"<br>"+
-   "Ism: "+safe(a.full_name)+"<br>"+
-   "Telefon: "+safe(a.phone)+"<br>"+
-   "Narx: "+Number(a.price||0).toLocaleString("uz-UZ")+" so‘m<br>"+
-   "Holati: "+safe(a.status)+"<br>"+
-   "Tavsif: "+safe(a.description);
-  box.appendChild(item);
- });
-}
-
-function safe(value){
- const el=document.createElement("span");
- el.textContent=value==null?"—":String(value);
- return el.innerHTML;
-}
-
-db.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT")showLogin();
+db.auth.getSession().then(({data})=>{
+ if(data.session)checkAdmin();
 });
-checkAdmin();
 </script>
 </body>
 </html>
