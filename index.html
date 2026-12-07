@@ -4,474 +4,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVRO BET | Sports Platform</title>
+<title>AVRO BET — Gold Casino</title>
 <style>
-:root{
- --bg:#080d18;
- --panel:#111a2b;
- --panel2:#172238;
- --gold:#e6b94f;
- --text:#f4f6fb;
- --muted:#8995aa;
- --green:#19bd79;
- --line:#26334a;
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{
- height:70px;background:#0c1423;
- border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 5%;position:sticky;top:0;z-index:10;
-}
-.logo{font-size:25px;font-weight:900;color:var(--gold)}
-.logo span{color:white}
-nav{display:flex;gap:20px;align-items:center}
-nav button,.navbtn{
- background:none;border:0;color:#c3ccdc;
- padding:10px 5px;font-weight:bold;
-}
-nav button:hover{color:var(--gold)}
-.primary{
- background:var(--gold)!important;color:#111!important;
- border:0;padding:11px 17px;border-radius:7px;font-weight:bold;
-}
-.secondary{
- background:var(--panel2);color:white;border:1px solid var(--line);
- padding:10px 15px;border-radius:7px;
-}
-.container{max-width:1250px;margin:auto;padding:25px 18px}
-.hero{
- background:linear-gradient(110deg,#182b43,#10192b 65%,#342713);
- padding:35px;border-radius:15px;
- border:1px solid #39445b;
- display:flex;justify-content:space-between;align-items:center;
- gap:20px;flex-wrap:wrap;
-}
-.hero h1{font-size:35px;margin:0 0 12px}
-.hero p{color:#b4c0d2;max-width:540px;line-height:1.6}
-.hero small{color:var(--gold);font-weight:bold}
-.grid{
- display:grid;grid-template-columns:220px minmax(0,1fr) 260px;
- gap:18px;margin-top:22px;
-}
-.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:11px;padding:17px;margin-bottom:15px;
-}
-.panel h3{margin:0 0 15px;font-size:16px}
-.sport{
- width:100%;text-align:left;background:none;border:0;
- padding:12px;color:#bdc8d9;border-bottom:1px solid var(--line);
-}
-.sport:hover,.sport.active{color:var(--gold);background:#1a263b}
-.section-title{
- display:flex;justify-content:space-between;align-items:center;
- margin:25px 0 14px;
-}
-.section-title h2{font-size:20px;margin:0}
-.tag{font-size:11px;color:var(--green);font-weight:bold}
-.match{
- background:var(--panel);border:1px solid var(--line);
- border-radius:11px;padding:16px;margin-bottom:12px;
-}
-.match-head{
- display:flex;justify-content:space-between;
- color:var(--muted);font-size:12px;margin-bottom:16px;
-}
-.teams{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;font-weight:bold;
-}
-.team{flex:1;text-align:center}
-.vs{color:var(--muted);font-size:12px}
-.odds{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:9px;margin-top:17px;
-}
-.odd{
- background:var(--panel2);border:1px solid var(--line);
- border-radius:7px;padding:12px 5px;color:white;
- text-align:center;
-}
-.odd strong{display:block;color:var(--gold);margin-top:5px}
-.odd:hover{border-color:var(--gold)}
-.odd.selected{background:#4b3b1c;border-color:var(--gold)}
-.muted{color:var(--muted);font-size:12px}
-.promo{
- background:linear-gradient(130deg,#342815,#171f30);
- border:1px solid #594724;border-radius:10px;
- padding:17px;margin-bottom:12px;
-}
-.promo h3{color:var(--gold);margin:0 0 8px}
-.promo p{color:#c2c8d3;font-size:13px;line-height:1.5}
-.coupon-item{
- background:var(--panel2);padding:11px;
- border-radius:7px;margin-bottom:9px;font-size:13px;
-}
-input,select{
- background:#0b1423;border:1px solid var(--line);
- color:white;padding:12px;border-radius:7px;width:100%;
- margin:7px 0;
-}
-.admin-section{display:none}
-.admin-section.show{display:block}
-.admin-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
-}
-.stat{
- background:var(--panel2);padding:18px;border-radius:9px;
-}
-.stat strong{display:block;font-size:24px;color:var(--gold);margin-top:9px}
-.table{width:100%;border-collapse:collapse;font-size:13px}
-.table td,.table th{
- text-align:left;padding:12px;border-bottom:1px solid var(--line);
-}
-.notice{
- background:#222a3b;border-left:3px solid var(--gold);
- padding:12px;border-radius:5px;color:#c6cedb;
- font-size:12px;line-height:1.5;
-}
-footer{
- text-align:center;color:var(--muted);
- padding:30px;border-top:1px solid var(--line);
- font-size:12px;margin-top:35px;
-}
-.hidden{display:none!important}
-@media(max-width:950px){
- .grid{grid-template-columns:190px minmax(0,1fr)}
- .rightcol{grid-column:1/-1}
-}
-@media(max-width:650px){
- header{padding:0 12px;height:auto;min-height:65px}
- nav{gap:5px}nav button{font-size:11px;padding:8px 3px}
- .logo{font-size:20px}
- .grid{grid-template-columns:1fr}
- .leftcol,.rightcol{grid-column:auto}
- .hero{padding:23px}
- .hero h1{font-size:27px}
- .admin-grid{grid-template-columns:1fr}
- .container{padding:16px 11px}
-}
+body{margin:0;background:#090909;color:#f8e7b0;font-family:Arial,sans-serif}
+header{background:#15120b;border-bottom:1px solid #b68a31;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:27px;font-weight:900;color:#e7bd57}
+button{background:linear-gradient(135deg,#f4d477,#a87519);border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer;color:#171008}
+nav{display:flex;gap:9px;flex-wrap:wrap;padding:14px}
+nav button{background:#211b10;color:#f5d78a;border:1px solid #8e6925}
+.container{padding:18px;max-width:1200px;margin:auto}
+.hero{background:linear-gradient(120deg,#30220c,#100e09);border:1px solid #a47b29;border-radius:15px;padding:28px;margin-bottom:20px}
+h1,h2{color:#eac45e}
+.balance{background:#19150d;border:1px solid #9d772c;padding:17px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+.slot{background:#19160f;border:1px solid #725522;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:13px}
+.art{height:115px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#34240d,#111)}
+.slot h3{font-size:15px}
+.price{background:#19150d;border:1px solid #8c6827;border-radius:12px;padding:17px}
+input{padding:12px;border-radius:7px;border:1px solid #8e6925;background:#100e0a;color:white;width:100%;margin:7px 0}
+.panel{display:none;background:#17130c;border:1px solid #9d772c;padding:18px;border-radius:12px;margin-top:15px}
+small{color:#c6ae78}
+footer{text-align:center;padding:30px;color:#8e805f}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">AVRO <span>BET</span></div>
- <nav>
-  <button onclick="showPage('home')">Bosh sahifa</button>
-  <button onclick="showPage('sports')">Sport</button>
-  <button onclick="showPage('promos')">Aksiyalar</button>
-  <button onclick="showPage('admin')">Admin</button>
- </nav>
+ <div class="logo">✦ AVRO BET</div>
+ <div>GOLD CASINO</div>
+ <button onclick="show('login')">Kirish</button>
 </header>
 
-<main class="container">
+<nav>
+ <button onclick="show('home')">Bosh sahifa</button>
+ <button onclick="show('slots')">Slotlar</button>
+ <button onclick="show('credits')">Kreditlar</button>
+ <button onclick="show('wallet')">Hamyon</button>
+ <button onclick="show('promo')">Aksiyalar</button>
+</nav>
 
-<!-- HOME -->
+<div class="container">
 <section id="home">
  <div class="hero">
-  <div>
-   <small>AVRO BET SPORTS PLATFORM</small>
-   <h1>Sport olamiga xush kelibsiz!</h1>
-   <p>Futbol, basketbol va boshqa sport turlari haqidagi yangiliklar, uchrashuvlar va statistikalar bir joyda.</p>
-   <button class="primary" onclick="showPage('sports')">Sportni ko'rish</button>
-  </div>
-  <div style="font-size:65px">⚽</div>
+  <h1>AVRO BET GOLD CASINO</h1>
+  <h2>Oltin imkoniyatlar olamiga xush kelibsiz!</h2>
+  <p>Slotlar katalogi, aksiyalar va o‘yinlar bir joyda.</p>
+  <button onclick="show('slots')">Slotlarni ko‘rish</button>
  </div>
+ <div class="balance">
+  <small>DEMO KREDIT BALANSI</small>
+  <h1 id="balance">10 000 VC</h1>
+  <small>VC — pulga almashtirib yoki yechib olib bo‘lmaydigan virtual kredit.</small>
+ </div>
+</section>
 
+<section id="slots" class="panel">
+ <h2>🎰 Slotlar katalogi</h2>
+ <input id="search" placeholder="Slot qidirish..." oninput="renderSlots()">
+ <div class="grid" id="slotGrid"></div>
+ <p id="slotCount"></p>
+</section>
+
+<section id="credits" class="panel">
+ <h2>💳 Kredit paketlari</h2>
+ <p>Quyidagi paketlar faqat demo virtual kreditlardir.</p>
  <div class="grid">
-  <aside class="leftcol">
-   <div class="panel">
-    <h3>SPORT TURLARI</h3>
-    <button class="sport active" onclick="filterSport('all',this)">⚽ Barcha sportlar</button>
-    <button class="sport" onclick="filterSport('football',this)">⚽ Futbol</button>
-    <button class="sport" onclick="filterSport('basketball',this)">🏀 Basketbol</button>
-    <button class="sport" onclick="filterSport('tennis',this)">🎾 Tennis</button>
-    <button class="sport" onclick="filterSport('hockey',this)">🏒 Xokkey</button>
-   </div>
-  </aside>
+  <div class="price"><h3>Bronze</h3><h2>1 000 VC</h2><button onclick="buy(1000)">Demo olish</button></div>
+  <div class="price"><h3>Silver</h3><h2>5 000 VC</h2><button onclick="buy(5000)">Demo olish</button></div>
+  <div class="price"><h3>Gold</h3><h2>10 000 VC</h2><button onclick="buy(10000)">Demo olish</button></div>
+  <div class="price"><h3>VIP</h3><h2>50 000 VC</h2><button onclick="buy(50000)">Demo olish</button></div>
+ </div>
+ <p><small>Haqiqiy pul to‘lovi ulanmagan.</small></p>
+</section>
 
-  <section>
-   <div class="section-title">
-    <h2>O'yinlar</h2><span class="tag">DEMO MA'LUMOTLAR</span>
-   </div>
-   <div id="matches"></div>
-   <div class="notice">
-    Bu prototipdagi uchrashuvlar va koeffitsiyentlar namunaviy.
-    Ular jonli sport ma'lumotlari yoki haqiqiy tikish takliflari emas.
-   </div>
-  </section>
+<section id="wallet" class="panel">
+ <h2>👛 Hamyon</h2>
+ <div class="balance"><h3>Virtual balans</h3><h1 id="walletBalance">10 000 VC</h1></div>
+ <h3>Tranzaksiyalar tarixi</h3>
+ <div id="history">Hozircha operatsiyalar yo‘q.</div>
+ <h3>Yutuqni yechish</h3>
+ <p>Demo kreditlar pulga aylantirilmaydi va yechib olinmaydi.</p>
+</section>
 
-  <aside class="rightcol">
-   <div class="panel">
-    <h3>DEMO KUPON</h3>
-    <div id="coupon"><p class="muted">Hozircha tanlov yo'q.</p></div>
-    <button class="secondary" style="width:100%" onclick="clearCoupon()">Tozalash</button>
-    <p class="muted">Bu kupon faqat interfeys namoyishi uchun. Tikish amalga oshirilmaydi.</p>
-   </div>
-   <div class="promo">
-    <h3>AVRO BET</h3>
-    <p>Sport yangiliklari va uchrashuvlar statistikasi.</p>
-    <button class="secondary" onclick="showPage('promos')">Batafsil</button>
-   </div>
-  </aside>
+<section id="promo" class="panel">
+ <h2>🎁 Aksiyalar</h2>
+ <div class="price">
+  <h3>WELCOME BONUS</h3>
+  <p>Yangi foydalanuvchilar uchun demo bonus.</p>
+  <button onclick="bonus()">Bonusni olish</button>
+ </div>
+ <div class="price">
+  <h3>GOLD VIP</h3>
+  <p>VIP dizayn va maxsus demo belgilar.</p>
  </div>
 </section>
 
-<!-- SPORTS -->
-<section id="sports" class="hidden">
- <div class="panel">
-  <h2>Sport uchrashuvlari</h2>
-  <p class="muted">Namunaviy ma'lumotlar. Jonli natijalar integratsiya qilinmagan.</p>
-  <div id="sportsMatches"></div>
- </div>
+<section id="login" class="panel">
+ <h2>Foydalanuvchi kirishi</h2>
+ <input id="username" placeholder="Foydalanuvchi nomi">
+ <button onclick="alert('Bu prototipda haqiqiy akkaunt tizimi ulanmagan.')">Kirish</button>
 </section>
 
-<!-- PROMOTIONS -->
-<section id="promos" class="hidden">
- <div class="hero">
-  <div>
-   <small>AVRO BET</small>
-   <h1>Aksiyalar va yangiliklar</h1>
-   <p>Platforma yangiliklari, sport tadbirlari va e'lonlar.</p>
-  </div>
-  <div style="font-size:55px">🏆</div>
- </div>
- <div class="panel" style="margin-top:20px">
-  <h2>Platforma yangiliklari</h2>
-  <div id="publicNews"></div>
+<section id="admin" class="panel">
+ <h2>⚙️ Admin panel — prototip</h2>
+ <p>Bu bo‘lim xavfsiz server autentifikatsiyasiz haqiqiy admin panel hisoblanmaydi.</p>
+ <input id="adminPassword" type="password" placeholder="Demo parol">
+ <button onclick="adminLogin()">Kirish</button>
+ <div id="adminContent" style="display:none">
+  <h3>Demo boshqaruv</h3>
+  <p>Virtual balans: <b id="adminBalance"></b></p>
+  <p>Slotlar soni: <b id="adminSlots"></b></p>
  </div>
 </section>
+</div>
 
-<!-- ADMIN -->
-<section id="admin" class="hidden">
- <div class="hero">
-  <div>
-   <small>CONTROL CENTER</small>
-   <h1>Administrator paneli</h1>
-   <p>AVRO BET platformasining demo boshqaruv markazi.</p>
-  </div>
-  <div style="font-size:55px">⚙️</div>
- </div>
-
- <div class="notice" style="margin:18px 0">
-  DIQQAT: Ushbu admin panel brauzer ichidagi prototip.
-  Haqiqiy admin huquqlari va xavfsizlik serverda sozlanishi shart.
-  Bu panelni ommaviy internetda himoyalangan admin tizimi deb ishlatmang.
- </div>
-
- <div class="panel">
-  <h3>ADMIN DEMO KIRISH</h3>
-  <input id="adminPassword" type="password" placeholder="Demo parol: avro-demo">
-  <button class="primary" onclick="adminLogin()">Kirish</button>
-  <p id="adminMessage" class="muted"></p>
- </div>
-
- <div id="adminDashboard" class="hidden">
-  <div class="admin-grid">
-   <div class="stat">Platforma holati<strong>DEMO</strong></div>
-   <div class="stat">Namunaviy o'yinlar<strong id="matchCount">0</strong></div>
-   <div class="stat">E'lonlar<strong id="newsCount">0</strong></div>
-  </div>
-
-  <div class="panel" style="margin-top:18px">
-   <h3>Yangi e'lon qo'shish</h3>
-   <input id="newsTitle" placeholder="E'lon sarlavhasi">
-   <input id="newsText" placeholder="E'lon matni">
-   <button class="primary" onclick="addNews()">E'lonni qo'shish</button>
-  </div>
-
-  <div class="panel">
-   <h3>E'lonlar boshqaruvi</h3>
-   <div id="adminNews"></div>
-  </div>
-
-  <div class="panel">
-   <h3>Platforma sozlamalari</h3>
-   <label class="muted">Platforma nomi</label>
-   <input id="platformName" value="AVRO BET">
-   <button class="primary" onclick="saveSettings()">Saqlash</button>
-   <p id="settingsMessage" class="muted"></p>
-  </div>
-
-  <button class="secondary" onclick="adminLogout()">Admin paneldan chiqish</button>
- </div>
-</section>
-
-</main>
-
-<footer>
- <div class="logo">AVRO BET</div>
- <p>Sports information platform — frontend prototype.</p>
- <p>18+ | Mas'uliyatli yondashuv | Litsenziya va qonuniy talablar tekshirilishi shart.</p>
- <p>© 2026 AVRO BET. Barcha huquqlar himoyalangan.</p>
-</footer>
+<footer>AVRO BET © 2026 — Demo kazino interfeysi</footer>
 
 <script>
-const games=[
- {id:1,sport:"football",league:"PREMIER LEAGUE",home:"Manchester City",away:"Liverpool",time:"Namunaviy uchrashuv",odds:["1.85","3.40","2.10"]},
- {id:2,sport:"football",league:"LA LIGA",home:"Real Madrid",away:"Barcelona",time:"Namunaviy uchrashuv",odds:["2.00","3.20","2.40"]},
- {id:3,sport:"basketball",league:"NBA",home:"Lakers",away:"Celtics",time:"Namunaviy uchrashuv",odds:["1.90","—","1.95"]},
- {id:4,sport:"tennis",league:"TENNIS",home:"Player A",away:"Player B",time:"Namunaviy uchrashuv",odds:["1.70","—","2.15"]},
- {id:5,sport:"hockey",league:"HOCKEY",home:"Team A",away:"Team B",time:"Namunaviy uchrashuv",odds:["1.90","3.60","2.00"]}
+let balance=Number(localStorage.getItem("avroBalance")||10000);
+let history=JSON.parse(localStorage.getItem("avroHistory")||"[]");
+let bonusUsed=localStorage.getItem("avroBonus")==="yes";
+
+const slots=[
+["Golden Pharaoh","🏺"],["Royal Fortune","👑"],["Diamond Gold","💎"],
+["Lucky Seven","7️⃣"],["Dragon Treasure","🐉"],["Wild Jungle","🌴"],
+["Mega Fruits","🍒"],["Golden Lion","🦁"],["Treasure Island","🏝️"],
+["Mystic Night","🌙"],["Royal Crown","♛"],["Space Gold","🚀"],
+["Fire Dragon","🔥"],["Lucky Panda","🐼"],["Crystal Queen","🔮"],
+["Golden Bell","🔔"],["Desert Riches","🐪"],["Ocean Treasure","🌊"],
+["Diamond Rush","💠"],["Magic Forest","🌲"],["Golden Tiger","🐅"],
+["Star Fortune","⭐"],["Ruby Palace","♦️"],["King of Gold","🪙"],
+["Jewel Quest","💍"],["Moon Princess","🌕"],["Wild West","🤠"],
+["Lucky Clover","🍀"],["Ancient Egypt","𓂀"],["Golden Castle","🏰"]
 ];
 
-let selections=[];
-let news=[];
-let adminActive=false;
+for(let i=31;i<=100;i++) slots.push(["AVRO Slot "+i,"🎰"]);
 
-function showPage(page){
- document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
- if(page==="admin") renderAdmin();
- if(page==="promos") renderNews();
- window.scrollTo(0,0);
+function show(id){
+ document.querySelectorAll(".container section").forEach(s=>s.style.display="none");
+ document.getElementById(id).style.display="block";
 }
-
-function matchHTML(g){
- return `<article class="match">
-  <div class="match-head">
-   <span>${g.league}</span><span>${g.time}</span>
-  </div>
-  <div class="teams">
-   <div class="team">${g.home}</div>
-   <div class="vs">VS</div>
-   <div class="team">${g.away}</div>
-  </div>
-  <div class="odds">
-   ${["1","X","2"].map((v,i)=>
-    g.odds[i]==="—"
-     ? `<div class="odd"><span>${v}</span><strong>—</strong></div>`
-     : `<button class="odd" onclick="selectDemo(${g.id},${i})">
-       <span>${v}</span><strong>${g.odds[i]}</strong></button>`
-   ).join("")}
-  </div>
- </article>`;
+function save(){
+ localStorage.setItem("avroBalance",balance);
+ localStorage.setItem("avroHistory",JSON.stringify(history));
+ document.getElementById("balance").innerText=balance.toLocaleString()+" VC";
+ document.getElementById("walletBalance").innerText=balance.toLocaleString()+" VC";
 }
-
-function renderMatches(list=games){
- document.getElementById("matches").innerHTML=list.map(matchHTML).join("");
- document.getElementById("sportsMatches").innerHTML=games.map(matchHTML).join("");
- document.getElementById("matchCount").textContent=games.length;
+function record(t){
+ history.unshift(new Date().toLocaleString("uz-UZ")+" — "+t);
+ localStorage.setItem("avroHistory",JSON.stringify(history));
+ document.getElementById("history").innerHTML=history.map(x=>"<p>"+x+"</p>").join("");
 }
-
-function filterSport(sport,btn){
- document.querySelectorAll(".sport").forEach(x=>x.classList.remove("active"));
- btn.classList.add("active");
- renderMatches(sport==="all"?games:games.filter(g=>g.sport===sport));
+function buy(n){
+ alert("Demo: haqiqiy pul to‘lovi mavjud emas.");
 }
-
-function selectDemo(id,index){
- const g=games.find(x=>x.id===id);
- const choice=["1","X","2"][index];
- selections=[{game:g.home+" - "+g.away,choice,odd:g.odds[index]}];
- renderCoupon();
+function bonus(){
+ if(bonusUsed){alert("Bonus avval olingan.");return;}
+ balance+=500;
+ bonusUsed=true;
+ localStorage.setItem("avroBonus","yes");
+ record("+500 VC demo bonus");
+ save();
 }
-
-function renderCoupon(){
- const el=document.getElementById("coupon");
- if(!selections.length){
-  el.innerHTML='<p class="muted">Hozircha tanlov yo‘q.</p>';
-  return;
- }
- el.innerHTML=selections.map(s=>`
- <div class="coupon-item">
-  <b>${s.game}</b><br>
-  Tanlov: ${s.choice}<br>
-  Namuna koeffitsiyenti: ${s.odd}
- </div>`).join("")+
- '<p class="muted">Demo tanlov saqlandi. Pul tikish funksiyasi mavjud emas.</p>';
+function renderSlots(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=slots.filter(s=>s[0].toLowerCase().includes(q));
+ document.getElementById("slotGrid").innerHTML=list.map((s,i)=>
+ `<div class="slot"><div class="art">${s[1]}</div><h3>${s[0]}</h3><button onclick="play('${s[0]}')">Demo o‘ynash</button></div>`
+ ).join("");
+ document.getElementById("slotCount").innerText="Katalogda "+slots.length+" ta demo nom mavjud. Ko‘rsatilmoqda: "+list.length;
 }
-
-function clearCoupon(){
- selections=[];
- renderCoupon();
+function play(name){
+ if(balance<100){alert("Demo kredit yetarli emas.");return;}
+ balance-=100;
+ record(name+" — 100 VC demo o‘yin xarajati");
+ save();
+ alert(name+" demo rejimida ochildi. 100 VC sarflandi.");
 }
-
 function adminLogin(){
- const pass=document.getElementById("adminPassword").value;
- if(pass==="avro-demo"){
-  adminActive=true;
-  document.getElementById("adminDashboard").classList.remove("hidden");
-  document.getElementById("adminMessage").textContent="Demo panel ochildi.";
-  renderAdmin();
- }else{
-  document.getElementById("adminMessage").textContent="Demo parol noto'g'ri.";
- }
+ if(document.getElementById("adminPassword").value==="avro-demo"){
+  document.getElementById("adminContent").style.display="block";
+  document.getElementById("adminBalance").innerText=balance+" VC";
+  document.getElementById("adminSlots").innerText=slots.length;
+ }else alert("Noto‘g‘ri parol");
 }
-
-function adminLogout(){
- adminActive=false;
- document.getElementById("adminDashboard").classList.add("hidden");
- document.getElementById("adminPassword").value="";
- document.getElementById("adminMessage").textContent="Paneldan chiqildi.";
-}
-
-function addNews(){
- if(!adminActive)return;
- const title=document.getElementById("newsTitle").value.trim();
- const body=document.getElementById("newsText").value.trim();
- if(!title||!body){
-  alert("Sarlavha va matnni kiriting.");
-  return;
- }
- news.push({title,body});
- document.getElementById("newsTitle").value="";
- document.getElementById("newsText").value="";
- renderAdmin();
- renderNews();
-}
-
-function deleteNews(i){
- if(!adminActive)return;
- news.splice(i,1);
- renderAdmin();
- renderNews();
-}
-
-function renderNews(){
- const el=document.getElementById("publicNews");
- el.innerHTML=news.length
-  ? news.map(n=>`<div class="promo"><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.body)}</p></div>`).join("")
-  : '<p class="muted">Hozircha yangi e’lon yo‘q.</p>';
-}
-
-function renderAdmin(){
- if(!adminActive)return;
- document.getElementById("newsCount").textContent=news.length;
- document.getElementById("adminNews").innerHTML=news.map((n,i)=>`
- <div class="coupon-item">
-  <b>${escapeHTML(n.title)}</b>
-  <p>${escapeHTML(n.body)}</p>
-  <button class="secondary" onclick="deleteNews(${i})">O'chirish</button>
- </div>`).join("")||'<p class="muted">E’lonlar yo‘q.</p>';
-}
-
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-function saveSettings(){
- if(!adminActive)return;
- const name=document.getElementById("platformName").value.trim();
- if(name){
-  document.querySelector(".logo").innerHTML=escapeHTML(name);
-  document.getElementById("settingsMessage").textContent="Demo sozlama o'zgartirildi.";
- }
-}
-
-renderMatches();
-renderCoupon();
+save();
+renderSlots();
+document.getElementById("history").innerHTML=history.map(x=>"<p>"+x+"</p>").join("")||"Hozircha operatsiyalar yo‘q.";
+show("home");
 </script>
 </body>
 </html>
