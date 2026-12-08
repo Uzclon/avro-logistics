@@ -3,42 +3,43 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PREMIUM LOGISTIKA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#17243a}
-header{background:#10243f;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:23px;font-weight:900;color:#f4c44e}
-header small{display:block;color:#d5dfec;margin-top:5px}
-.visitors{background:#203b5d;padding:12px 17px;border-radius:12px;text-align:center}
-.visitors strong{display:block;color:#5ee0a0;font-size:21px}
-nav{background:#183555;padding:12px 5%;display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold}
-.container{max-width:1200px;margin:25px auto;padding:0 15px}
-.hero{background:linear-gradient(120deg,#10243f,#24547c);color:white;padding:35px 25px;border-radius:18px}
-.hero h1{font-size:30px;margin:0 0 12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:20px 0}
-.stat,.panel,.listing,.formbox{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 15px #152b4610}
-.stat strong{display:block;font-size:25px;color:#1769a5;margin-top:8px}
-.toolbar,.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:9px;font-size:14px;background:white}
-button,.btn{border:0;border-radius:9px;padding:12px 17px;background:#1769a5;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
-button:hover,.btn:hover{opacity:.88}
-.gold{background:#d69d1d;color:#17243a}
-.green{background:#138653}
+body{margin:0;background:#f2f5fa;color:#17283e;font-family:Arial,sans-serif}
+header{background:#10243e;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;color:#f6c54d}
+header small{display:block;color:#bdcce0;margin-top:5px}
+.visitor{background:#203b5a;padding:12px;border-radius:12px;text-align:center}
+.visitor strong{display:block;color:#60e4a0;font-size:21px}
+nav{background:#193755;padding:14px 5%;display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+.container{max-width:1250px;margin:25px auto;padding:0 15px}
+.hero{padding:36px 25px;background:linear-gradient(120deg,#10243e,#27618b);color:white;border-radius:18px}
+.hero h1{font-size:30px;margin-top:0}
+button,.btn{border:0;background:#1769a5;color:white;padding:12px 16px;border-radius:9px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{opacity:.86}
+.gold{background:#e2ad32;color:#14263a}
+.green{background:#148653}
 .red{background:#bd3b3b}
-.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:18px}
-.listing h3{margin:0 0 12px;color:#173b60}
-.listing p{margin:8px 0;color:#526174}
-.tag{display:inline-block;background:#e3f7eb;color:#14804d;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:20px 0}
+.card,.formbox,.listing{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 14px #132c4710}
+.card strong{display:block;color:#1769a5;font-size:24px;margin-top:9px}
+h2{color:#173d60}
+section{margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d7e0eb;border-radius:9px;background:white;font-size:14px}
+.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:17px}
+.listing h3{color:#193e60;margin-top:10px}
+.listing p{color:#566579;margin:9px 0}
+.tag{background:#e0f7e9;color:#14804d;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:bold}
+.notice{background:#fff4d8;color:#795b18;padding:13px;border-radius:9px;margin:12px 0}
 .hidden{display:none!important}
-section{margin-top:25px}
-h2{color:#173b60}
-.price{font-size:20px;font-weight:bold;color:#bd8613}
-footer{text-align:center;padding:30px;background:#10243f;color:white;margin-top:40px}
-.notice{padding:13px;background:#fff4d9;border-radius:9px;margin:12px 0;color:#785611}
+footer{margin-top:40px;background:#10243e;color:white;text-align:center;padding:30px}
 .admin{border:2px solid #d7a52d}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:#254e70}
 @media(max-width:600px){.hero h1{font-size:24px}header{align-items:flex-start}}
 </style>
 </head>
@@ -46,47 +47,55 @@ footer{text-align:center;padding:30px;background:#10243f;color:white;margin-top:
 <header>
  <div>
   <div class="logo">🚛 PREMIUM LOGISTIKA</div>
-  <small>Yuk va transport topish platformasi</small>
+  <small>O‘zbekiston bo‘ylab yuk va transport platformasi</small>
  </div>
- <div class="visitors">SAYT TASHRIFLARI<strong id="visitors">1 000 000+</strong></div>
+ <div class="visitor">SAYT TASHRIFLARI
+  <strong id="visitors">1 000 000+</strong>
+ </div>
 </header>
+
 <nav>
  <a href="#home">Bosh sahifa</a>
- <a href="#listings">E'lonlar</a>
+ <a href="#history">E'lonlar tarixi</a>
  <a href="#post">E'lon joylash</a>
  <a href="#prices">Tariflar</a>
- <a href="#admin">Admin</a>
+ <a href="#admin">Admin panel</a>
 </nav>
 
 <div class="container" id="home">
  <div class="hero">
-  <h1>Yuk va transport topishning qulay yo‘li!</h1>
-  <p>O‘zbekistonning barcha hududlarida yuk va mashina e'lonlarini toping.</p>
-  <a class="btn gold" href="#listings">E'lonlarni ko‘rish</a>
+  <h1>Yuk toping. Mashina toping. Tez bog‘laning.</h1>
+  <p>O‘zbekistonning barcha viloyatlarida logistika e'lonlari.</p>
+  <a class="btn gold" href="#history">E'lonlarni ko‘rish</a>
   <a class="btn" href="#post">E'lon joylash</a>
  </div>
 
  <div class="stats">
-  <div class="stat">E'lonlar<strong id="totalAds">0</strong></div>
-  <div class="stat">Faol e'lonlar<strong id="activeAds">0</strong></div>
-  <div class="stat">Yuk e'lonlari<strong id="cargoAds">0</strong></div>
-  <div class="stat">Mashina e'lonlari<strong id="truckAds">0</strong></div>
+  <div class="card">Jami e'lonlar<strong>40 000+</strong><small>Namoyish ko‘rsatkichi</small></div>
+  <div class="card">Faol e'lonlar<strong>60 000+</strong><small>Namoyish ko‘rsatkichi</small></div>
+  <div class="card">Haqiqiy e'lonlar<strong id="realAds">0</strong></div>
+  <div class="card">Haqiqiy tashriflar<strong id="realVisits">0</strong></div>
  </div>
 
  <section id="prices">
-  <h2>Tariflar</h2>
+  <h2>💳 Xizmatlar narxi</h2>
   <div class="stats">
-   <div class="stat">Yuk e'loni joylash<strong>6 000 so‘m</strong><p>7 kun faol</p></div>
-   <div class="stat">Mashina e'loni joylash<strong>6 000 so‘m</strong><p>7 kun faol</p></div>
-   <div class="stat">Telefon raqamini ochish<strong>15 000 so‘m</strong><p>Bitta e'lon uchun</p></div>
+   <div class="card">🚛 Yuk e'loni<strong>6 000 so‘m</strong><p>7 kun</p></div>
+   <div class="card">🚚 Mashina e'loni<strong>6 000 so‘m</strong><p>7 kun</p></div>
+   <div class="card">📞 Telefonni ochish<strong>10 000 so‘m</strong><p>Bitta e'lon uchun</p></div>
   </div>
  </section>
 
- <section id="listings">
-  <h2>Yuk va mashina e'lonlari</h2>
-  <div class="toolbar">
-   <input id="search" placeholder="Yo‘nalish yoki yuk nomi..." oninput="render()">
-   <select id="region" onchange="render()">
+ <section id="history">
+  <h2>📋 E'lonlar tarixi</h2>
+  <div class="tabs">
+   <button onclick="setKind('')">Barchasi</button>
+   <button onclick="setKind('Yuk')">🚛 Yuklar</button>
+   <button onclick="setKind('Mashina')">🚚 Mashinalar</button>
+  </div>
+  <div class="grid">
+   <input id="search" placeholder="Yo‘nalish yoki yuk nomi" oninput="render()">
+   <select id="province" onchange="render()">
     <option value="">Barcha viloyatlar</option>
     <option>Andijon</option><option>Namangan</option><option>Farg‘ona</option>
     <option>Toshkent</option><option>Samarqand</option><option>Buxoro</option>
@@ -94,220 +103,219 @@ footer{text-align:center;padding:30px;background:#10243f;color:white;margin-top:
     <option>Qashqadaryo</option><option>Surxondaryo</option><option>Xorazm</option>
     <option>Qoraqalpog‘iston</option>
    </select>
-   <select id="kind" onchange="render()">
-    <option value="">Barcha e'lonlar</option>
-    <option value="Yuk">Yuk</option><option value="Mashina">Mashina</option>
-   </select>
-   <button onclick="render()">Qidirish</button>
   </div>
   <div class="listings" id="listingArea"></div>
  </section>
 
  <section id="post">
-  <h2>Yangi e'lon joylash</h2>
+  <h2>➕ E'lon joylash</h2>
   <div class="formbox">
-   <div class="notice">Bitta e'lon joylash narxi: <b id="postPrice">6 000 so‘m</b>. E'lon 7 kun faol turadi. To‘lov tasdiqlangach e'lon chiqariladi.</div>
+   <div class="notice">Bitta e'lon — 6 000 so‘m. E'lon 7 kun faol turadi. Admin to‘lovni tasdiqlagach e'lon chiqadi.</div>
    <form id="postForm">
-    <div class="formgrid">
-     <select id="type" required><option value="Yuk">Yuk e'loni</option><option value="Mashina">Mashina e'loni</option></select>
+    <div class="grid">
+     <select id="type"><option>Yuk</option><option>Mashina</option></select>
      <input id="title" placeholder="Yuk yoki mashina nomi" required>
      <input id="from" placeholder="Qayerdan" required>
      <input id="to" placeholder="Qayerga" required>
-     <select id="province" required>
-      <option value="">Viloyatni tanlang</option>
+     <select id="area" required>
+      <option value="">Viloyat</option>
       <option>Andijon</option><option>Namangan</option><option>Farg‘ona</option>
       <option>Toshkent</option><option>Samarqand</option><option>Buxoro</option>
       <option>Navoiy</option><option>Jizzax</option><option>Sirdaryo</option>
       <option>Qashqadaryo</option><option>Surxondaryo</option><option>Xorazm</option>
       <option>Qoraqalpog‘iston</option>
      </select>
-     <input id="weight" placeholder="Tonna / yuk hajmi">
+     <input id="weight" placeholder="Tonna / hajmi">
      <input id="phone" placeholder="Telefon raqami" required>
-     <input id="telegram" placeholder="Telegram username (ixtiyoriy)">
-     <input id="owner" placeholder="E'lon egasi ismi" required>
+     <input id="telegram" placeholder="Telegram username">
+     <input id="owner" placeholder="E'lon egasi" required>
     </div>
-    <p><button class="gold" type="submit">E'lonni yuborish</button></p>
+    <p><button class="gold">E'lon yuborish</button></p>
    </form>
-   <div id="paymentBox" class="notice hidden">
-    <h3>To‘lovni amalga oshiring</h3>
-    <p>Har bir e'lon uchun: <b id="paymentPrice">6 000 so‘m</b></p>
-    <p>Karta: <b id="cardNumber">Admin sozlamasida belgilanadi</b></p>
-    <p>Karta egasi: <b id="cardHolder">Admin sozlamasida belgilanadi</b></p>
-    <p>To‘lovdan keyin chekni Telegram orqali yuboring.</p>
-    <a class="btn green" id="sendReceipt" href="https://t.me/uzreo_1" target="_blank">Chekni Telegram orqali yuborish</a>
-    <p>Admin to‘lovni tasdiqlagach e'loningiz faollashadi.</p>
+   <div id="postPayment" class="notice hidden">
+    <h3>To‘lov ma'lumotlari</h3>
+    <p>To‘lov: <b id="postAmount"></b></p>
+    <p>Karta: <b id="cardView"></b></p>
+    <p>Karta egasi: <b id="holderView"></b></p>
+    <p>To‘lovni amalga oshirib, chekni Telegram orqali yuboring.</p>
+    <a class="btn green" href="https://t.me/uzreo_1" target="_blank">Chekni Telegramga yuborish</a>
    </div>
   </div>
  </section>
 
  <section id="admin">
-  <h2>Admin paneli</h2>
+  <h2>⚙️ Admin panel</h2>
   <div class="formbox admin">
-   <div id="adminLogin">
-    <input id="adminPass" type="password" placeholder="Admin paroli">
+   <div id="loginBox">
+    <input type="password" id="adminPassword" placeholder="Admin kodi">
     <button onclick="login()">Kirish</button>
    </div>
    <div id="adminArea" class="hidden">
-    <h3>Narxlarni boshqarish</h3>
-    <div class="formgrid">
-     <label>Yuk e'loni narxi<input id="cargoPrice" type="number" min="0"></label>
-     <label>Mashina e'loni narxi<input id="truckPrice" type="number" min="0"></label>
-     <label>Telefon ochish narxi<input id="unlockPrice" type="number" min="0"></label>
-     <label>E'lon muddati (kun)<input id="duration" type="number" min="1"></label>
+    <h3>Narxlarni sozlash</h3>
+    <div class="grid">
+     <label>Yuk e'loni narxi<input type="number" id="cargoPrice"></label>
+     <label>Mashina e'loni narxi<input type="number" id="truckPrice"></label>
+     <label>Telefon ochish narxi<input type="number" id="unlockPrice"></label>
+     <label>E'lon muddati (kun)<input type="number" id="days"></label>
+     <label>Karta raqami<input id="cardNumber"></label>
+     <label>Karta egasi<input id="cardHolder"></label>
     </div>
-    <button onclick="saveSettings()">Narxlarni saqlash</button>
-    <h3>Karta ma'lumotlari</h3>
-    <div class="formgrid">
-     <input id="adminCard" placeholder="Karta raqami">
-     <input id="adminHolder" placeholder="Karta egasi">
-    </div>
-    <button onclick="saveSettings()">Sozlamalarni saqlash</button>
+    <p><button onclick="saveSettings()">Sozlamalarni saqlash</button></p>
     <h3>To‘lov kutayotgan e'lonlar</h3>
-    <div id="pendingArea"></div>
+    <div id="pendingList"></div>
+    <h3>Telefon ochish so‘rovlari</h3>
+    <div id="unlockList"></div>
     <h3>Barcha e'lonlar</h3>
-    <div id="adminAds"></div>
+    <div id="adminList"></div>
     <button class="red" onclick="logout()">Chiqish</button>
    </div>
   </div>
  </section>
 </div>
-<footer>© 2026 PREMIUM LOGISTIKA | Yuk va transport platformasi</footer>
+
+<footer>© 2026 PREMIUM LOGISTIKA — O‘zbekiston logistika platformasi</footer>
 
 <script>
-const KEY="premium_logistics_ads_v1";
-const SET="premium_logistics_settings_v1";
-const START_VISITORS=1000000;
-let pendingId=null;
-
-let settings=JSON.parse(localStorage.getItem(SET)||"null")||{
- cargoPrice:6000,truckPrice:6000,unlockPrice:15000,duration:7,card:"",holder:""
+const ADSKEY="pl_ads_v2";
+const SETKEY="pl_settings_v2";
+const UNLOCKKEY="pl_unlocks_v2";
+let ads=JSON.parse(localStorage.getItem(ADSKEY)||"[]");
+let unlocks=JSON.parse(localStorage.getItem(UNLOCKKEY)||"[]");
+let settings=JSON.parse(localStorage.getItem(SETKEY)||"null")||{
+ cargo:6000,truck:6000,unlock:10000,days:7,card:"",holder:""
 };
-let ads=JSON.parse(localStorage.getItem(KEY)||"[]");
+let filterKind="";
 
-function saveAds(){localStorage.setItem(KEY,JSON.stringify(ads))}
-function saveSet(){localStorage.setItem(SET,JSON.stringify(settings))}
+function save(){
+ localStorage.setItem(ADSKEY,JSON.stringify(ads));
+ localStorage.setItem(UNLOCKKEY,JSON.stringify(unlocks));
+}
+function saveSet(){localStorage.setItem(SETKEY,JSON.stringify(settings))}
 function money(n){return Number(n).toLocaleString("uz-UZ")+" so‘m"}
-function expired(a){return Date.now()>a.expires}
-function active(a){return a.status==="active"&&!expired(a)}
-
-function visit(){
- let n=Number(localStorage.getItem("pl_real_visits")||0);
- if(!sessionStorage.getItem("pl_visited")){
-  n++;localStorage.setItem("pl_real_visits",n);
-  sessionStorage.setItem("pl_visited","1");
- }
- document.getElementById("visitors").textContent=(START_VISITORS+n).toLocaleString("uz-UZ")+"+";
-}
-
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const r=document.getElementById("region").value;
- const k=document.getElementById("kind").value;
- const visible=ads.filter(a=>active(a)&&(!q||(a.title+" "+a.from+" "+a.to).toLowerCase().includes(q))&&(!r||a.province===r)&&(!k||a.type===k));
- document.getElementById("listingArea").innerHTML=visible.map(a=>`
- <div class="listing">
-  <span class="tag">● FAOL</span>
-  <h3>${esc(a.type)} — ${esc(a.title)}</h3>
-  <p>📍 ${esc(a.from)} → ${esc(a.to)}</p>
-  <p>Viloyat: ${esc(a.province)}</p>
-  <p>Yuk hajmi: ${esc(a.weight||"Ko‘rsatilmagan")}</p>
-  <p>👤 ${esc(a.owner)}</p>
-  <p>📞 ${a.unlocked?"<b>"+esc(a.phone)+"</b>":"<b>+998 ** *** ** **</b>"}</p>
-  ${a.telegram?`<p>Telegram: ${esc(a.telegram)}</p>`:""}
-  <p>⏳ Tugash: ${new Date(a.expires).toLocaleDateString("uz-UZ")}</p>
-  ${a.unlocked?"":`<button class="gold" onclick="requestUnlock('${a.id}')">Telefonni ochish — ${money(settings.unlockPrice)}</button>`}
- </div>`).join("")||"<p>Hozircha mos faol e'lon topilmadi.</p>";
- document.getElementById("totalAds").textContent=ads.length;
- document.getElementById("activeAds").textContent=ads.filter(active).length;
- document.getElementById("cargoAds").textContent=ads.filter(a=>a.type==="Yuk"&&active(a)).length;
- document.getElementById("truckAds").textContent=ads.filter(a=>a.type==="Mashina"&&active(a)).length;
-}
-
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
+function active(a){return a.status==="active"&&Date.now()<a.expires}
+function setKind(k){filterKind=k;render()}
+function updateStats(){
+ document.getElementById("realAds").textContent=ads.length;
+ let n=Number(localStorage.getItem("pl_visits")||0);
+ if(!sessionStorage.getItem("pl_session")){
+  n++;localStorage.setItem("pl_visits",n);sessionStorage.setItem("pl_session","1");
+ }
+ document.getElementById("realVisits").textContent=n.toLocaleString("uz-UZ");
+ document.getElementById("visitors").textContent=(1000000+n).toLocaleString("uz-UZ")+"+";
+}
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let p=document.getElementById("province").value;
+ let list=ads.filter(a=>active(a)&&(!filterKind||a.type===filterKind)&&(!p||a.area===p)&&(!q||(a.title+" "+a.from+" "+a.to).toLowerCase().includes(q)));
+ document.getElementById("listingArea").innerHTML=list.map(a=>`
+ <div class="listing">
+ <span class="tag">● FAOL</span>
+ <h3>${esc(a.type)}: ${esc(a.title)}</h3>
+ <p>📍 ${esc(a.from)} → ${esc(a.to)}</p>
+ <p>Viloyat: ${esc(a.area)}</p>
+ <p>Hajmi: ${esc(a.weight||"Ko‘rsatilmagan")}</p>
+ <p>👤 ${esc(a.owner)}</p>
+ <p>📞 ${a.opened?"<b>"+esc(a.phone)+"</b>":"<b>+998 ** *** ** **</b>"}</p>
+ <p>⏳ ${new Date(a.expires).toLocaleDateString("uz-UZ")} gacha</p>
+ ${a.opened?"":`<button class="gold" onclick="askUnlock('${a.id}')">Telefonni ochish — ${money(settings.unlock)}</button>`}
+ </div>`).join("")||"<p>Faol e'lon topilmadi.</p>";
+ updateStats();
+}
 document.getElementById("postForm").addEventListener("submit",e=>{
  e.preventDefault();
- const type=document.getElementById("type").value;
- const a={
-  id:crypto.randomUUID(),type,
-  title:document.getElementById("title").value.trim(),
-  from:document.getElementById("from").value.trim(),
-  to:document.getElementById("to").value.trim(),
-  province:document.getElementById("province").value,
-  weight:document.getElementById("weight").value.trim(),
-  phone:document.getElementById("phone").value.trim(),
-  telegram:document.getElementById("telegram").value.trim(),
-  owner:document.getElementById("owner").value.trim(),
-  status:"pending",unlocked:false,created:Date.now(),
-  expires:Date.now()+settings.duration*86400000,
-  fee:type==="Yuk"?settings.cargoPrice:settings.truckPrice
+ let type=document.getElementById("type").value;
+ let a={
+ id:crypto.randomUUID(),type,title:document.getElementById("title").value.trim(),
+ from:document.getElementById("from").value.trim(),to:document.getElementById("to").value.trim(),
+ area:document.getElementById("area").value,weight:document.getElementById("weight").value,
+ phone:document.getElementById("phone").value.trim(),telegram:document.getElementById("telegram").value.trim(),
+ owner:document.getElementById("owner").value.trim(),status:"pending",opened:false,
+ fee:type==="Yuk"?settings.cargo:settings.truck,
+ created:Date.now(),expires:Date.now()+settings.days*86400000
  };
- const duplicate=ads.some(x=>x.type===a.type&&x.from.toLowerCase()===a.from.toLowerCase()&&x.to.toLowerCase()===a.to.toLowerCase()&&x.title.toLowerCase()===a.title.toLowerCase()&&active(x));
- if(duplicate){alert("Bunday e'lon mavjud. Yangi e'lon uchun alohida to‘lov talab qilinadi.");return}
- ads.unshift(a);saveAds();pendingId=a.id;
- document.getElementById("paymentPrice").textContent=money(a.fee);
- document.getElementById("cardNumber").textContent=settings.card||"Admin hali karta kiritmagan";
- document.getElementById("cardHolder").textContent=settings.holder||"Admin hali karta egasini kiritmagan";
- document.getElementById("paymentBox").classList.remove("hidden");
- document.getElementById("postForm").reset();
- render();adminRender();
+ ads.unshift(a);save();
+ document.getElementById("postAmount").textContent=money(a.fee);
+ document.getElementById("cardView").textContent=settings.card||"Admin sozlamasida kiritilmagan";
+ document.getElementById("holderView").textContent=settings.holder||"Admin sozlamasida kiritilmagan";
+ document.getElementById("postPayment").classList.remove("hidden");
+ e.target.reset();render();adminRender();
 });
-
-function requestUnlock(id){
- const a=ads.find(x=>x.id===id);if(!a)return;
- pendingId=id;
- alert("Ushbu e'lon telefonini ochish narxi: "+money(settings.unlockPrice)+". To‘lovni amalga oshiring, chekni Telegram orqali @uzreo_1 ga yuboring. Admin tasdiqlagach raqam ochiladi.");
+function askUnlock(id){
+ let a=ads.find(x=>x.id===id);if(!a)return;
+ let exists=unlocks.some(x=>x.adId===id&&x.status==="pending");
+ if(exists){alert("Bu e'lon uchun to‘lov so‘rovingiz admin tekshiruvida.");return}
+ unlocks.unshift({id:crypto.randomUUID(),adId:id,status:"pending",fee:settings.unlock,created:Date.now()});
+ save();
+ alert("Telefon raqamini ochish narxi "+money(settings.unlock)+". To‘lovni amalga oshirib, chekni Telegram orqali @uzreo_1 ga yuboring. Admin tasdiqlagach raqam ochiladi.");
  window.open("https://t.me/uzreo_1","_blank");
+ adminRender();
 }
-
 function login(){
- // Faqat mahalliy prototip. Haqiqiy sayt uchun server autentifikatsiyasi zarur.
- if(document.getElementById("adminPass").value==="CHANGE_ME_ADMIN_PASSWORD"){
-  document.getElementById("adminLogin").classList.add("hidden");
-  document.getElementById("adminArea").classList.remove("hidden");
-  adminRender();
- }else alert("Parol noto‘g‘ri");
+ if(document.getElementById("adminPassword").value==="12345"){
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("adminArea").classList.remove("hidden");
+ adminRender();
+ }else alert("Admin kodi noto‘g‘ri");
 }
 function logout(){
  document.getElementById("adminArea").classList.add("hidden");
- document.getElementById("adminLogin").classList.remove("hidden");
- document.getElementById("adminPass").value="";
+ document.getElementById("loginBox").classList.remove("hidden");
 }
 function adminRender(){
- document.getElementById("cargoPrice").value=settings.cargoPrice;
- document.getElementById("truckPrice").value=settings.truckPrice;
- document.getElementById("unlockPrice").value=settings.unlockPrice;
- document.getElementById("duration").value=settings.duration;
- document.getElementById("adminCard").value=settings.card;
- document.getElementById("adminHolder").value=settings.holder;
- document.getElementById("pendingArea").innerHTML=ads.filter(a=>a.status==="pending").map(a=>`
- <div class="panel"><b>${esc(a.title)}</b> — ${money(a.fee)}
+ if(document.getElementById("cargoPrice"))document.getElementById("cargoPrice").value=settings.cargo;
+ document.getElementById("truckPrice").value=settings.truck;
+ document.getElementById("unlockPrice").value=settings.unlock;
+ document.getElementById("days").value=settings.days;
+ document.getElementById("cardNumber").value=settings.card;
+ document.getElementById("cardHolder").value=settings.holder;
+ document.getElementById("pendingList").innerHTML=ads.filter(a=>a.status==="pending").map(a=>`
+ <div class="card"><b>${esc(a.title)}</b> — ${money(a.fee)}
  <p>${esc(a.from)} → ${esc(a.to)} | ${esc(a.phone)}</p>
- <button class="green" onclick="approve('${a.id}')">To‘lovni tasdiqlash</button>
- <button class="red" onclick="removeAd('${a.id}')">Rad etish</button></div>`).join("")||"To‘lov kutayotgan e'lon yo‘q";
- document.getElementById("adminAds").innerHTML=ads.map(a=>`
- <div class="panel"><b>${esc(a.title)}</b> — ${esc(a.status)}
+ <button class="green" onclick="approveAd('${a.id}')">To‘lovni tasdiqlash</button>
+ <button class="red" onclick="deleteAd('${a.id}')">Rad etish</button></div>`).join("")||"Kutayotgan e'lon yo‘q";
+ document.getElementById("unlockList").innerHTML=unlocks.filter(x=>x.status==="pending").map(x=>{
+ let a=ads.find(z=>z.id===x.adId);if(!a)return "";
+ return `<div class="card"><b>${esc(a.title)}</b> — ${money(x.fee)}
  <p>${esc(a.from)} → ${esc(a.to)}</p>
- <button class="red" onclick="removeAd('${a.id}')">O‘chirish</button></div>`).join("");
+ <button class="green" onclick="approveUnlock('${x.id}')">To‘lovni tasdiqlash va raqamni ochish</button>
+ <button class="red" onclick="rejectUnlock('${x.id}')">Rad etish</button></div>`;
+ }).join("")||"Telefon ochish so‘rovi yo‘q";
+ document.getElementById("adminList").innerHTML=ads.map(a=>`
+ <div class="card"><b>${esc(a.title)}</b> — ${esc(a.status)}
+ <p>${esc(a.from)} → ${esc(a.to)}</p>
+ <button class="red" onclick="deleteAd('${a.id}')">O‘chirish</button></div>`).join("");
 }
-function approve(id){
- const a=ads.find(x=>x.id===id);if(!a)return;
- a.status="active";a.expires=Date.now()+settings.duration*86400000;
- saveAds();adminRender();render();
+function approveAd(id){
+ let a=ads.find(x=>x.id===id);if(!a)return;
+ a.status="active";a.expires=Date.now()+settings.days*86400000;save();render();adminRender();
 }
-function removeAd(id){if(confirm("E'lon o‘chirilsinmi?")){ads=ads.filter(a=>a.id!==id);saveAds();adminRender();render()}}
+function approveUnlock(id){
+ let u=unlocks.find(x=>x.id===id);if(!u)return;
+ let a=ads.find(x=>x.id===u.adId);if(!a)return;
+ u.status="approved";a.opened=true;save();render();adminRender();
+}
+function rejectUnlock(id){
+ let u=unlocks.find(x=>x.id===id);if(u)u.status="rejected";
+ save();adminRender();
+}
+function deleteAd(id){
+ if(confirm("E'lon o‘chirilsinmi?")){
+ ads=ads.filter(a=>a.id!==id);save();render();adminRender();
+ }
+}
 function saveSettings(){
  settings={
-  cargoPrice:Number(document.getElementById("cargoPrice").value),
-  truckPrice:Number(document.getElementById("truckPrice").value),
-  unlockPrice:Number(document.getElementById("unlockPrice").value),
-  duration:Number(document.getElementById("duration").value),
-  card:document.getElementById("adminCard").value.trim(),
-  holder:document.getElementById("adminHolder").value.trim()
+ cargo:Number(document.getElementById("cargoPrice").value),
+ truck:Number(document.getElementById("truckPrice").value),
+ unlock:Number(document.getElementById("unlockPrice").value),
+ days:Number(document.getElementById("days").value),
+ card:document.getElementById("cardNumber").value.trim(),
+ holder:document.getElementById("cardHolder").value.trim()
  };
- saveSet();alert("Sozlamalar saqlandi");render();adminRender();
+ saveSet();render();adminRender();alert("Sozlamalar saqlandi");
 }
-visit();render();
+render();
 </script>
 </body>
 </html>
