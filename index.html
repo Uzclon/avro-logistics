@@ -1,50 +1,277 @@
 
-import express from "express";
-import multer from "multer";
-import TelegramBot from "node-telegram-bot-api";
-import dotenv from "dotenv";
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Logistika</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+header{background:#111d32;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #263750}
+.logo{font-size:25px;font-weight:bold;color:#f5bd45}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
+nav button,.secondary{background:#253650;color:white}
+.gold{background:#e9b43f;color:#111}
+main{max-width:1150px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#172c49,#263c5c);padding:35px 25px;border-radius:16px;margin:15px 0}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#cbd5e1;line-height:1.6}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:20px 0}
+.card{background:#15243a;padding:19px;border-radius:13px;border:1px solid #2a3c56}
+.card h3{margin-top:0;color:#f5bd45}
+.big{font-size:27px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;background:#0c1729;color:white;border:1px solid #354761;border-radius:8px}
+textarea{min-height:80px}
+label{font-size:13px;color:#cbd5e1}
+.section{display:none;margin-top:22px}
+.section.active{display:block}
+.ad{background:#1a2b43;padding:17px;border-radius:12px;margin:12px 0;border-left:4px solid #e9b43f}
+.tag{color:#f5bd45;font-size:12px}
+.price{font-size:20px;color:#5ce0a0;font-weight:bold}
+small{color:#aebbd0}
+footer{text-align:center;padding:30px;color:#8293aa}
+hr{border-color:#2a3c56}
+</style>
+</head>
+<body>
 
-dotenv.config();
+<header>
+ <div class="logo">🚛 PREMIUM LOGISTIKA</div>
+ <nav>
+  <button onclick="show('home')">Bosh sahifa</button>
+  <button onclick="show('loads')">Yuklar</button>
+  <button onclick="show('cars')">Mashinalar</button>
+  <button onclick="show('post')">E'lon berish</button>
+  <button onclick="show('premium')">Premium</button>
+  <button onclick="show('account')">Kabinet</button>
+ </nav>
+</header>
 
-const app = express();
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }
-});
+<main>
 
-const bot = new TelegramBot(process.env.BOT_TOKEN);
-const CHAT_ID = process.env.ADMIN_CHAT_ID;
+<section id="home" class="section active">
+ <div class="hero">
+  <h1>Yuk va transport — bir platformada!</h1>
+  <p>Yukingizga mashina toping. Mashinangizga yuk toping.
+  Tezkor logistika xizmati.</p>
+  <button class="gold" onclick="show('post')">+ Bepul e'lon joylash</button>
+  <button class="secondary" onclick="show('loads')">Yuklarni ko'rish</button>
+ </div>
 
-app.post("/send-order", upload.single("receipt"), async (req, res) => {
-  try {
-    const { username, phone, months, amount } = req.body;
+ <div class="stats">
+  <div class="card"><h3>Faol yuklar</h3><div class="big" id="loadCount">0</div></div>
+  <div class="card"><h3>Faol mashinalar</h3><div class="big" id="carCount">0</div></div>
+  <div class="card"><h3>E'lon muddati</h3><div class="big">20 kun</div></div>
+ </div>
 
-    if (!req.file || !username || !phone || !months || !amount) {
-      return res.status(400).json({ error: "Ma'lumotlar to'liq emas" });
-    }
+ <div class="card">
+  <h3>🔎 Tezkor qidiruv</h3>
+  <input id="quickSearch" placeholder="Yo'nalish kiriting: Andijon - Toshkent">
+  <button class="gold" onclick="searchAll()">Qidirish</button>
+ </div>
 
-    const caption =
-      `🛒 YANGI PREMIUM BUYURTMASI\n\n` +
-      `👤 Telegram: ${username}\n` +
-      `📞 Telefon: ${phone}\n` +
-      `📅 Muddat: ${months} oy\n` +
-      `💰 Summa: ${amount} so'm\n` +
-      `📌 Holat: Tekshirish kutilmoqda`;
+ <div class="card">
+  <h3>🎁 Depozit aksiyasi</h3>
+  <div class="big">7 000 000 so'mgacha</div>
+  <p>200 000 so'm depozit bilan aksiya shartlariga muvofiq ishtirok etish imkoniyati.</p>
+  <small>Sovrin kafolatlanmaydi. Aksiya qoidalari, ishtirok shartlari va to'lov tartibi e'lon qilinishi shart.</small>
+  <br><br>
+  <button class="gold" onclick="show('bonus')">Aksiya haqida</button>
+ </div>
+</section>
 
-    await bot.sendPhoto(
-      CHAT_ID,
-      req.file.buffer,
-      { caption },
-      { filename: "chek.jpg", contentType: req.file.mimetype }
-    );
+<section id="loads" class="section">
+ <h2>📦 Faol yuklar</h2>
+ <input id="loadFilter" placeholder="Yuk yo'nalishini qidirish" oninput="render()">
+ <div id="loadsList"></div>
+</section>
 
-    res.json({ success: true, message: "Buyurtma Telegramga yuborildi" });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Yuborishda xatolik" });
-  }
-});
+<section id="cars" class="section">
+ <h2>🚛 Bo'sh mashinalar</h2>
+ <input id="carFilter" placeholder="Mashina yoki yo'nalish qidirish" oninput="render()">
+ <div id="carsList"></div>
+</section>
 
-app.listen(process.env.PORT || 3000, () => {
-  console.log("Server ishga tushdi");
-});
+<section id="post" class="section">
+ <h2>Yangi e'lon joylash</h2>
+ <div class="card">
+  <label>E'lon turi</label>
+  <select id="type">
+   <option value="load">Yuk kerak (yuk e'loni)</option>
+   <option value="car">Mashina kerak (transport e'loni)</option>
+  </select>
+  <label>Qayerdan</label>
+  <input id="from" placeholder="Masalan: Andijon">
+  <label>Qayerga</label>
+  <input id="to" placeholder="Masalan: Toshkent">
+  <label>Transport yoki yuk turi</label>
+  <input id="kind" placeholder="Tent, ref, fura, sement...">
+  <label>Og'irligi (tonna)</label>
+  <input id="weight" type="number" placeholder="20">
+  <label>Narxi (so'm)</label>
+  <input id="cost" type="number" placeholder="5000000">
+  <label>Telefon raqami</label>
+  <input id="phone" type="tel" placeholder="+998">
+  <label>Qo'shimcha ma'lumot</label>
+  <textarea id="details" placeholder="Izoh..."></textarea>
+  <button class="gold" onclick="addAd()">E'lonni joylash</button>
+  <p><small>Bepul e'lon 20 kun davomida faol bo'ladi.</small></p>
+ </div>
+</section>
+
+<section id="premium" class="section">
+ <h2>⭐ Premium Logistika paneli</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Tezkor yuk qidirish</h3>
+   <p>Yangi yuk e'lonlarini kuzatish.</p>
+   <button class="gold" onclick="show('loads')">Yuklarni topish</button>
+  </div>
+  <div class="card">
+   <h3>Tezkor mashina qidirish</h3>
+   <p>Yo'nalish bo'yicha transport topish.</p>
+   <button class="gold" onclick="show('cars')">Mashinalarni topish</button>
+  </div>
+  <div class="card">
+   <h3>Premium xizmat</h3>
+   <p>Pullik xizmatlar faqat server orqali to'lov tasdiqlangach faollashadi.</p>
+   <button class="gold" onclick="show('account')">Kabinetga kirish</button>
+  </div>
+ </div>
+</section>
+
+<section id="account" class="section">
+ <h2>👤 Shaxsiy kabinet</h2>
+ <div class="card">
+  <h3>Hisob ma'lumotlari</h3>
+  <p>Ushbu versiyada haqiqiy pul balansi mavjud emas.</p>
+  <p>Joylangan e'lonlaringiz va ularning holati:</p>
+  <div id="myAds"></div>
+ </div>
+ <div class="card">
+  <h3>To'lov va pul yechish</h3>
+  <p>Haqiqiy to'lovlar server va litsenziyalangan to'lov provayderi orqali amalga oshiriladi.</p>
+  <label>Karta egasining ismi</label>
+  <input id="holder" placeholder="Karta egasining ismi">
+  <label>Kartaning oxirgi 4 raqami</label>
+  <input id="last4" maxlength="4" placeholder="1234">
+  <button class="gold" onclick="alert('Karta ma’lumotlari faqat xavfsiz to‘lov provayderi orqali tasdiqlanishi kerak.')">Ma'lumotlarni yuborish</button>
+ </div>
+</section>
+
+<section id="bonus" class="section">
+ <h2>🎁 Bonus aksiyasi</h2>
+ <div class="card">
+  <h3>200 000 so'm depozit aksiyasi</h3>
+  <div class="big">7 000 000 so'mgacha</div>
+  <p>Ishtirok etish, sovrinlar, g'olibni aniqlash va pulni to'lash qoidalari oldindan ochiq e'lon qilinadi.</p>
+  <p>Hozircha bu aksiya faqat namuna. Depozit qabul qilish funksiyasi ulanmagan.</p>
+  <button class="gold" onclick="alert('Aksiya rasmiy qoidalari va to‘lov integratsiyasi tayyorlanishi kerak.')">Aksiya shartlari</button>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ PREMIUM LOGISTIKA © 2026<br>
+ Yuk va transport e'lonlari platformasi
+</footer>
+
+<script>
+const KEY="premium_logistika_ads_v1";
+let ads=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(ads));
+}
+
+function activeAds(){
+ const now=Date.now();
+ ads=ads.filter(a=>now-a.created<20*24*60*60*1000);
+ save();
+ return ads;
+}
+
+function show(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ render();
+}
+
+function addAd(){
+ const a={
+  id:Date.now(),
+  type:document.getElementById("type").value,
+  from:document.getElementById("from").value.trim(),
+  to:document.getElementById("to").value.trim(),
+  kind:document.getElementById("kind").value.trim(),
+  weight:document.getElementById("weight").value,
+  cost:document.getElementById("cost").value,
+  phone:document.getElementById("phone").value.trim(),
+  details:document.getElementById("details").value.trim(),
+  created:Date.now()
+ };
+
+ if(!a.from||!a.to||!a.phone){
+  alert("Qayerdan, qayerga va telefon raqamini kiriting!");
+  return;
+ }
+ ads.push(a);
+ save();
+ alert("E'lon joylandi! 20 kun faol bo'ladi.");
+ ["from","to","kind","weight","cost","phone","details"].forEach(id=>document.getElementById(id).value="");
+ show(a.type==="load"?"loads":"cars");
+}
+
+function card(a){
+ const days=Math.max(0,20-Math.floor((Date.now()-a.created)/86400000));
+ return `<div class="ad">
+ <span class="tag">${a.type==="load"?"📦 YUK E'LONI":"🚛 MASHINA E'LONI"}</span>
+ <h3>${esc(a.from)} → ${esc(a.to)}</h3>
+ <p>Transport/yuk: ${esc(a.kind||"-")}</p>
+ <p>Og'irligi: ${esc(a.weight||"-")} tonna</p>
+ <p class="price">${a.cost?Number(a.cost).toLocaleString("uz-UZ")+" so'm":"Kelishiladi"}</p>
+ <p>${esc(a.details||"")}</p>
+ <small>Telefon: ${esc(a.phone)}</small><br>
+ <small>Qolgan muddat: ${days} kun</small>
+ </div>`;
+}
+
+function esc(v){
+ return String(v).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function render(){
+ activeAds();
+ const loads=ads.filter(a=>a.type==="load");
+ const cars=ads.filter(a=>a.type==="car");
+ document.getElementById("loadCount").textContent=loads.length;
+ document.getElementById("carCount").textContent=cars.length;
+
+ const lf=(document.getElementById("loadFilter")?.value||"").toLowerCase();
+ const cf=(document.getElementById("carFilter")?.value||"").toLowerCase();
+
+ document.getElementById("loadsList").innerHTML=
+ loads.filter(a=>(a.from+" "+a.to+" "+a.kind).toLowerCase().includes(lf)).map(card).join("")||"Yuk e'lonlari hozircha yo'q.";
+
+ document.getElementById("carsList").innerHTML=
+ cars.filter(a=>(a.from+" "+a.to+" "+a.kind).toLowerCase().includes(cf)).map(card).join("")||"Mashina e'lonlari hozircha yo'q.";
+
+ document.getElementById("myAds").innerHTML=ads.map(card).join("")||"Hozircha e'lon yo'q.";
+}
+
+function searchAll(){
+ const q=document.getElementById("quickSearch").value.toLowerCase();
+ show("loads");
+ document.getElementById("loadFilter").value=q;
+ document.getElementById("carFilter").value=q;
+ render();
+}
+render();
+</script>
+</body>
+</html>
