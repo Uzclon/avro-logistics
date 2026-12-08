@@ -408,7 +408,7 @@ myAds.innerHTML=list.map(a=>`
 <button class="btn red" onclick="deleteAd('${a.id}')">E’lonni yopish</button></div>
 `).join("")||"<p>Hozircha e’lonlaringiz yo‘q.</p>";
 }
-function deleteAd(id){let a=ads.find(x=>x.id===id&&x.owner===current);if(a)a.status="closed";save();renderMy();render()}
+function deleteAd(id){let a=ads.find(x=>x.id===id&&x.owner===current);if(a)a.status="closed";save();renderMy();renderMy();render()}
 
 /* ADMIN */
 function adminLogin(){
@@ -491,7 +491,27 @@ let a=ads.find(x=>x.id===id);if(!a)return;
 a.status="active";a.expires=Date.now()+cfg.days*86400000;
 save();adminRender();render();renderMy();
 }
-function rejectAd(id){let a=ads.find(x=>x.id===id);if(a)a.status="rejected";save();adminRender()}
+
+/* TO'LOV RAD ETILSA E'LONNI BUTUNLAY O'CHIRISH */
+function rejectAd(id){
+let a=ads.find(x=>x.id===id);
+if(!a)return;
+
+// E'lonni butunlay o'chirish
+ads=ads.filter(x=>x.id!==id);
+
+// Shu e'longa tegishli telefon ochish so'rovlarini ham o'chirish
+unlocks=unlocks.filter(x=>x.adId!==id);
+
+// O'zgarishlarni saqlash va sahifalarni yangilash
+save();
+adminRender();
+render();
+renderMy();
+
+toast("To‘lov rad etildi. E’lon butunlay o‘chirildi!");
+}
+
 function approveUnlock(id){
 let x=unlocks.find(x=>x.id===id);if(!x)return;
 x.status="approved";save();adminRender();toast("Telefon ochishga ruxsat berildi");
