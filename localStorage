@@ -1,0 +1,158 @@
+
+// =====================================
+// AVRO LOGISTICS — LOCAL STORAGE
+// =====================================
+
+const AVRO_STORAGE = {
+  users: "lu_users",
+  ads: "lu_ads",
+  subs: "lu_subs",
+  unlocks: "lu_unlocks",
+  config: "lu_config",
+  current: "lu_current",
+  moderators: "lu_moderators"
+};
+
+// Ma'lumotlarni saqlash
+function avroSave(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+// Ma'lumotlarni olish
+function avroGet(key, defaultValue = []) {
+  try {
+    const data = localStorage.getItem(key);
+    return data ? JSON.parse(data) : defaultValue;
+  } catch (error) {
+    console.error("Saqlangan ma'lumotni o'qishda xato:", error);
+    return defaultValue;
+  }
+}
+
+// Barcha ma'lumotlarni boshlang'ich holatga keltirish
+function avroInitialize() {
+  const defaults = {
+    lu_users: [],
+    lu_ads: [],
+    lu_subs: [],
+    lu_unlocks: [],
+    lu_config: {
+      card: "",
+      holder: "",
+      cargoPrice: 6000,
+      truckPrice: 6000,
+      phonePrice: 10000,
+      days: 7,
+      premiumEnabled: true,
+      dailyPrice: 2000,
+      maxSubDays: 365
+    },
+    lu_current: null,
+    lu_moderators: []
+  };
+
+  Object.entries(defaults).forEach(([key, value]) => {
+    if (localStorage.getItem(key) === null) {
+      avroSave(key, value);
+    }
+  });
+}
+
+// E'lon saqlash
+function avroAddAd(ad) {
+  const ads = avroGet(AVRO_STORAGE.ads);
+  ad.status = "pending";
+  ad.createdAt = Date.now();
+  ads.push(ad);
+  avroSave(AVRO_STORAGE.ads, ads);
+}
+
+// E'lonlarni olish
+function avroGetAds() {
+  return avroGet(AVRO_STORAGE.ads);
+}
+
+// Faqat tasdiqlangan va muddati tugamagan e'lonlar
+function avroGetActiveAds() {
+  return avroGetAds().filter(ad =>
+    ad.status === "active" &&
+    Number(ad.expires) > Date.now()
+  );
+}
+
+// E'lonni yopish
+function avroCloseAd(adId, userId) {
+  const ads = avroGetAds();
+  const ad = ads.find(item =>
+    String(item.id) === String(adId) &&
+    String(item.userId) === String(userId)
+  );
+
+  if (!ad) return false;
+
+  ad.status = "closed";
+  avroSave(AVRO_STORAGE.ads, ads);
+  return true;
+}
+
+// E'lonni butunlay o'chirish
+function avroDeleteAd(adId, userId) {
+  const ads = avroGetAds();
+  const filtered = ads.filter(item =>
+    !(String(item.id) === String(adId) &&
+      String(item.userId) === String(userId))
+  );
+
+  avroSave(AVRO_STORAGE.ads, filtered);
+}
+
+// Muddati tugagan e'lonlarni aniqlash
+function avroExpiredAds() {
+  return avroGetAds().filter(ad =>
+    Number(ad.expires) <= Date.now()
+  );
+}
+
+// Administrator e'lonni tasdiqlashi
+function avroApproveAd(adId) {
+  const ads = avroGetAds();
+  const ad = ads.find(item => String(item.id) === String(adId));
+
+  if (!ad || Number(ad.expires) <= Date.now()) return false;
+
+  ad.status = "active";
+  avroSave(AVRO_STORAGE.ads, ads);
+  return true;
+}
+
+// Administrator e'lonni rad etishi
+function avroRejectAd(adId) {
+  const ads = avroGetAds();
+  const ad = ads.find(item => String(item.id) === String(adId));
+
+  if (!ad) return false;
+
+  ad.status = "rejected";
+  avroSave(AVRO_STORAGE.ads, ads);
+  return true;
+}
+
+// Karta ma'lumotlarini saqlash
+function avroSaveCard(card, holder) {
+  const config = avroGet(AVRO_STORAGE.config, {});
+  config.card = card;
+  config.holder = holder;
+  avroSave(AVRO_STORAGE.config, config);
+}
+
+// Karta ma'lumotlarini olish
+function avroGetCard() {
+  const config = avroGet(AVRO_STORAGE.config, {});
+  return {
+    card: config.card || "",
+    holder: config.holder || ""
+  };
+}
+
+// Sayt ishga tushganda
+avroInitialize();
