@@ -1,197 +1,50 @@
 
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVRO BET — Gold Casino</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f8e7b0;font-family:Arial,sans-serif}
-header{background:#15120b;border-bottom:1px solid #b68a31;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:27px;font-weight:900;color:#e7bd57}
-button{background:linear-gradient(135deg,#f4d477,#a87519);border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer;color:#171008}
-nav{display:flex;gap:9px;flex-wrap:wrap;padding:14px}
-nav button{background:#211b10;color:#f5d78a;border:1px solid #8e6925}
-.container{padding:18px;max-width:1200px;margin:auto}
-.hero{background:linear-gradient(120deg,#30220c,#100e09);border:1px solid #a47b29;border-radius:15px;padding:28px;margin-bottom:20px}
-h1,h2{color:#eac45e}
-.balance{background:#19150d;border:1px solid #9d772c;padding:17px;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
-.slot{background:#19160f;border:1px solid #725522;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:13px}
-.art{height:115px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#34240d,#111)}
-.slot h3{font-size:15px}
-.price{background:#19150d;border:1px solid #8c6827;border-radius:12px;padding:17px}
-input{padding:12px;border-radius:7px;border:1px solid #8e6925;background:#100e0a;color:white;width:100%;margin:7px 0}
-.panel{display:none;background:#17130c;border:1px solid #9d772c;padding:18px;border-radius:12px;margin-top:15px}
-small{color:#c6ae78}
-footer{text-align:center;padding:30px;color:#8e805f}
-</style>
-</head>
-<body>
-<header>
- <div class="logo">✦ AVRO BET</div>
- <div>GOLD CASINO</div>
- <button onclick="show('login')">Kirish</button>
-</header>
+import express from "express";
+import multer from "multer";
+import TelegramBot from "node-telegram-bot-api";
+import dotenv from "dotenv";
 
-<nav>
- <button onclick="show('home')">Bosh sahifa</button>
- <button onclick="show('slots')">Slotlar</button>
- <button onclick="show('credits')">Kreditlar</button>
- <button onclick="show('wallet')">Hamyon</button>
- <button onclick="show('promo')">Aksiyalar</button>
-</nav>
+dotenv.config();
 
-<div class="container">
-<section id="home">
- <div class="hero">
-  <h1>AVRO BET GOLD CASINO</h1>
-  <h2>Oltin imkoniyatlar olamiga xush kelibsiz!</h2>
-  <p>Slotlar katalogi, aksiyalar va o‘yinlar bir joyda.</p>
-  <button onclick="show('slots')">Slotlarni ko‘rish</button>
- </div>
- <div class="balance">
-  <small>DEMO KREDIT BALANSI</small>
-  <h1 id="balance">10 000 VC</h1>
-  <small>VC — pulga almashtirib yoki yechib olib bo‘lmaydigan virtual kredit.</small>
- </div>
-</section>
+const app = express();
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }
+});
 
-<section id="slots" class="panel">
- <h2>🎰 Slotlar katalogi</h2>
- <input id="search" placeholder="Slot qidirish..." oninput="renderSlots()">
- <div class="grid" id="slotGrid"></div>
- <p id="slotCount"></p>
-</section>
+const bot = new TelegramBot(process.env.BOT_TOKEN);
+const CHAT_ID = process.env.ADMIN_CHAT_ID;
 
-<section id="credits" class="panel">
- <h2>💳 Kredit paketlari</h2>
- <p>Quyidagi paketlar faqat demo virtual kreditlardir.</p>
- <div class="grid">
-  <div class="price"><h3>Bronze</h3><h2>1 000 VC</h2><button onclick="buy(1000)">Demo olish</button></div>
-  <div class="price"><h3>Silver</h3><h2>5 000 VC</h2><button onclick="buy(5000)">Demo olish</button></div>
-  <div class="price"><h3>Gold</h3><h2>10 000 VC</h2><button onclick="buy(10000)">Demo olish</button></div>
-  <div class="price"><h3>VIP</h3><h2>50 000 VC</h2><button onclick="buy(50000)">Demo olish</button></div>
- </div>
- <p><small>Haqiqiy pul to‘lovi ulanmagan.</small></p>
-</section>
+app.post("/send-order", upload.single("receipt"), async (req, res) => {
+  try {
+    const { username, phone, months, amount } = req.body;
 
-<section id="wallet" class="panel">
- <h2>👛 Hamyon</h2>
- <div class="balance"><h3>Virtual balans</h3><h1 id="walletBalance">10 000 VC</h1></div>
- <h3>Tranzaksiyalar tarixi</h3>
- <div id="history">Hozircha operatsiyalar yo‘q.</div>
- <h3>Yutuqni yechish</h3>
- <p>Demo kreditlar pulga aylantirilmaydi va yechib olinmaydi.</p>
-</section>
+    if (!req.file || !username || !phone || !months || !amount) {
+      return res.status(400).json({ error: "Ma'lumotlar to'liq emas" });
+    }
 
-<section id="promo" class="panel">
- <h2>🎁 Aksiyalar</h2>
- <div class="price">
-  <h3>WELCOME BONUS</h3>
-  <p>Yangi foydalanuvchilar uchun demo bonus.</p>
-  <button onclick="bonus()">Bonusni olish</button>
- </div>
- <div class="price">
-  <h3>GOLD VIP</h3>
-  <p>VIP dizayn va maxsus demo belgilar.</p>
- </div>
-</section>
+    const caption =
+      `🛒 YANGI PREMIUM BUYURTMASI\n\n` +
+      `👤 Telegram: ${username}\n` +
+      `📞 Telefon: ${phone}\n` +
+      `📅 Muddat: ${months} oy\n` +
+      `💰 Summa: ${amount} so'm\n` +
+      `📌 Holat: Tekshirish kutilmoqda`;
 
-<section id="login" class="panel">
- <h2>Foydalanuvchi kirishi</h2>
- <input id="username" placeholder="Foydalanuvchi nomi">
- <button onclick="alert('Bu prototipda haqiqiy akkaunt tizimi ulanmagan.')">Kirish</button>
-</section>
+    await bot.sendPhoto(
+      CHAT_ID,
+      req.file.buffer,
+      { caption },
+      { filename: "chek.jpg", contentType: req.file.mimetype }
+    );
 
-<section id="admin" class="panel">
- <h2>⚙️ Admin panel — prototip</h2>
- <p>Bu bo‘lim xavfsiz server autentifikatsiyasiz haqiqiy admin panel hisoblanmaydi.</p>
- <input id="adminPassword" type="password" placeholder="Demo parol">
- <button onclick="adminLogin()">Kirish</button>
- <div id="adminContent" style="display:none">
-  <h3>Demo boshqaruv</h3>
-  <p>Virtual balans: <b id="adminBalance"></b></p>
-  <p>Slotlar soni: <b id="adminSlots"></b></p>
- </div>
-</section>
-</div>
+    res.json({ success: true, message: "Buyurtma Telegramga yuborildi" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Yuborishda xatolik" });
+  }
+});
 
-<footer>AVRO BET © 2026 — Demo kazino interfeysi</footer>
-
-<script>
-let balance=Number(localStorage.getItem("avroBalance")||10000);
-let history=JSON.parse(localStorage.getItem("avroHistory")||"[]");
-let bonusUsed=localStorage.getItem("avroBonus")==="yes";
-
-const slots=[
-["Golden Pharaoh","🏺"],["Royal Fortune","👑"],["Diamond Gold","💎"],
-["Lucky Seven","7️⃣"],["Dragon Treasure","🐉"],["Wild Jungle","🌴"],
-["Mega Fruits","🍒"],["Golden Lion","🦁"],["Treasure Island","🏝️"],
-["Mystic Night","🌙"],["Royal Crown","♛"],["Space Gold","🚀"],
-["Fire Dragon","🔥"],["Lucky Panda","🐼"],["Crystal Queen","🔮"],
-["Golden Bell","🔔"],["Desert Riches","🐪"],["Ocean Treasure","🌊"],
-["Diamond Rush","💠"],["Magic Forest","🌲"],["Golden Tiger","🐅"],
-["Star Fortune","⭐"],["Ruby Palace","♦️"],["King of Gold","🪙"],
-["Jewel Quest","💍"],["Moon Princess","🌕"],["Wild West","🤠"],
-["Lucky Clover","🍀"],["Ancient Egypt","𓂀"],["Golden Castle","🏰"]
-];
-
-for(let i=31;i<=100;i++) slots.push(["AVRO Slot "+i,"🎰"]);
-
-function show(id){
- document.querySelectorAll(".container section").forEach(s=>s.style.display="none");
- document.getElementById(id).style.display="block";
-}
-function save(){
- localStorage.setItem("avroBalance",balance);
- localStorage.setItem("avroHistory",JSON.stringify(history));
- document.getElementById("balance").innerText=balance.toLocaleString()+" VC";
- document.getElementById("walletBalance").innerText=balance.toLocaleString()+" VC";
-}
-function record(t){
- history.unshift(new Date().toLocaleString("uz-UZ")+" — "+t);
- localStorage.setItem("avroHistory",JSON.stringify(history));
- document.getElementById("history").innerHTML=history.map(x=>"<p>"+x+"</p>").join("");
-}
-function buy(n){
- alert("Demo: haqiqiy pul to‘lovi mavjud emas.");
-}
-function bonus(){
- if(bonusUsed){alert("Bonus avval olingan.");return;}
- balance+=500;
- bonusUsed=true;
- localStorage.setItem("avroBonus","yes");
- record("+500 VC demo bonus");
- save();
-}
-function renderSlots(){
- let q=document.getElementById("search").value.toLowerCase();
- let list=slots.filter(s=>s[0].toLowerCase().includes(q));
- document.getElementById("slotGrid").innerHTML=list.map((s,i)=>
- `<div class="slot"><div class="art">${s[1]}</div><h3>${s[0]}</h3><button onclick="play('${s[0]}')">Demo o‘ynash</button></div>`
- ).join("");
- document.getElementById("slotCount").innerText="Katalogda "+slots.length+" ta demo nom mavjud. Ko‘rsatilmoqda: "+list.length;
-}
-function play(name){
- if(balance<100){alert("Demo kredit yetarli emas.");return;}
- balance-=100;
- record(name+" — 100 VC demo o‘yin xarajati");
- save();
- alert(name+" demo rejimida ochildi. 100 VC sarflandi.");
-}
-function adminLogin(){
- if(document.getElementById("adminPassword").value==="avro-demo"){
-  document.getElementById("adminContent").style.display="block";
-  document.getElementById("adminBalance").innerText=balance+" VC";
-  document.getElementById("adminSlots").innerText=slots.length;
- }else alert("Noto‘g‘ri parol");
-}
-save();
-renderSlots();
-document.getElementById("history").innerHTML=history.map(x=>"<p>"+x+"</p>").join("")||"Hozircha operatsiyalar yo‘q.";
-show("home");
-</script>
-</body>
-</html>
+app.listen(process.env.PORT || 3000, () => {
+  console.log("Server ishga tushdi");
+});
