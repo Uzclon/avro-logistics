@@ -1,389 +1,287 @@
 
-<!-- LOGISTIK UZ — ADMIN BOSHQARUV MODULI -->
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVRO LOGISTICS</title>
 <style>
-.admin-box{max-width:950px;margin:20px auto;padding:20px;background:#fff;border-radius:14px;font-family:Arial;color:#17212b}
-.admin-box input,.admin-box button{padding:11px;margin:5px;border-radius:7px;border:1px solid #ccc}
-.admin-box button{background:#1456a0;color:white;border:0;cursor:pointer}
-.admin-box button.danger{background:#c62828}
-.admin-box button.success{background:#168044}
-.admin-section{border:1px solid #ddd;padding:15px;border-radius:10px;margin-top:15px}
-.admin-section h3{margin-top:0}
-.admin-hidden{display:none!important}
-.admin-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;border-bottom:1px solid #eee;padding:9px 0}
-.admin-row span{flex:1;min-width:120px}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#101d35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0;color:#f5bd45}button{border:0;padding:11px 15px;border-radius:9px;background:#173b70;color:white;cursor:pointer;font-weight:bold}
+button.gold{background:#e5a91e;color:#18243a}button.red{background:#c93636}button.green{background:#16834b}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+main{max-width:1100px;margin:22px auto;padding:0 14px}
+section,.card{background:white;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 14px #17203310}
+h2,h3{margin-top:0}input,select,textarea{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #d5dce8;border-radius:8px;font-size:15px}
+label{font-size:14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.plan{border:1px solid #e1e6ef;border-radius:12px;padding:16px}
+.price{font-size:24px;font-weight:bold;color:#c18a13;margin:12px 0}
+.muted{color:#69758a;font-size:13px}.hidden{display:none}
+.ad{border-left:4px solid #e5a91e}
+.tag{display:inline-block;background:#eaf2ff;color:#24518a;padding:5px 9px;border-radius:20px;font-size:12px}
+#notice{padding:12px;border-radius:8px;background:#fff4d8;margin-bottom:12px}
+footer{text-align:center;padding:25px;color:#69758a}
 </style>
+</head>
+<body>
+<header>
+  <div><h2>AVRO LOGISTICS</h2><small>Yuk va transport platformasi</small></div>
+  <nav>
+    <button onclick="show('home')">Bosh sahifa</button>
+    <button onclick="show('ads')">E'lonlar</button>
+    <button onclick="show('newad')">E'lon joylash</button>
+    <button onclick="show('plans')">Obunalar</button>
+    <button onclick="show('profile')">Kabinet</button>
+    <button onclick="show('admin')">Admin</button>
+  </nav>
+</header>
+<main>
+<div id="notice">Xush kelibsiz! Logistika xizmatlaridan foydalaning.</div>
 
-<div class="admin-box">
-  <h2>LOGISTIK UZ — Boshqaruv paneli</h2>
-
-  <div id="adminLogin">
-    <h3>Admin tizimiga kirish</h3>
-    <input id="adminUsername" placeholder="Login">
-    <input id="adminPassword" type="password" placeholder="Parol">
-    <button onclick="adminLogin()">Kirish</button>
-    <p id="adminMessage"></p>
-  </div>
-
-  <div id="adminDashboard" class="admin-hidden">
-    <h3 id="adminWelcome"></h3>
-    <button onclick="adminLogout()">Chiqish</button>
-
-    <div class="admin-section">
-      <h3>Parolni o‘zgartirish</h3>
-      <input id="oldPassword" type="password" placeholder="Eski parol">
-      <input id="newPassword" type="password" placeholder="Yangi parol">
-      <button onclick="changeAdminPassword()">Parolni almashtirish</button>
-    </div>
-
-    <div id="managerControls" class="admin-hidden">
-
-      <div class="admin-section">
-        <h3>Administrator qo‘shish</h3>
-        <input id="newAdminName" placeholder="Administrator nomi">
-        <input id="newAdminLogin" placeholder="Yangi login">
-        <input id="newAdminPassword" type="password" placeholder="Yangi parol">
-        <button onclick="addAdministrator()">Administrator qo‘shish</button>
-        <div id="adminsList"></div>
-      </div>
-
-      <div class="admin-section">
-        <h3>Xizmat narxlarini belgilash</h3>
-        <label>Yuk e’loni narxi (so‘m)</label><br>
-        <input id="cargoPrice" type="number"><br>
-        <label>Mashina e’loni narxi (so‘m)</label><br>
-        <input id="truckPrice" type="number"><br>
-        <label>Telefon ochish narxi (so‘m)</label><br>
-        <input id="phonePrice" type="number"><br>
-        <button onclick="savePrices()">Narxlarni saqlash</button>
-      </div>
-
-      <div class="admin-section">
-        <h3>Premium obuna narxlari</h3>
-        <label>1 oy</label><input id="premium1" type="number"><br>
-        <label>3 oy</label><input id="premium3" type="number"><br>
-        <label>6 oy</label><input id="premium6" type="number"><br>
-        <label>12 oy</label><input id="premium12" type="number"><br>
-        <button onclick="savePremiumPrices()">Premium narxlarini saqlash</button>
-      </div>
-    </div>
-
-    <div class="admin-section">
-      <h3>Yuk va mashina e’lonlari</h3>
-      <div id="adsRequests"></div>
-    </div>
-
-    <div class="admin-section">
-      <h3>Premium obuna so‘rovlari</h3>
-      <div id="premiumRequests"></div>
-    </div>
-
-    <div class="admin-section">
-      <h3>Telefon raqamini ochish so‘rovlari</h3>
-      <div id="phoneRequests"></div>
-    </div>
-  </div>
+<section id="home">
+<h2>AVRO LOGISTICS platformasiga xush kelibsiz</h2>
+<p>Yuk toping, mashina toping va e'lonlaringizni boshqaring.</p>
+<div class="grid">
+<div class="card"><h3>🚚 Mashina e'lonlari</h3><p>Yuk tashish uchun transport toping.</p><button onclick="show('ads')">Ko'rish</button></div>
+<div class="card"><h3>📦 Yuk e'lonlari</h3><p>Yukingizga mos transport toping.</p><button onclick="show('ads')">Ko'rish</button></div>
+<div class="card"><h3>⭐ Premium obuna</h3><p>Barcha qulayliklardan foydalaning.</p><button class="gold" onclick="show('plans')">Tariflar</button></div>
 </div>
+</section>
+
+<section id="ads" class="hidden">
+<h2>Faol e'lonlar</h2>
+<div id="adList"></div>
+</section>
+
+<section id="newad" class="hidden">
+<h2>Yangi e'lon joylash</h2>
+<p class="muted">3 kungacha bepul. 3 kundan ortiq muddat uchun Premium obuna talab qilinadi.</p>
+<label>E'lon turi</label>
+<select id="adType"><option value="Yuk">Yuk</option><option value="Mashina">Mashina</option></select>
+<label>Qayerdan</label><input id="from" placeholder="Masalan: Andijon">
+<label>Qayerga</label><input id="to" placeholder="Masalan: Toshkent">
+<label>Ma'lumot</label><textarea id="details" placeholder="Yuk turi, tonna, mashina turi va boshqa ma'lumotlar"></textarea>
+<label>Telefon raqamingiz</label><input id="phone" placeholder="+998 XX XXX XX XX">
+<label>E'lon muddati (kun)</label><input id="adDays" type="number" min="1" value="3">
+<button class="gold" onclick="submitAd()">E'lonni joylash</button>
+</section>
+
+<section id="plans" class="hidden">
+<h2>Premium obuna tariflari</h2>
+<p>Barcha tariflarda barcha Premium imkoniyatlar bepul. Faqat amal qilish muddati farq qiladi.</p>
+<div class="grid" id="plansList"></div>
+</section>
+
+<section id="profile" class="hidden">
+<h2>Foydalanuvchi kabineti</h2>
+<label>Ismingiz</label><input id="userName" placeholder="Ismingiz">
+<label>Telefon raqamingiz</label><input id="userPhone" placeholder="+998">
+<button onclick="saveProfile()">Saqlash</button>
+<div class="card">
+<h3>Obuna holati</h3><div id="subStatus">Obuna mavjud emas</div>
+</div>
+<h3>Mening e'lonlarim</h3><div id="myAds"></div>
+</section>
+
+<section id="payment" class="hidden">
+<h2>Obuna uchun to'lov</h2>
+<div id="paymentInfo"></div>
+<p>To'lovni amalga oshirgach, chekni Telegram orqali yuboring. Admin tasdiqlagandan keyin obuna faollashadi.</p>
+<a href="https://t.me/uzreo_1" target="_blank"><button class="green">Telegram orqali chek yuborish</button></a>
+<button onclick="show('plans')">Orqaga</button>
+</section>
+
+<section id="admin" class="hidden">
+<h2>Admin paneli</h2>
+<div id="adminLogin">
+<label>Admin paroli</label><input id="adminPass" type="password" placeholder="Parol">
+<button onclick="adminEnter()">Kirish</button>
+</div>
+<div id="adminPanel" class="hidden">
+<h3>Sayt sozlamalari</h3>
+<div class="grid">
+<div><label>3 kungacha bepul e'lon muddati</label><input id="freeDays" type="number"></div>
+<div><label>1 kunlik obuna narxi (so'm)</label><input id="dailyPrice" type="number"></div>
+<div><label>Eng ko'p obuna muddati (kun)</label><input id="maxDays" type="number"></div>
+<div><label>Telefon raqamini ochish narxi (so'm)</label><input id="phonePrice" type="number"></div>
+</div>
+<label>Karta raqami</label><input id="cardNumber" placeholder="Karta raqami">
+<label>Karta egasi</label><input id="cardHolder" placeholder="Karta egasi">
+<label>Premium xizmat</label>
+<select id="premiumEnabled"><option value="true">Yoqilgan</option><option value="false">O'chirilgan</option></select>
+<button class="gold" onclick="saveSettings()">Sozlamalarni saqlash</button>
+
+<hr>
+<h3>Obuna so'rovlari</h3><div id="subRequests"></div>
+<hr>
+<h3>Barcha e'lonlar</h3><div id="adminAds"></div>
+<hr>
+<h3>Statistika</h3><div id="stats"></div>
+</div>
+</section>
+</main>
+<footer>AVRO LOGISTICS — Yuk va transport platformasi</footer>
 
 <script>
-const DB = {
-  admins: "logistik_admins_v1",
-  session: "logistik_admin_session_v1",
-  prices: "logistik_prices_v1",
-  ads: "logistik_ads_v1",
-  premium: "logistik_premium_v1",
-  unlocks: "logistik_unlocks_v1"
+const KEY='avro_logistics_data_v1';
+const defaults={
+ freeDays:3,dailyPrice:2000,maxDays:365,phonePrice:10000,
+ cardNumber:'',cardHolder:'',premiumEnabled:true,
+ users:[],ads:[],requests:[],currentUser:null
 };
-
-function getDB(key, fallback){
-  try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-  } catch(e) {
-    return fallback;
-  }
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||structuredClone(defaults);
+db={...defaults,...db};
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function cfg(){return db}
+function user(){
+ if(!db.currentUser){
+  db.currentUser='user_'+Date.now();
+  db.users.push({id:db.currentUser,name:'Mehmon',phone:'',subUntil:0});
+  save();
+ }
+ return db.users.find(x=>x.id===db.currentUser);
 }
-
-function setDB(key, value){
-  localStorage.setItem(key, JSON.stringify(value));
+function activeSub(){
+ return db.premiumEnabled && user().subUntil>Date.now();
 }
-
-function ensureDefaults(){
-  let admins = getDB(DB.admins, []);
-  if(!admins.some(a => a.role === "manager")){
-    admins.push({
-      id:"main-manager",
-      name:"Bosh menejer",
-      username:"boshadmin",
-      password:"123456",
-      role:"manager"
-    });
-  }
-  setDB(DB.admins, admins);
-
-  if(!localStorage.getItem(DB.prices)){
-    setDB(DB.prices,{
-      cargo:6000,
-      truck:6000,
-      phone:10000,
-      premium:{m1:39000,m3:79000,m6:139000,m12:199000}
-    });
-  }
-
-  if(!localStorage.getItem(DB.ads))setDB(DB.ads,[]);
-  if(!localStorage.getItem(DB.premium))setDB(DB.premium,[]);
-  if(!localStorage.getItem(DB.unlocks))setDB(DB.unlocks,[]);
+function show(id){
+ document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='ads')renderAds();
+ if(id==='plans')renderPlans();
+ if(id==='profile')renderProfile();
+ if(id==='admin' && sessionStorage.getItem('avroAdmin')==='yes')adminDashboard();
 }
-ensureDefaults();
-
-let currentAdmin = null;
-
-function adminLogin(){
-  const username=document.getElementById("adminUsername").value.trim();
-  const password=document.getElementById("adminPassword").value;
-  const admins=getDB(DB.admins,[]);
-  const found=admins.find(a=>a.username===username && a.password===password);
-
-  if(!found){
-    document.getElementById("adminMessage").textContent="Login yoki parol noto‘g‘ri!";
-    return;
-  }
-
-  currentAdmin=found;
-  setDB(DB.session,{id:found.id});
-  openAdminPanel();
+function money(n){return Number(n).toLocaleString('uz-UZ')+' so‘m'}
+function renderPlans(){
+ const box=document.getElementById('plansList');
+ const options=[['Kunlik',1],['Haftalik',7],['15 kunlik',15],['Oylik',30],['3 oylik',90],['6 oylik',180],['Yillik',365]];
+ box.innerHTML='';
+ options.forEach(([name,days])=>{
+  if(days>db.maxDays)return;
+  const price=days*db.dailyPrice;
+  box.innerHTML+=`<div class="plan"><span class="tag">Barcha qulayliklar bepul</span>
+  <h3>${name}</h3><div>${days} kun</div><div class="price">${money(price)}</div>
+  <p class="muted">E'lon joylash, telefon raqamlarini ko'rish va barcha Premium imkoniyatlari bepul.</p>
+  <button class="gold" onclick="buySub(${days})">Obunani tanlash</button></div>`;
+ });
+ if(!db.premiumEnabled)box.innerHTML='<p>Premium obuna vaqtincha o‘chirilgan.</p>';
 }
-
-function openAdminPanel(){
-  document.getElementById("adminLogin").classList.add("admin-hidden");
-  document.getElementById("adminDashboard").classList.remove("admin-hidden");
-  document.getElementById("adminWelcome").textContent=
-    currentAdmin.name+" — "+(currentAdmin.role==="manager"?"Bosh menejer":"Administrator");
-
-  document.getElementById("managerControls").classList.toggle(
-    "admin-hidden",currentAdmin.role!=="manager"
-  );
-
-  if(currentAdmin.role==="manager"){
-    renderAdmins();
-    loadPrices();
-  }
-  renderRequests();
+function buySub(days){
+ if(!db.premiumEnabled){alert('Premium obuna hozircha o‘chirilgan');return}
+ if(days>db.maxDays){alert('Bu muddat mavjud emas');return}
+ const req={id:Date.now(),userId:user().id,days,price:days*db.dailyPrice,status:'pending',date:new Date().toISOString()};
+ db.requests.push(req);save();
+ document.getElementById('paymentInfo').innerHTML=
+ `<p>Tanlangan obuna: <b>${days} kun</b></p>
+ <h3>${money(req.price)}</h3>
+ <p>Karta: <b>${db.cardNumber||'Admin karta ma’lumotini kiritmagan'}</b></p>
+ <p>Karta egasi: ${db.cardHolder||'—'}</p>
+ <p>To‘lovdan so‘ng chekni @uzreo_1 ga yuboring.</p>`;
+ show('payment');
 }
-
-function adminLogout(){
-  currentAdmin=null;
-  localStorage.removeItem(DB.session);
-  document.getElementById("adminDashboard").classList.add("admin-hidden");
-  document.getElementById("adminLogin").classList.remove("admin-hidden");
-  document.getElementById("adminPassword").value="";
+function submitAd(){
+ const days=Number(document.getElementById('adDays').value);
+ if(!days||days<1){alert('E’lon muddatini kiriting');return}
+ if(days>db.maxDays){alert('E’lon muddati ruxsat etilgan maksimumdan oshdi');return}
+ if(days>db.freeDays&&!activeSub()){
+  alert('3 kundan ortiq e’lon joylash uchun Premium obuna kerak.');
+  show('plans');return;
+ }
+ const ad={
+  id:Date.now(),userId:user().id,type:adType.value,
+  from:from.value.trim(),to:to.value.trim(),
+  details:details.value.trim(),phone:phone.value.trim(),
+  days,created:Date.now(),expires:Date.now()+days*86400000
+ };
+ if(!ad.from||!ad.to||!ad.phone){alert('Kerakli maydonlarni to‘ldiring');return}
+ db.ads.unshift(ad);save();
+ alert('E’lon muvaffaqiyatli joylandi!');
+ ['from','to','details','phone'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('adDays').value=3;
+ show('ads');
 }
-
-function requireManager(){
-  if(!currentAdmin || currentAdmin.role!=="manager"){
-    alert("Bu amal faqat Bosh menejer uchun!");
-    return false;
-  }
-  return true;
+function renderAds(){
+ const box=document.getElementById('adList');
+ db.ads=db.ads.filter(a=>a.expires>Date.now());
+ save();
+ if(!db.ads.length){box.innerHTML='Hozircha faol e’lonlar yo‘q.';return}
+ box.innerHTML=db.ads.map(a=>`<div class="card ad">
+ <span class="tag">${a.type}</span><h3>${a.from} → ${a.to}</h3>
+ <p>${a.details||''}</p><p class="muted">Qolgan muddat: ${Math.ceil((a.expires-Date.now())/86400000)} kun</p>
+ <p>Telefon: ${a.userId===user().id||activeSub()?a.phone:'**********'}</p>
+ ${a.userId!==user().id&&!activeSub()?`<button onclick="unlockPhone()">Telefonni ochish</button>`:''}
+ </div>`).join('');
 }
-
-function changeAdminPassword(){
-  if(!currentAdmin)return;
-  const old=document.getElementById("oldPassword").value;
-  const next=document.getElementById("newPassword").value;
-
-  if(old!==currentAdmin.password){
-    alert("Eski parol noto‘g‘ri!");
-    return;
-  }
-  if(next.length<6){
-    alert("Yangi parol kamida 6 ta belgidan iborat bo‘lsin!");
-    return;
-  }
-
-  let admins=getDB(DB.admins,[]);
-  const index=admins.findIndex(a=>a.id===currentAdmin.id);
-  if(index<0)return;
-
-  admins[index].password=next;
-  setDB(DB.admins,admins);
-  currentAdmin=admins[index];
-  alert("Parol muvaffaqiyatli o‘zgartirildi!");
-  document.getElementById("oldPassword").value="";
-  document.getElementById("newPassword").value="";
+function unlockPhone(){
+ alert('Telefon raqamini ochish uchun Premium obuna xarid qiling yoki admin bilan bog‘laning.');
+ show('plans');
 }
-
-function addAdministrator(){
-  if(!requireManager())return;
-
-  const name=document.getElementById("newAdminName").value.trim();
-  const username=document.getElementById("newAdminLogin").value.trim();
-  const password=document.getElementById("newAdminPassword").value;
-
-  if(!name || !username || password.length<6){
-    alert("Barcha maydonlarni to‘ldiring. Parol kamida 6 ta belgi bo‘lsin.");
-    return;
-  }
-
-  let admins=getDB(DB.admins,[]);
-  if(admins.some(a=>a.username.toLowerCase()===username.toLowerCase())){
-    alert("Bu login band!");
-    return;
-  }
-
-  admins.push({
-    id:"admin-"+Date.now(),
-    name,username,password,role:"admin"
-  });
-  setDB(DB.admins,admins);
-
-  document.getElementById("newAdminName").value="";
-  document.getElementById("newAdminLogin").value="";
-  document.getElementById("newAdminPassword").value="";
-  renderAdmins();
-  alert("Administrator qo‘shildi!");
+function saveProfile(){
+ user().name=userName.value.trim()||'Foydalanuvchi';
+ user().phone=userPhone.value.trim();save();alert('Profil saqlandi');
 }
-
-function renderAdmins(){
-  if(!requireManager())return;
-  const admins=getDB(DB.admins,[]);
-  document.getElementById("adminsList").innerHTML=admins
-    .filter(a=>a.role==="admin")
-    .map(a=>`
-      <div class="admin-row">
-        <span>${escapeHTML(a.name)} — ${escapeHTML(a.username)}</span>
-        <button class="danger" onclick="removeAdministrator('${a.id}')">O‘chirish</button>
-      </div>
-    `).join("") || "Administratorlar hali qo‘shilmagan.";
+function renderProfile(){
+ userName.value=user().name||'';
+ userPhone.value=user().phone||'';
+ const active=activeSub();
+ subStatus.innerHTML=active?'⭐ Premium faol. Tugash vaqti: '+new Date(user().subUntil).toLocaleString('uz-UZ'):'Obuna mavjud emas';
+ const mine=db.ads.filter(a=>a.userId===user().id);
+ myAds.innerHTML=mine.length?mine.map(a=>`<div class="card">${a.from} → ${a.to} (${a.type})</div>`).join(''):'E’lonlaringiz yo‘q';
 }
-
-function removeAdministrator(id){
-  if(!requireManager())return;
-  if(!confirm("Administrator o‘chirilsinmi?"))return;
-  let admins=getDB(DB.admins,[]);
-  admins=admins.filter(a=>a.id!==id && a.role!=="manager");
-  setDB(DB.admins,admins);
-  renderAdmins();
+function adminEnter(){
+ if(adminPass.value==='12345'){
+  sessionStorage.setItem('avroAdmin','yes');
+  adminDashboard();
+ }else alert('Parol noto‘g‘ri');
 }
-
-function loadPrices(){
-  if(!requireManager())return;
-  const p=getDB(DB.prices,{});
-  cargoPrice.value=p.cargo ?? 6000;
-  truckPrice.value=p.truck ?? 6000;
-  phonePrice.value=p.phone ?? 10000;
-  premium1.value=p.premium?.m1 ?? 39000;
-  premium3.value=p.premium?.m3 ?? 79000;
-  premium6.value=p.premium?.m6 ?? 139000;
-  premium12.value=p.premium?.m12 ?? 199000;
+function adminDashboard(){
+ adminLogin.classList.add('hidden');adminPanel.classList.remove('hidden');
+ freeDays.value=db.freeDays;dailyPrice.value=db.dailyPrice;
+ maxDays.value=db.maxDays;phonePrice.value=db.phonePrice;
+ cardNumber.value=db.cardNumber;cardHolder.value=db.cardHolder;
+ premiumEnabled.value=String(db.premiumEnabled);
+ renderAdminLists();
 }
-
-function savePrices(){
-  if(!requireManager())return;
-  let p=getDB(DB.prices,{});
-  p.cargo=Number(cargoPrice.value);
-  p.truck=Number(truckPrice.value);
-  p.phone=Number(phonePrice.value);
-  if([p.cargo,p.truck,p.phone].some(v=>!Number.isFinite(v)||v<0)){
-    alert("Narxlarni to‘g‘ri kiriting!");return;
-  }
-  setDB(DB.prices,p);
-  alert("Xizmat narxlari saqlandi!");
+function saveSettings(){
+ db.freeDays=Math.max(1,Number(freeDays.value)||3);
+ db.dailyPrice=Math.max(0,Number(dailyPrice.value)||0);
+ db.maxDays=Math.max(db.freeDays,Number(maxDays.value)||365);
+ db.phonePrice=Math.max(0,Number(phonePrice.value)||0);
+ db.cardNumber=cardNumber.value;db.cardHolder=cardHolder.value;
+ db.premiumEnabled=premiumEnabled.value==='true';
+ save();alert('Sozlamalar saqlandi');adminDashboard();
 }
-
-function savePremiumPrices(){
-  if(!requireManager())return;
-  let p=getDB(DB.prices,{});
-  p.premium={
-    m1:Number(premium1.value),
-    m3:Number(premium3.value),
-    m6:Number(premium6.value),
-    m12:Number(premium12.value)
-  };
-  if(Object.values(p.premium).some(v=>!Number.isFinite(v)||v<0)){
-    alert("Premium narxlarini to‘g‘ri kiriting!");return;
-  }
-  setDB(DB.prices,p);
-  alert("Premium narxlari saqlandi!");
+function approveSub(id){
+ const r=db.requests.find(x=>x.id===id);if(!r)return;
+ const u=db.users.find(x=>x.id===r.userId);if(!u)return;
+ const start=Math.max(Date.now(),u.subUntil||0);
+ u.subUntil=start+r.days*86400000;r.status='approved';save();adminDashboard();
 }
-
-function renderRequests(){
-  const ads=getDB(DB.ads,[]);
-  const premiums=getDB(DB.premium,[]);
-  const unlocks=getDB(DB.unlocks,[]);
-
-  document.getElementById("adsRequests").innerHTML=
-    ads.filter(a=>a.status==="pending").map(a=>`
-      <div class="admin-row">
-        <span>${escapeHTML(a.title||a.type||"E’lon")}</span>
-        <button class="success" onclick="approveItem('ads','${a.id}')">Tasdiqlash</button>
-        <button class="danger" onclick="rejectItem('ads','${a.id}')">Rad etish</button>
-      </div>`).join("") || "Kutilayotgan e’lon yo‘q.";
-
-  document.getElementById("premiumRequests").innerHTML=
-    premiums.filter(a=>a.status==="pending").map(a=>`
-      <div class="admin-row">
-        <span>${escapeHTML(a.username||a.user||"Foydalanuvchi")} — ${escapeHTML(a.plan||"Premium")}</span>
-        <button class="success" onclick="approveItem('premium','${a.id}')">Tasdiqlash</button>
-        <button class="danger" onclick="rejectItem('premium','${a.id}')">Rad etish</button>
-      </div>`).join("") || "Kutilayotgan obuna yo‘q.";
-
-  document.getElementById("phoneRequests").innerHTML=
-    unlocks.filter(a=>a.status==="pending").map(a=>`
-      <div class="admin-row">
-        <span>${escapeHTML(a.phone||a.user||"Telefon so‘rovi")}</span>
-        <button class="success" onclick="approveItem('unlocks','${a.id}')">Tasdiqlash</button>
-        <button class="danger" onclick="rejectItem('unlocks','${a.id}')">Rad etish</button>
-      </div>`).join("") || "Kutilayotgan so‘rov yo‘q.";
+function rejectSub(id){
+ const r=db.requests.find(x=>x.id===id);if(r)r.status='rejected';
+ save();adminDashboard();
 }
-
-function approveItem(type,id){
-  if(!currentAdmin)return;
-  let key=type==="ads"?DB.ads:type==="premium"?DB.premium:DB.unlocks;
-  let list=getDB(key,[]);
-  const item=list.find(x=>String(x.id)===String(id));
-  if(!item)return;
-
-  item.status="approved";
-  item.approvedAt=Date.now();
-
-  if(type==="premium"){
-    const months=Number(item.months)||1;
-    const now=Date.now();
-    const currentExpiry=Number(item.expiresAt)||0;
-    const start=Math.max(now,currentExpiry);
-    item.activatedAt=now;
-    item.expiresAt=start+months*30*24*60*60*1000;
-  }
-
-  setDB(key,list);
-  renderRequests();
-  alert("So‘rov tasdiqlandi!");
+function deleteAd(id){
+ db.ads=db.ads.filter(a=>a.id!==id);save();adminDashboard();
 }
-
-function rejectItem(type,id){
-  if(!currentAdmin)return;
-  const key=type==="ads"?DB.ads:type==="premium"?DB.premium:DB.unlocks;
-  let list=getDB(key,[]);
-  const item=list.find(x=>String(x.id)===String(id));
-  if(!item)return;
-  item.status="rejected";
-  item.rejectedAt=Date.now();
-  setDB(key,list);
-  renderRequests();
-  alert("So‘rov rad etildi!");
+function renderAdminLists(){
+ subRequests.innerHTML=db.requests.length?db.requests.map(r=>{
+  const u=db.users.find(x=>x.id===r.userId)||{};
+  return `<div class="card"><b>${u.name||'Foydalanuvchi'}</b> — ${r.days} kun — ${money(r.price)}
+  <p class="muted">Holat: ${r.status}</p>
+  ${r.status==='pending'?`<button class="green" onclick="approveSub(${r.id})">To‘lovni tasdiqlash</button>
+  <button class="red" onclick="rejectSub(${r.id})">Rad etish</button>`:''}</div>`;
+ }).join(''):'So‘rovlar yo‘q';
+ adminAds.innerHTML=db.ads.map(a=>`<div class="card">${a.from} → ${a.to} | ${a.type} <button class="red" onclick="deleteAd(${a.id})">O‘chirish</button></div>`).join('')||'E’lonlar yo‘q';
+ stats.innerHTML=`Foydalanuvchilar: ${db.users.length}<br>
+ Faol e’lonlar: ${db.ads.length}<br>
+ Obuna so‘rovlari: ${db.requests.length}<br>
+ Tasdiqlangan obunalar: ${db.requests.filter(x=>x.status==='approved').length}`;
 }
-
-function activePremium(userId){
-  return getDB(DB.premium,[]).some(p=>
-    String(p.userId)===String(userId) &&
-    p.status==="approved" &&
-    Number(p.expiresAt)>Date.now()
-  );
-}
-
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
+user();save();
 </script>
+</body>
+</html>
